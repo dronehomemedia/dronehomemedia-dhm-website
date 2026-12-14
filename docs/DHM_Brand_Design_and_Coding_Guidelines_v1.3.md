@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.7 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.8 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -255,7 +255,7 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 
 | # | Pattern | Options | Where |
 |---|---------|---------|-------|
-| 1 | Hero | A full-bleed listing photo, text bottom-left (with overlay) · B split, text 5 / photo 7 · C video reel, centered · **D editorial: centered text on White, full-bleed photo or video below with no overlay (16:9; 4:5 on phones)** | D Home and most pages · B Packages, About · C Portfolio only · A only where text must sit on a photo |
+| 1 | Hero | A full-bleed listing photo, text bottom-left (with overlay) · B split, text 5 / photo 7 · C video reel, centered · **D editorial: full-bleed photo or video first, directly under the header with no overlay (16:9, never taller than the screen below the header; 4:5 on phones), then the eyebrow, H1, lead and buttons centered on White below it** | D Home and most pages · B Packages, About · C Portfolio only · A only where text must sit on a photo |
 | 2 | Proof strip | **A stats band on Stone: Libre Baskerville numerals (H2 size, Ink) over hairline rules, plus press row** · B light rating bar + logos | A Home, service pages · B region pages |
 | 3 | Featured work | **A mosaic, one large + two** · B horizontal gallery | A Home, region pages · B service pages |
 | 4 | Packages | **A photo-topped cards + region toggle** · B plain cards + comparison table | A wherever packages appear · B under A on /packages only |
@@ -268,7 +268,7 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - Sections alternate White and Stone; never two Stone sections, or the same pattern, back to back. The footer is Stone with a Silver hairline on top. No dark sections (v1.7).
 - Photography takes the larger share of every split (7 of 12 columns). At least one full-bleed image per page.
 - When Split A repeats on a page, the photo switches sides each time.
-- The header's "Book a shoot" is an ink outline whenever another gold button is on screen (the hero, the recommended package card, the closing band, the request form), and gold otherwise. On mobile, the sticky booking bar appears once the hero scrolls away and hides while another gold button is on screen.
+- The header's "Book a shoot" is an ink outline whenever another gold button is on screen (the hero, the recommended package card, the closing band, the request form), and gold otherwise. On mobile, the sticky booking bar follows the same rule: it shows whenever no other gold button is on screen, including over a Hero D video, so a booking action is always visible.
 
 **Page blueprints (top to bottom)**:
 - **Home**: Hero D (video) · Proof A · Work A · Packages A · Split A (photography) · Split A flipped (video) · Reviews A · How it works (3 steps) · Service areas · Split B (portal and app) · Close A · Footer
@@ -478,7 +478,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.7 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.8 exactly. No deviations.
 
 Colors only: #111315 ink, #1C1F23 charcoal, #2A2D31 graphite (ink hover only),
 #3A3D42 body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -521,6 +521,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.8** (2026-12-14): Hero D reordered at the owner's request: the promo video comes first, full-bleed under the header and capped at the screen height, with the headline section below it (section 8a). Mobile booking bar now shows whenever no other gold button is on screen, matching the header button, so the first screen always has a booking action (section 8a).
 - **v1.7** (2026-12-14): New direction at the owner's request: magazine, luxury and Apple rather than a media company. White is the primary surface and Stone (off-white) the secondary; Ink, Graphite and Charcoal become accents only, with no dark sections (section 3). Home hero is the new Hero D: centered text on White above a full-bleed video with no overlay (section 8a). Proof strip, closing band, footer and mobile booking bar moved to White/Stone. Proof numbers set in Libre Baskerville. Recommended package is a White card with an Ink keyline. Secondary package buttons are outlines. Gold proportion minimum marked [CONFIRM].
 - **v1.6** (2026-12-14): Home hero video added from the owner's 2025 reel (seconds 5–25). Hero video spec expanded: two sizes, versioned filenames, still image as LCP, reduced-motion behavior, round pause control (section 8). Over video, the 55% overlay and bottom gradient are combined. Eyebrows over photos and video are White instead of Gold (section 3).
 - **v1.5** (2026-12-14): Body and UI font changed from Inter to Poppins 400/600 at the owner's request (section 4); Libre Baskerville headings unchanged; Poppins has no tabular figures, so prices drop that rule. Buttons, inputs, selects and the region toggle changed from 2px corners to full pills, text areas 24px; each toggle option is now its own pill (sections 5, 6, 7, 11). Desktop header: nav items 12px apart and never wrap, header items 16px apart, and the logo never shrinks, so the wider font fits at 1024px.
@@ -532,4 +533,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.7 — Strict + Living Document. Use with every AI session.*
+*Version 1.8 — Strict + Living Document. Use with every AI session.*

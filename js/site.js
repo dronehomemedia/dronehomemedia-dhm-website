@@ -45,20 +45,17 @@
 
   /* ---------- Gold rule: one gold button per screen ----------
      The header button (desktop) and the sticky booking bar (mobile) only show
-     gold when no in-page gold button is on screen. The bar also waits until
-     the hero has scrolled away. */
+     gold when no in-page gold button is on screen. */
   var headerBook = document.querySelector(".header-book");
   var bar = document.querySelector(".booking-bar");
-  var hero = document.querySelector("[data-hero]");
   var pageGold = Array.prototype.slice.call(document.querySelectorAll("main .button--gold"));
   var visibleGold = new Set();
-  var heroVisible = !!hero;
 
   function update() {
     var otherGold = visibleGold.size > 0;
     if (headerBook) headerBook.classList.toggle("is-gold", !otherGold);
     if (bar) {
-      var show = !heroVisible && !otherGold;
+      var show = !otherGold;   /* same rule as the header button: visible whenever no other gold button is on screen */
       bar.classList.toggle("is-visible", show);
       bar.setAttribute("aria-hidden", String(!show));
       bar.querySelectorAll("a").forEach(function (a) { a.tabIndex = show ? 0 : -1; });
@@ -73,12 +70,6 @@
       update();
     });
     pageGold.forEach(function (b) { goldObs.observe(b); });
-    if (hero) {
-      new IntersectionObserver(function (entries) {
-        heroVisible = entries[0].isIntersecting;
-        update();
-      }).observe(hero);
-    }
   }
   update();
 

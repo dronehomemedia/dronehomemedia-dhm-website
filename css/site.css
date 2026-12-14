@@ -594,15 +594,17 @@ input:focus, select:focus, textarea:focus {
    Section patterns (section 8a)
    ========================================================================== */
 
-/* ---------- 1D Hero: editorial — centered text on White, full-bleed media below, no overlay (v1.7) ---------- */
-.hero-ed { background: var(--white); padding-top: var(--s-48); }
+/* ---------- 1D Hero: editorial — full-bleed media first, then centered text on White, no overlay (v1.8) ---------- */
+.hero-ed { background: var(--white); }
+.hero-ed__body { padding: var(--section-pad) var(--s-24); }
 .hero-ed__text { max-width: 880px; margin: 0 auto; text-align: center; }
 .hero-ed__text .lead { margin: 0 auto var(--s-32); }
 .hero-ed__text .button-row { justify-content: center; }
 .hero-ed__media {
   position: relative;
-  margin-top: var(--s-48);
-  aspect-ratio: 4 / 5;           /* portrait crop on phones */
+  aspect-ratio: 4 / 5;                               /* portrait crop on phones */
+  max-height: calc(100svh - var(--header-h));        /* never taller than the screen under the header */
+  width: 100%;
   border-radius: 0;
   background: var(--stone);
 }
@@ -633,8 +635,7 @@ input:focus, select:focus, textarea:focus {
   .hero-ed__media { aspect-ratio: 16 / 9; }
 }
 @media (min-width: 1024px) {
-  .hero-ed { padding-top: var(--s-64); }
-  .hero-ed__media { margin-top: var(--s-64); }
+  .hero-ed__body { padding-left: var(--s-32); padding-right: var(--s-32); }
 }
 
 /* ---------- 2A Proof strip: light stats band + press row (v1.7) ---------- */
