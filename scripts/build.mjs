@@ -29,7 +29,7 @@ const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 const defaultRegion = (data.regions.find((r) => r.default) || data.regions[0]).id;
 const bookUrl = (p) => p.booking_url || data.booking_url;
 const bookButton = (p, extra = "") =>
-  `<a class="button ${p.recommended ? "button--gold" : "button--ink"}${extra}" data-book href="${esc(bookUrl(p))}" target="_blank" rel="noopener noreferrer">Book ${esc(p.name)}</a>`;
+  `<a class="button ${p.recommended ? "button--gold" : "button--outline"}${extra}" data-book href="${esc(bookUrl(p))}" target="_blank" rel="noopener noreferrer">Book ${esc(p.name)}</a>`;
 
 function renderPrice(pkg) {
   return data.regions.map((r) => {

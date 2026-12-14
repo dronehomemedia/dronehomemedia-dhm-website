@@ -138,24 +138,10 @@
 
 <main id="main">
 
-  <!-- 1A Hero: full-bleed listing photo, text bottom-left -->
-  <section class="hero on-photo" data-hero aria-labelledby="hero-title">
-    <div class="hero__media media">
-      <picture>
-        <source type="image/avif" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.avif 640w, /assets/photos/hero-home-2025-poster-1024.avif 1024w, /assets/photos/hero-home-2025-poster-1600.avif 1600w, /assets/photos/hero-home-2025-poster-2400.avif 2400w">
-        <source type="image/webp" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.webp 640w, /assets/photos/hero-home-2025-poster-1024.webp 1024w, /assets/photos/hero-home-2025-poster-1600.webp 1600w, /assets/photos/hero-home-2025-poster-2400.webp 2400w">
-        <img src="/assets/photos/hero-home-2025-poster-1600.jpg" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.jpg 640w, /assets/photos/hero-home-2025-poster-1024.jpg 1024w, /assets/photos/hero-home-2025-poster-1600.jpg 1600w, /assets/photos/hero-home-2025-poster-2400.jpg 2400w" width="2400" height="1350" alt="Aerial view of a harbor town and its waterfront on the New England coast" fetchpriority="high">
-      </picture>
-      <video id="hero-video" class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
-        data-src-desktop="/assets/photos/hero-home-2025-1080.mp4"
-        data-src-mobile="/assets/photos/hero-home-2025-720.mp4"></video>
-    </div>
-    <button class="hero__pause" type="button" data-video-toggle aria-controls="hero-video" aria-label="Pause background video" aria-pressed="false" hidden>
-      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
-      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
-    </button>
+  <!-- 1D Hero: editorial — centered text on White, full-bleed video below with no overlay -->
+  <section class="hero-ed" data-hero aria-labelledby="hero-title">
     <div class="container">
-      <div class="hero__content">
+      <div class="hero-ed__text">
         <span class="eyebrow">Listings, elevated.</span>
         <h1 id="hero-title">Real estate photography and video for New England's finest listings.</h1>
         <p class="lead">Photos, drone, floor plans and a property website by the next business day. Video in three to five. Shot by a full-time team with 20,000+ projects since 2015.</p>
@@ -165,10 +151,24 @@
         </div>
       </div>
     </div>
+    <div class="hero-ed__media media">
+      <picture>
+        <source type="image/avif" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.avif 640w, /assets/photos/hero-home-2025-poster-1024.avif 1024w, /assets/photos/hero-home-2025-poster-1600.avif 1600w, /assets/photos/hero-home-2025-poster-2400.avif 2400w">
+        <source type="image/webp" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.webp 640w, /assets/photos/hero-home-2025-poster-1024.webp 1024w, /assets/photos/hero-home-2025-poster-1600.webp 1600w, /assets/photos/hero-home-2025-poster-2400.webp 2400w">
+        <img src="/assets/photos/hero-home-2025-poster-1600.jpg" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.jpg 640w, /assets/photos/hero-home-2025-poster-1024.jpg 1024w, /assets/photos/hero-home-2025-poster-1600.jpg 1600w, /assets/photos/hero-home-2025-poster-2400.jpg 2400w" width="2400" height="1350" alt="Aerial view of a harbor town and its waterfront on the New England coast" fetchpriority="high">
+      </picture>
+      <video id="hero-video" class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        data-src-desktop="/assets/photos/hero-home-2025-1080.mp4"
+        data-src-mobile="/assets/photos/hero-home-2025-720.mp4"></video>
+      <button class="hero__pause" type="button" data-video-toggle aria-controls="hero-video" aria-label="Pause background video" aria-pressed="false" hidden>
+        <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+        <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+      </button>
+    </div>
   </section>
 
-  <!-- 2A Proof strip: dark stats band + press row -->
-  <section class="proof dark" aria-label="Drone Home Media in numbers">
+  <!-- 2A Proof strip: light stats band + press row -->
+  <section class="proof" aria-label="Drone Home Media in numbers">
     <div class="container">
       <ul class="proof__stats">
         <li class="proof__stat"><span class="proof__number">20,000+</span><span class="proof__label">projects completed</span></li>
@@ -193,7 +193,7 @@
   </section>
 
   <!-- 3A Featured work: mosaic, one large + two -->
-  <section class="section section--mist" aria-labelledby="work-title">
+  <section class="section" aria-labelledby="work-title">
     <div class="container">
       <div class="section__intro">
         <span class="eyebrow">Recent work</span>
@@ -220,7 +220,7 @@
   </section>
 
   <!-- 4A Packages: photo-topped cards + region toggle -->
-  <section class="section" aria-labelledby="packages-title" data-packages>
+  <section class="section section--stone" aria-labelledby="packages-title" data-packages>
     <div class="container">
       <div class="section__intro">
         <span class="eyebrow">Packages</span>
@@ -253,7 +253,7 @@
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded and unbranded property website</span></li>
       </ul>
       <p class="package__delivery">Next business day</p>
-      <a class="button button--ink" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Starter</a>
+      <a class="button button--outline" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Starter</a>
     </div>
   </li>
   <li class="package package--recommended">
@@ -283,7 +283,7 @@
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Everything in Starter, plus the 1–2 minute cinematic Platinum Video and two vertical social reels</span></li>
       </ul>
       <p class="package__delivery">Photos next business day · video and reels in 3–5 business days</p>
-      <a class="button button--ink" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Signature</a>
+      <a class="button button--outline" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Signature</a>
     </div>
   </li>
 </ul>
@@ -308,7 +308,7 @@
   </section>
 
   <!-- 5A Split flipped: video (text left 5 / photo right 7) -->
-  <section class="section section--mist" aria-labelledby="video-title">
+  <section class="section section--stone" aria-labelledby="video-title">
     <div class="container">
       <div class="split split--flip">
         <div class="split__media media media--placeholder ratio-16x9"><span class="todo">[TODO: video still]</span></div>
@@ -342,7 +342,7 @@
   </section>
 
   <!-- How it works (3 steps) -->
-  <section class="section section--mist" aria-labelledby="how-title">
+  <section class="section section--stone" aria-labelledby="how-title">
     <div class="container">
       <div class="section__intro">
         <span class="eyebrow">How it works</span>
@@ -391,8 +391,8 @@
     </div>
   </section>
 
-  <!-- 7A Closing CTA: dark band, one gold button -->
-  <section class="closing dark dark--ink" aria-labelledby="close-title">
+  <!-- 7A Closing CTA: light band, one gold button -->
+  <section class="closing" aria-labelledby="close-title">
     <div class="container">
       <div class="section__intro section__intro--center">
         <span class="eyebrow">Ready when your listing is</span>
@@ -408,11 +408,11 @@
 </main>
 
 <!-- @partial footer -->
-<footer class="site-footer dark">
+<footer class="site-footer">
   <div class="container">
     <div class="site-footer__top">
       <div>
-        <a class="site-footer__logo" href="/"><img src="/assets/logo/dhm-logo-horizontal-white.svg" alt="Drone Home Media" width="197" height="32" loading="lazy"></a>
+        <a class="site-footer__logo" href="/"><img src="/assets/logo/dhm-logo-horizontal-ink.svg" alt="Drone Home Media" width="197" height="32" loading="lazy"></a>
         <p class="site-footer__line">Real estate photography, video and marketing across New England.</p>
         <address>
           <p>32 John H. Finley III Way, Framingham, MA 01701</p>

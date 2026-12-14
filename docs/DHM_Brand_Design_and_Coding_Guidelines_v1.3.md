@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.6 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.7 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -60,16 +60,16 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 
 | Role | Hex | Allowed Use |
 |------|-----|-------------|
-| Ink | `#111315` | Headings, primary buttons, dark sections, header over light pages, logo (light version) |
-| Charcoal | `#1C1F23` | Dark section backgrounds, footer |
+| Ink | `#111315` | Accent: headings, body-text emphasis, outline buttons, thin rules, the selected toggle option, logo (light version). Never a section or card background |
+| Charcoal | `#1C1F23` | Reserved. Not used for backgrounds since v1.7 |
 | Graphite | `#2A2D31` | Hover state for Ink buttons only; dividers on dark sections |
 | Body Text | `#3A3D42` | All body copy on light backgrounds |
 | Muted Text | `#6B6860` | Captions, meta, secondary labels on light backgrounds (never body paragraphs) |
-| Stone | `#F7F5F0` | Main page background |
-| Mist | `#EEEAE2` | Alternating sections, table header rows, card backgrounds on Stone |
-| White | `#FFFFFF` | Card surfaces, text on dark |
+| Stone | `#F7F5F0` | **Secondary surface (off-white).** Alternating sections, proof strip, footer |
+| Mist | `#EEEAE2` | Table header rows, image placeholders, hover fills. Not a section background |
+| White | `#FFFFFF` | **Primary surface.** Page background, header, hero, cards, mobile booking bar |
 | Silver | `#C9C6BF` | Body text on Ink/Charcoal; borders on light backgrounds |
-| DHM Gold | `#BF9B30` | ONE primary CTA per screen, plus the supporting accents listed in the gold rule (dark sections and photo overlays only, except the CTA) |
+| DHM Gold | `#BF9B30` | ONE primary CTA per screen, plus the supporting accents listed in the gold rule |
 | Deep Gold | `#8A6A1F` | Gold text/icons on White or Stone only (eyebrows, the recommended-package label). Never on Mist |
 | Error | `#B3261E` | Form error text and borders only |
 | Success | `#2E6B4F` | Success messages and checkmarks only |
@@ -91,16 +91,17 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 - Exactly **one** gold-filled button visible per screen (viewport). It is always the primary booking action.
 - Gold buttons use **Ink text** (`#111315` on `#BF9B30` = 7.05:1). White text on gold is forbidden (2.64:1, fails WCAG).
 - **Supporting gold accents** (allowed in addition to the one gold button):
-  - Eyebrow labels above headings (Gold on solid Ink/Charcoal; Deep Gold on White/Stone). Over photos and video, eyebrows are White: gold falls to about 3:1 over bright footage.
-  - Stat numbers in the proof strip when it sits on a dark section ("20,000+", "2,000+", "5.0★").
+  - Eyebrow labels above headings (Deep Gold on White/Stone; Gold on solid Ink/Charcoal where one is used). Over photos and video, eyebrows are White: gold falls to about 3:1 over bright footage.
+  - The 2px top border of the recommended package card.
   - Star ratings on testimonials and review badges.
   - 1–2px rules and dividers, and the underline on the active navigation item.
   - Small line icons (24px max) on dark backgrounds.
   - The "Most booked" marker and the 2px top border of the recommended package card.
   - A 2px gold border or keyline framing one featured portfolio image per section.
 - Gold is never used for: body links, secondary or tertiary buttons, headings, body text, large fills, section or card backgrounds, or more than one highlighted card per section.
-- **Gold proportion: 5–10% of every page, measured by visible area across a full scroll.** Under 5% and the brand reads as plain black and white; over 10% and gold stops guiding the eye to the booking action. If a page runs over 10%, remove supporting accents first, never the primary button.
-- Target proportion per page: 60% Stone/White, 30–35% Ink/Charcoal (including dark sections and photography), 5–10% gold.
+- **Gold proportion: 5–10% of every page, measured by visible area across a full scroll.** **[CONFIRM: since v1.7 the light palette leaves pages under 5% gold. Either drop the 5% minimum (gold = the booking button plus thin accents), or add accents.]** Under 5% and the brand reads as plain black and white; over 10% and gold stops guiding the eye to the booking action. If a page runs over 10%, remove supporting accents first, never the primary button.
+- **Look and feel (v1.7): magazine, luxury and Apple, not a media company.** White is the primary surface and Stone (off-white) the secondary; sections alternate between the two. Ink and Graphite are accents only (type, outlines, hairline rules), never section, card or bar backgrounds. Photography and video carry the color, shown full strength without overlays wherever text can sit beside them instead of on them.
+- Target proportion per page: 75–85% White/Stone, 10–20% photography and video, Ink only as type and rules, gold under 10%.
 
 **Hard rules**:
 - Use only the hex values above. No other colors, no opacity variations except the photo overlay in section 8.
@@ -141,7 +142,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 - One `<h1>` per page. Headings follow order (no skipping from H2 to H6). Never use a heading tag for styling body text.
 - Line-height: 1.15 headings, 1.6 body, 1.4 small text.
 - Max line length for body text: 68 characters (`max-width: 68ch`).
-- Alignment: left-aligned. Centered text only for the hero headline and short section intros (3 lines or fewer). Never center lists or package inclusions.
+- Alignment: left-aligned. Centered text only for the hero headline and short section intros (3 lines or fewer). Exception: the editorial hero (Hero D) centers its eyebrow, H1, lead and buttons at every width, Apple style, even where the lead runs past 3 lines on phones. Never center lists or package inclusions.
 - No italic body paragraphs. No ALL CAPS except eyebrows.
 
 ---
@@ -239,9 +240,10 @@ On dark backgrounds: `color: #FFFFFF; border-color: #FFFFFF;`
 - Use only DHM's own photography and video. No stock. Each image must be real work.
 - Every image: `object-fit: cover` inside a fixed aspect-ratio box. Never set both width and height in a way that distorts. Allowed ratios: 3:2 (standard photo), 16:9 (video, hero), 4:5 (portrait/mobile features), 1:1 (team).
 - Logos (press, brokerage): `object-fit: contain`, uniform height 28px mobile / 32px desktop, grayscale or single-color Silver/Muted, never stretched.
-- Text over photography: Ink overlay at 55% opacity (`rgba(17,19,21,0.55)`) or a bottom gradient from transparent to 70% Ink. Over video, use both together, so white text holds 7:1 or more on every frame. These are the only allowed opacity values.
+- Prefer text beside photography to text on it. Hero video plays with no overlay or gradient (v1.7).
+- Where text must sit on photography: Ink overlay at 55% opacity (`rgba(17,19,21,0.55)`) or a bottom gradient from transparent to 70% Ink; over video, both together, so white text holds 7:1 or more on every frame. These are the only allowed opacity values.
 - Formats: AVIF with WebP fallback via `<picture>`, `srcset` with 640/1024/1600/2400 widths, `loading="lazy"` on everything below the fold, `fetchpriority="high"` on the hero image.
-- Hero video: muted, looped, `playsinline`, no audio track, 10–20 seconds, under 6MB; never autoplay with sound. Provide a 44px round pause/play control (top right of the hero). Export two H.264 MP4s, 1920×1080 (desktop, ≥1024px) and 1280×720 (smaller screens), with 0.5s fades in and out so the loop is seamless. Name files with a version (e.g. `hero-home-2025-1080.mp4`), because `/assets/` is cached for a year.
+- Hero video: muted, looped, `playsinline`, no audio track, 10–20 seconds, under 6MB; never autoplay with sound. Provide a 44px round pause/play control: solid White with an Ink icon, bottom right of the video, so it reads over any frame without darkening the footage. Export two H.264 MP4s, 1920×1080 (desktop, ≥1024px) and 1280×720 (smaller screens), with 0.5s fades in and out so the loop is seamless. Name files with a version (e.g. `hero-home-2025-1080.mp4`), because `/assets/` is cached for a year.
 - The still (`<picture>` with AVIF/WebP/JPEG at 640/1024/1600/2400, `fetchpriority="high"`) loads first and is the LCP image. The video loads after the page, picks its size by screen width and fades in over the still. With `prefers-reduced-motion`, the video is never downloaded; the still stays, with a play button.
 - Every image has descriptive, unique `alt` text naming the property type and town where known (e.g., "Twilight exterior of a shingle-style home in Wellesley").
 
@@ -253,23 +255,23 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 
 | # | Pattern | Options | Where |
 |---|---------|---------|-------|
-| 1 | Hero | **A full-bleed listing photo, text bottom-left** · B split, text 5 / photo 7 · C video reel, centered | A most pages · B Packages, About · C Portfolio only |
-| 2 | Proof strip | **A dark stats band + press row** · B light rating bar + logos | A Home, service pages · B region pages |
+| 1 | Hero | A full-bleed listing photo, text bottom-left (with overlay) · B split, text 5 / photo 7 · C video reel, centered · **D editorial: centered text on White, full-bleed photo or video below with no overlay (16:9; 4:5 on phones)** | D Home and most pages · B Packages, About · C Portfolio only · A only where text must sit on a photo |
+| 2 | Proof strip | **A stats band on Stone: Libre Baskerville numerals (H2 size, Ink) over hairline rules, plus press row** · B light rating bar + logos | A Home, service pages · B region pages |
 | 3 | Featured work | **A mosaic, one large + two** · B horizontal gallery | A Home, region pages · B service pages |
 | 4 | Packages | **A photo-topped cards + region toggle** · B plain cards + comparison table | A wherever packages appear · B under A on /packages only |
 | 5 | Content split | **A photo 7 / text 5, sides alternate** · B full-bleed photo + floating card · C before/after slider | A default · B one highlight per page · C twilight and virtual staging only |
 | 6 | Reviews | **A one large quote** · B three review cards | A Home, About · B Packages, region pages |
-| 7 | Closing CTA | **A dark band, one gold button** · B photo + request form | A ready-to-book pages · B Packages, region pages |
+| 7 | Closing CTA | **A light band on White, centered, one gold button** · B photo + request form | A ready-to-book pages · B Packages, region pages |
 | 8 | Header / mobile bar / footer | One design each | Every page |
 
 **Rhythm rules**:
-- Never two dark sections, or the same pattern, back to back. Exception: the closing band and footer may join as one dark block.
+- Sections alternate White and Stone; never two Stone sections, or the same pattern, back to back. The footer is Stone with a Silver hairline on top. No dark sections (v1.7).
 - Photography takes the larger share of every split (7 of 12 columns). At least one full-bleed image per page.
 - When Split A repeats on a page, the photo switches sides each time.
 - The header's "Book a shoot" is an ink outline whenever another gold button is on screen (the hero, the recommended package card, the closing band, the request form), and gold otherwise. On mobile, the sticky booking bar appears once the hero scrolls away and hides while another gold button is on screen.
 
 **Page blueprints (top to bottom)**:
-- **Home**: Hero A · Proof A · Work A · Packages A · Split A (photography) · Split A flipped (video) · Reviews A · How it works (3 steps) · Service areas · Split B (portal and app) · Close A · Footer
+- **Home**: Hero D (video) · Proof A · Work A · Packages A · Split A (photography) · Split A flipped (video) · Reviews A · How it works (3 steps) · Service areas · Split B (portal and app) · Close A · Footer
 - **Packages** (`/packages`): Hero B · Packages A + region toggle · Packages B table · Add-ons · Reviews B · Pricing FAQ · Close B · Footer
 - **Service pages**: Hero A · Proof A · Split A (what's included) · Work B · Split C (where it applies) · Packages A · FAQ · Close A · Footer
 - **Portfolio** (`/portfolio`): Hero C · Filter tabs (All, Estates, Waterfront, Twilight, Video) · Image grid with full-screen viewer · Close A · Footer
@@ -325,7 +327,7 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - **Regional pricing**: Aryeo also has a "CT & Western MA" rate (Signature $999). Show a two-option toggle above the cards — "Eastern MA, RI & NH" / "Connecticut & Western MA" — that swaps prices live. Default to the Eastern MA rate. **[CONFIRM: Starter and Essentials CT & Western MA prices, and whether any other rate groups should be public]**
 - Prices live in one data file (`/data/packages.json`) so they can be updated in one place and reused by the comparison table, region pages and `Offer` schema.
 - **Booking**: buttons link to the Aryeo order form. The current form is shared by all packages; if separate Aryeo order forms are created per package, swap each button's link in `packages.json`. **[CONFIRM: per-package order form links]**
-- Recommended package: Ink card on a Stone section with a "Most booked" eyebrow in Gold and the only gold button in the section. The other two cards use secondary (Ink) buttons. **[CONFIRM: which package is most booked — currently assumed Essentials]**
+- Recommended package: White card with a 1px Ink keyline and 2px Gold top border, on a Stone section, with a "Most booked" eyebrow in Deep Gold and the only gold button in the section. The other two cards are White with Silver borders and outline buttons. No Ink-filled cards. **[CONFIRM: which package is most booked — currently assumed Essentials]**
 - The full comparison table is always visible on `/packages` (section id `compare`); the Home packages section links to it with "Compare every feature" (`/packages#compare`). The table (rows: photos, drone photos, floor plans, walkthrough video, cinematic video, agent on camera, vertical reels, property website, delivery time). Checkmarks in Success green with text labels for screen readers.
 - Add-ons appear on `/packages` only, as a section of cards ("Add to any package"): name, one line and price, rendered from `data/packages.json`. Rush delivery is not listed until the copy deck adds it. The Home packages section has no add-ons row.
 - Card wording ("best for", inclusions, delivery) and the comparison rows also live in `data/packages.json`, matching the copy deck word for word.
@@ -476,14 +478,16 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.6 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.7 exactly. No deviations.
 
 Colors only: #111315 ink, #1C1F23 charcoal, #2A2D31 graphite (ink hover only),
-#3A3D42 body text, #6B6860 muted, #F7F5F0 stone bg, #EEEAE2 mist, #FFFFFF,
+#3A3D42 body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
+#EEEAE2 mist,
 #C9C6BF silver, #BF9B30 gold, #8A6A1F deep gold (text on white/stone only),
 #B3261E error, #2E6B4F success.
 GOLD RULE: one gold button per screen, always the booking action, ink text on gold.
-Gold accents total 5–10% of each page: eyebrows, dark-section stats, star ratings,
+LIGHT PAGES: White and Stone surfaces only; ink is an accent, never a background.
+Gold accents total 5–10% of each page [CONFIRM]: eyebrows, dark-section stats, star ratings,
 thin rules, active nav underline, small icons on dark, recommended-package marker.
 Never white text on gold. Links, headings and body text are never gold.
 
@@ -517,6 +521,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.7** (2026-12-14): New direction at the owner's request: magazine, luxury and Apple rather than a media company. White is the primary surface and Stone (off-white) the secondary; Ink, Graphite and Charcoal become accents only, with no dark sections (section 3). Home hero is the new Hero D: centered text on White above a full-bleed video with no overlay (section 8a). Proof strip, closing band, footer and mobile booking bar moved to White/Stone. Proof numbers set in Libre Baskerville. Recommended package is a White card with an Ink keyline. Secondary package buttons are outlines. Gold proportion minimum marked [CONFIRM].
 - **v1.6** (2026-12-14): Home hero video added from the owner's 2025 reel (seconds 5–25). Hero video spec expanded: two sizes, versioned filenames, still image as LCP, reduced-motion behavior, round pause control (section 8). Over video, the 55% overlay and bottom gradient are combined. Eyebrows over photos and video are White instead of Gold (section 3).
 - **v1.5** (2026-12-14): Body and UI font changed from Inter to Poppins 400/600 at the owner's request (section 4); Libre Baskerville headings unchanged; Poppins has no tabular figures, so prices drop that rule. Buttons, inputs, selects and the region toggle changed from 2px corners to full pills, text areas 24px; each toggle option is now its own pill (sections 5, 6, 7, 11). Desktop header: nav items 12px apart and never wrap, header items 16px apart, and the logo never shrinks, so the wider font fits at 1024px.
 - **v1.4** (2026-12-14): Copy deck `docs/copy/home-and-packages.md` approved and applied. Button, link and navigation labels switched to sentence case to match it ("Book a shoot", "Compare packages", "Log in", "Send my request"), and the copy deck now wins on wording (section 6). Header and mobile-bar gold behavior extended to every in-page gold button (section 8a). Comparison table always visible on `/packages`; add-ons moved to their own `/packages` section; card and table wording kept in `data/packages.json` (section 10a). Request-form error text added (section 7).
@@ -527,4 +532,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.6 — Strict + Living Document. Use with every AI session.*
+*Version 1.7 — Strict + Living Document. Use with every AI session.*
