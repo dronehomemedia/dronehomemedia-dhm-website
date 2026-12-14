@@ -1,0 +1,528 @@
+# Drone Home Media — Brand, Design & Coding Guidelines
+**Version 1.5 (draft for approval)** | Strict rules for AI-assisted design and development
+Use this document in every prompt. No interpretation allowed outside these rules.
+
+Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
+
+---
+
+## How to Use This Document
+Attach or paste this file (or the Quick AI Prompt in section 15) at the start of every AI session that designs or codes the Drone Home Media site.
+Follow every rule exactly. Do not invent, approximate, or "improve" on the values below.
+
+---
+
+## 1. Brand Overview
+
+**Business name**: Drone Home Media (short form "DHM" only after the full name has appeared on the page)
+**Positioning**: New England's luxury real estate media team. Photography, cinematic video, drone, twilight, floor plans, Matterport and virtual staging, delivered next business day by a full-time, fully trained team.
+**Audience**: Listing agents and teams in Massachusetts, Rhode Island, Connecticut, southern New Hampshire and Vermont, with a focus on high-end and luxury listings. Secondary: brokerages and brand-marketing clients.
+**Tagline (proposed)**: "Listings, elevated." **[CONFIRM]**
+**Voice**:
+- Confident and quiet. Let the work and the numbers speak. No hype words ("like never before", "stunning", "jaw-dropping").
+- Short sentences. Agent-to-agent language: listing, showing, MLS, days on market.
+- Specific over vague: "Photos delivered next business day", not "fast turnaround".
+- Never use ALL CAPS for headings or buttons. Eyebrow labels (section 4) are the only uppercase text.
+
+**Proof points (use exactly)**:
+- 20,000+ homes photographed
+- 2,000+ agents served
+- Since 2015
+- 30+ team members **[CONFIRM: 30+ vs 25 full-time; use one number site-wide]**
+- 5.0★ on Google (30 reviews, December 2026). Pull the live count at build time; never hard-code a number higher than Google shows.
+- Photos, floor plans and property website next business day; video 3–5 business days
+- As featured in: NBC Boston, CBS News Boston, The Boston Globe, Boston Herald, Mansion Global, Boston Magazine, Boston.com, New York Post
+
+---
+
+## 2. Logo
+
+- Official marks: the "DHM" outlined monogram in a square frame, paired with the "DRONE HOME MEDIA" wordmark.
+- Source files: the owner's Illustrator files (single-color vector). Web exports live in `/assets/logo/`, each in an **Ink** (`#111315`) version for light backgrounds and a **White** (`#FFFFFF`) version for dark backgrounds and over photography:
+
+| File | Use |
+|------|-----|
+| `dhm-logo-horizontal-{ink,white}.svg` | **Primary.** Monogram left, wordmark right. Site header, footer, email signatures |
+| `dhm-logo-wordmark-{ink,white}.svg` | Wordmark with "MEDIA" beneath and monogram right. Wide hero or footer placements only |
+| `dhm-monogram-{ink,white}.svg` | Monogram alone. Social avatars, watermarks, loading states |
+| `dhm-monogram-vertical-large-{ink,white}.svg` / `-small-` | Monogram with vertical wordmark. Print, video end cards. Not for the website header |
+| `favicon.svg`, `favicon-32.png`, `favicon-180.png` (Apple touch), `favicon-512.png` | White monogram on an Ink tile, so the thin outlines stay legible at small sizes |
+
+- Header logo: `dhm-logo-horizontal`, 28px tall on mobile, 32px on desktop.
+- The logo is never gold. Gold is reserved for the single primary action (section 3).
+- Minimum height: 28px mobile, 32px desktop (header). Minimum clear space: the height of the "DH" monogram on all sides.
+- Alt text: "Drone Home Media" (never empty).
+- Do not stretch, recolor outside the two versions, rotate, add shadows or glows, or place on busy areas of a photo without the overlay from section 8.
+
+---
+
+## 3. Color Palette (Exact Values Only)
+
+| Role | Hex | Allowed Use |
+|------|-----|-------------|
+| Ink | `#111315` | Headings, primary buttons, dark sections, header over light pages, logo (light version) |
+| Charcoal | `#1C1F23` | Dark section backgrounds, footer |
+| Graphite | `#2A2D31` | Hover state for Ink buttons only; dividers on dark sections |
+| Body Text | `#3A3D42` | All body copy on light backgrounds |
+| Muted Text | `#6B6860` | Captions, meta, secondary labels on light backgrounds (never body paragraphs) |
+| Stone | `#F7F5F0` | Main page background |
+| Mist | `#EEEAE2` | Alternating sections, table header rows, card backgrounds on Stone |
+| White | `#FFFFFF` | Card surfaces, text on dark |
+| Silver | `#C9C6BF` | Body text on Ink/Charcoal; borders on light backgrounds |
+| DHM Gold | `#BF9B30` | ONE primary CTA per screen, plus the supporting accents listed in the gold rule (dark sections and photo overlays only, except the CTA) |
+| Deep Gold | `#8A6A1F` | Gold text/icons on White or Stone only (eyebrows, the recommended-package label). Never on Mist |
+| Error | `#B3261E` | Form error text and borders only |
+| Success | `#2E6B4F` | Success messages and checkmarks only |
+
+**Where these came from (Wix theme → new palette)**:
+
+| Wix theme color | Decision |
+|-----------------|----------|
+| `#BF9B30` gold | **Kept exactly** as DHM Gold; its use is restricted (gold rule below) |
+| `#000000` black | Softened to Ink `#111315` |
+| `#FFFFFF` white | Kept |
+| `#E8E8E8` light gray | Replaced by warm Mist `#EEEAE2` / Stone `#F7F5F0` |
+| `#C2C1C1` mid gray | Replaced by warm Silver `#C9C6BF` |
+| `#767474` dark gray | Replaced by Muted Text `#6B6860` (`#767474` fails 4.5:1 on Stone) |
+| `#EEF2C1` pale yellow | Retired |
+| `#3E81F6` blue | Retired (also retire the stray `#116DFF` and orange `#FA854F` found on the live site) |
+
+**The gold rule (most important rule in this document)**:
+- Exactly **one** gold-filled button visible per screen (viewport). It is always the primary booking action.
+- Gold buttons use **Ink text** (`#111315` on `#BF9B30` = 7.05:1). White text on gold is forbidden (2.64:1, fails WCAG).
+- **Supporting gold accents** (allowed in addition to the one gold button):
+  - Eyebrow labels above headings (Gold on Ink/Charcoal; Deep Gold on White/Stone).
+  - Stat numbers in the proof strip when it sits on a dark section ("20,000+", "2,000+", "5.0★").
+  - Star ratings on testimonials and review badges.
+  - 1–2px rules and dividers, and the underline on the active navigation item.
+  - Small line icons (24px max) on dark backgrounds.
+  - The "Most booked" marker and the 2px top border of the recommended package card.
+  - A 2px gold border or keyline framing one featured portfolio image per section.
+- Gold is never used for: body links, secondary or tertiary buttons, headings, body text, large fills, section or card backgrounds, or more than one highlighted card per section.
+- **Gold proportion: 5–10% of every page, measured by visible area across a full scroll.** Under 5% and the brand reads as plain black and white; over 10% and gold stops guiding the eye to the booking action. If a page runs over 10%, remove supporting accents first, never the primary button.
+- Target proportion per page: 60% Stone/White, 30–35% Ink/Charcoal (including dark sections and photography), 5–10% gold.
+
+**Hard rules**:
+- Use only the hex values above. No other colors, no opacity variations except the photo overlay in section 8.
+- Contrast minimum: 4.5:1 body text, 3:1 large text and UI (WCAG AA).
+- Verified pairs: Ink on Stone 17.1:1 · Body Text on Stone 10.0:1 · Muted Text on Stone 5.1:1 · Silver on Ink 10.9:1 · White on Ink 18.6:1 · Ink on Gold 7.05:1 · Gold on Charcoal 6.3:1 · Deep Gold on White 5.05:1 · Deep Gold on Stone 4.6:1 · Error on White 6.5:1 · Success on White 6.3:1.
+- Forbidden pairs: White on Gold (2.64:1) · Deep Gold on Mist (4.2:1).
+
+---
+
+## 4. Typography (Locked Sizes — No Stretching)
+
+**Font families** (self-host as WOFF2, `font-display: swap`, only the weights listed):
+- Headings: `Libre Baskerville`, Georgia, serif — weight 400 only (italic 400 allowed for one accent word per page, max).
+- Body, UI, buttons, prices: `Poppins`, system-ui, sans-serif — weights 400 (Regular) and 600 (SemiBold).
+- No other fonts. Libre Baskerville and Poppins are both kept from the Wix theme. Poppins Extra Light stays retired (too thin to read at body sizes), as do Madefor, Helvetica and Inter (used in v1.0–v1.4).
+- Poppins has proportional digits only (no tabular figures), so prices are not set with tabular numbers.
+- The logo wordmark is artwork, not live text. Never retype it in a web font.
+
+**Exact sizes by breakpoint** (use these px values only):
+
+| Element | Mobile (<640px) | Tablet (640–1023px) | Desktop (≥1024px) | Font |
+|---------|-----------------|---------------------|-------------------|------|
+| H1 | 34px | 42px | 52px | Libre Baskerville 400 |
+| H2 | 28px | 32px | 38px | Libre Baskerville 400 |
+| H3 | 22px | 24px | 26px | Libre Baskerville 400 |
+| H4 | 18px | 18px | 20px | Poppins 600 |
+| Body | 16px | 17px | 18px | Poppins 400 |
+| Lead (intro paragraph) | 18px | 19px | 20px | Poppins 400 |
+| Small / caption | 14px | 14px | 14px | Poppins 400 |
+| Eyebrow | 12px | 12px | 13px | Poppins 600, uppercase, letter-spacing 0.12em |
+| Button | 16px | 16px | 16px | Poppins 600 |
+| Price | 32px | 36px | 40px | Poppins 600 |
+
+**Hard rules**:
+- Font sizes change only at the two breakpoints above. No continuous scaling.
+- Forbidden: `vw`, `clamp()` with viewport units, percentage font sizes, any fluid type, and any size not in the table.
+- H1 is never more than 3× body size. Each heading level is smaller than the one above it, always.
+- One `<h1>` per page. Headings follow order (no skipping from H2 to H6). Never use a heading tag for styling body text.
+- Line-height: 1.15 headings, 1.6 body, 1.4 small text.
+- Max line length for body text: 68 characters (`max-width: 68ch`).
+- Alignment: left-aligned. Centered text only for the hero headline and short section intros (3 lines or fewer). Never center lists or package inclusions.
+- No italic body paragraphs. No ALL CAPS except eyebrows.
+
+---
+
+## 5. Spacing, Sizing & Radius (Exact Values Only)
+
+**Spacing scale** (use only these): `4, 8, 12, 16, 24, 32, 40, 48, 64, 80, 96, 128px`
+
+**Component sizes**:
+- Button height: 48px (large hero button: 56px). Horizontal padding: 28px.
+- Input height: 48px.
+- Card padding: 24px mobile, 32px desktop.
+- Section vertical padding: 64px mobile, 96px desktop. Hero: 96px mobile, 128px desktop.
+- Max content width: 1200px. Text-only content: 760px. Full-bleed photography may go edge to edge.
+- Grid gap: 24px mobile, 32px desktop.
+- Header height: 64px mobile, 80px desktop.
+
+**Corner radius**:
+- Buttons, single-line inputs, selects, the region price toggle and other controls: full pill (`border-radius: 999px`). Each region-toggle option is its own pill, 8px apart, so the toggle can wrap on mobile.
+- Multi-line text areas: 24px (the same curve as a 48px pill).
+- Inputs inside a pill get 24px side padding.
+- Cards, images, containers: 4px
+- Pills only on the controls listed above; never on cards, images or containers. No circles except avatar photos and 44px round icon buttons.
+
+**Hard rules**:
+- All spacing and sizing must use the values above. No arbitrary numbers.
+- Related items 8–16px apart. Sections 64–128px apart.
+- Generous whitespace is part of the brand. When in doubt, use the larger value.
+
+---
+
+## 6. Buttons & Links
+
+**Primary button (gold, one per screen)**:
+`background: #BF9B30; color: #111315; height: 48px; padding: 0 28px; border-radius: 999px; font: 600 16px Poppins;`
+Hover: background `#111315`, color `#FFFFFF` on light backgrounds; background `#FFFFFF`, color `#111315` on dark backgrounds.
+Label: "Book a shoot" (or "Book [Package Name]" inside the package component).
+
+**Label case**: buttons, links and navigation use sentence case, written exactly as in the approved copy deck (`docs/copy/`): "Book a shoot", "Compare packages", "Log in", "Send my request". Only proper nouns and package names are capitalized. Where this document and the copy deck differ on wording, the copy deck wins.
+
+**Secondary button (ink)**:
+`background: #111315; color: #FFFFFF; border: none;` same size and radius. Hover: `#2A2D31`.
+On dark backgrounds: `background: #FFFFFF; color: #111315;` Hover: `#EEEAE2`.
+
+**Tertiary button (outline)**:
+`background: transparent; color: #111315; border: 1px solid #111315;` Hover: background `#111315`, color `#FFFFFF`.
+On dark backgrounds: `color: #FFFFFF; border-color: #FFFFFF;`
+
+**Text link**: `color: #111315; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;` Hover: thickness 2px. On dark backgrounds: `#FFFFFF`. Body-text links are always underlined. Links are never gold.
+
+**Arrow link** (for "See Photography →" style links in cards): Poppins 600 16px, Ink, with a 16px arrow icon; underline on hover and focus.
+
+**Focus outline (all interactive elements)**: `2px solid #111315`, 3px offset on light backgrounds; `2px solid #FFFFFF` on dark.
+
+**Link rules**:
+- Same-site links open in the same tab. Never `target="_blank"` internally.
+- External links (booking portal, App Store, social, press articles, reviews): `target="_blank" rel="noopener noreferrer"`.
+- Phone: `href="tel:+16174106689"`. Email: `href="mailto:dronehomemedia@gmail.com"` **[CONFIRM: switch to a domain email?]**
+- Buttons are `<button>` or `<a class="button">`. Never a `<div>` with a click handler.
+- Every link and button label says what happens. Forbidden: "Click here", "Learn More", "Read More", "Submit", "Send", "Button".
+
+---
+
+## 7. Forms
+
+- Label above the input, Poppins 600 14px Ink. Placeholder text is never a label.
+- Inputs: 48px, White background, 1px Silver border (`#C9C6BF`), pill radius (text areas 24px). Focus: 2px Ink border.
+- Required fields: asterisk + `aria-required="true"`.
+- Error text: `#B3261E`, 14px, directly under the field, with a text explanation (not color alone).
+- Success: `#2E6B4F` message with checkmark icon, replacing the form.
+- On mobile, inputs and the submit button are full width.
+- **Handling**: Netlify Forms (`data-netlify="true"`, honeypot field). Notifications to dronehomemedia@gmail.com.
+- **Contact / quote form fields** (keep consistent site-wide): Name*, Email*, Phone*, Brokerage, Property address or town*, Service interest (Listing media package, Video, Drone, Matterport, Virtual staging, Brand marketing, Other), Target shoot date, Message.
+- Submit label: "Send my request".
+- Error text (per field): "Enter your [field name] so we can reply."
+- **Booking** happens on the existing order portal (`listings.dronehomemedia.com`). The site links to it; it does not rebuild it.
+- **Newsletter**: a single email field in the footer only. No popups, no timed modals, no exit-intent overlays.
+
+---
+
+## 8. Layout, Imagery & Responsiveness
+
+**Breakpoints** (only these):
+- Mobile: max-width 639px
+- Tablet: 640px–1023px
+- Desktop: min-width 1024px
+
+**Hard rules**:
+- Mobile-first. Single column on mobile.
+- Minimum tap target 44×44px.
+- No horizontal scroll at any width from 320px up.
+- Text sizes locked per breakpoint (section 4). Images may scale; text may not.
+
+**Imagery**:
+- Use only DHM's own photography and video. No stock. Each image must be real work.
+- Every image: `object-fit: cover` inside a fixed aspect-ratio box. Never set both width and height in a way that distorts. Allowed ratios: 3:2 (standard photo), 16:9 (video, hero), 4:5 (portrait/mobile features), 1:1 (team).
+- Logos (press, brokerage): `object-fit: contain`, uniform height 28px mobile / 32px desktop, grayscale or single-color Silver/Muted, never stretched.
+- Text over photography: Ink overlay at 55% opacity (`rgba(17,19,21,0.55)`) or a bottom gradient from transparent to 70% Ink. This is the only allowed opacity value.
+- Formats: AVIF with WebP fallback via `<picture>`, `srcset` with 640/1024/1600/2400 widths, `loading="lazy"` on everything below the fold, `fetchpriority="high"` on the hero image.
+- Hero video: muted, looped, `playsinline`, under 6MB, with a poster image; never autoplay with sound. Provide a pause control.
+- Every image has descriptive, unique `alt` text naming the property type and town where known (e.g., "Twilight exterior of a shingle-style home in Wellesley").
+
+---
+
+### 8a. Section Patterns & Page Blueprints
+
+Every page is built only from these patterns. Variety comes from choosing between options, never from inventing new layouts. Visual reference: the "DHM layout options and page blueprints" whiteboard. **[CONFIRM: option choices — recommended options shown in bold]**
+
+| # | Pattern | Options | Where |
+|---|---------|---------|-------|
+| 1 | Hero | **A full-bleed listing photo, text bottom-left** · B split, text 5 / photo 7 · C video reel, centered | A most pages · B Packages, About · C Portfolio only |
+| 2 | Proof strip | **A dark stats band + press row** · B light rating bar + logos | A Home, service pages · B region pages |
+| 3 | Featured work | **A mosaic, one large + two** · B horizontal gallery | A Home, region pages · B service pages |
+| 4 | Packages | **A photo-topped cards + region toggle** · B plain cards + comparison table | A wherever packages appear · B under A on /packages only |
+| 5 | Content split | **A photo 7 / text 5, sides alternate** · B full-bleed photo + floating card · C before/after slider | A default · B one highlight per page · C twilight and virtual staging only |
+| 6 | Reviews | **A one large quote** · B three review cards | A Home, About · B Packages, region pages |
+| 7 | Closing CTA | **A dark band, one gold button** · B photo + request form | A ready-to-book pages · B Packages, region pages |
+| 8 | Header / mobile bar / footer | One design each | Every page |
+
+**Rhythm rules**:
+- Never two dark sections, or the same pattern, back to back. Exception: the closing band and footer may join as one dark block.
+- Photography takes the larger share of every split (7 of 12 columns). At least one full-bleed image per page.
+- When Split A repeats on a page, the photo switches sides each time.
+- The header's "Book a shoot" is an ink outline whenever another gold button is on screen (the hero, the recommended package card, the closing band, the request form), and gold otherwise. On mobile, the sticky booking bar appears once the hero scrolls away and hides while another gold button is on screen.
+
+**Page blueprints (top to bottom)**:
+- **Home**: Hero A · Proof A · Work A · Packages A · Split A (photography) · Split A flipped (video) · Reviews A · How it works (3 steps) · Service areas · Split B (portal and app) · Close A · Footer
+- **Packages** (`/packages`): Hero B · Packages A + region toggle · Packages B table · Add-ons · Reviews B · Pricing FAQ · Close B · Footer
+- **Service pages**: Hero A · Proof A · Split A (what's included) · Work B · Split C (where it applies) · Packages A · FAQ · Close A · Footer
+- **Portfolio** (`/portfolio`): Hero C · Filter tabs (All, Estates, Waterfront, Twilight, Video) · Image grid with full-screen viewer · Close A · Footer
+- **Region pages**: Hero A (local photo) · Proof B · Split A (local intro) · Work A (local shoots) · Packages A · Reviews B (local agents) · Towns served · Region FAQ · Close B · Footer
+- **About / Our Team**: Hero B · Split A (story) · Proof A · Team grid · Press row · Reviews A · Close A · Footer
+
+---
+
+## 9. Accessibility, Performance & Code Quality
+
+- Semantic HTML: landmarks (`header`, `nav`, `main`, `footer`), one `<h1>`, ordered headings, lists as `<ul>`/`<ol>`, tables as `<table>`.
+- Visible focus states on every interactive element. Skip-to-content link.
+- Color is never the only indicator of meaning.
+- WCAG 2.2 AA throughout. Respect `prefers-reduced-motion` (no parallax, no autoplay video, fades only).
+- Unique `<title>` (≤60 characters) and meta description (≤155 characters) on every page.
+- No empty links or buttons; icon-only buttons need `aria-label`.
+- Performance budget (mobile, Slow 4G): LCP under 2.5s, CLS under 0.1, total page weight under 1.5MB excluding hero video. No jQuery, no slider libraries, no page builders. Plain HTML, CSS and minimal vanilla JS.
+- Motion: fades and 8–16px slide-ups only, 200–300ms, `ease-out`. No bouncing, spinning or parallax.
+
+---
+
+## 10. UX Rules for Drone Home Media
+
+**Every page**:
+- Primary CTA: "Book a shoot" (gold, links to the booking portal or the relevant package order form).
+- Secondary CTA: "Compare packages" (to `/packages`) or "Call 617-410-6689".
+- Header: logo, navigation, "Log in" as a text link, "Book a shoot" gold button. On mobile, a sticky bottom bar with "Book a shoot" and a "Call" button with a phone icon.
+- Proof within the first two screens: stats, press logos and Google rating.
+
+**Homepage order**:
+1. Hero: full-bleed real listing photo or video, H1, one-line value statement, "Book a shoot" + "Compare packages".
+2. Proof strip: 20,000+ homes · 2,000+ agents · Since 2015 · next-day delivery; press logos.
+3. Featured work: 3–6 listings from the portfolio, large images, property type + town.
+4. Packages component (section 10a).
+5. Services grid: Photography, Video, Drone, Twilight, Floor Plans, Matterport, Virtual Staging, Brand Marketing — each card links to its page.
+6. Testimonials: 3 agent quotes with name, brokerage and photo, plus Google rating.
+7. How it works: Book online → We shoot → Next-day delivery in your portal.
+8. Service areas: regions linked to their pages.
+9. Client portal and app (short).
+10. Closing CTA on a dark section.
+
+**10a. Packages component (replaces the current section)**:
+- Three columns on desktop, horizontal swipe cards with visible next-card edge on mobile. Order: Starter, Essentials, Signature.
+- Each card: package name (H3), one-sentence "best for" line, price, savings as a small line under the price ("Save $151 vs. booking separately"), key inclusions list, delivery time, and a button labeled "Book [Package]".
+- **Prices (from Aryeo, "All Other Companies" rate — the public default)**:
+
+| Package | Price | Savings shown | À la carte value |
+|---------|-------|---------------|------------------|
+| Starter | **[CONFIRM]** | $151 | — |
+| Essentials | $799 | $151 | $950 |
+| Signature | $1,149 | $251 | $1,400 |
+
+- **Regional pricing**: Aryeo also has a "CT & Western MA" rate (Signature $999). Show a two-option toggle above the cards — "Eastern MA, RI & NH" / "Connecticut & Western MA" — that swaps prices live. Default to the Eastern MA rate. **[CONFIRM: Starter and Essentials CT & Western MA prices, and whether any other rate groups should be public]**
+- Prices live in one data file (`/data/packages.json`) so they can be updated in one place and reused by the comparison table, region pages and `Offer` schema.
+- **Booking**: buttons link to the Aryeo order form. The current form is shared by all packages; if separate Aryeo order forms are created per package, swap each button's link in `packages.json`. **[CONFIRM: per-package order form links]**
+- Recommended package: Ink card on a Stone section with a "Most booked" eyebrow in Gold and the only gold button in the section. The other two cards use secondary (Ink) buttons. **[CONFIRM: which package is most booked — currently assumed Essentials]**
+- The full comparison table is always visible on `/packages` (section id `compare`); the Home packages section links to it with "Compare every feature" (`/packages#compare`). The table (rows: photos, drone photos, floor plans, walkthrough video, cinematic video, agent on camera, vertical reels, property website, delivery time). Checkmarks in Success green with text labels for screen readers.
+- Add-ons appear on `/packages` only, as a section of cards ("Add to any package"): name, one line and price, rendered from `data/packages.json`. Rush delivery is not listed until the copy deck adds it. The Home packages section has no add-ons row.
+- Card wording ("best for", inclusions, delivery) and the comparison rows also live in `data/packages.json`, matching the copy deck word for word.
+- If prices vary by home size, a square-footage selector above the cards updates all prices live. **[CONFIRM: pricing by sq ft?]**
+- Inclusions are left-aligned lists, never centered paragraphs.
+
+**Content rules**:
+- No placeholder or lorem ipsum in final output. Where content is missing, use a clearly marked `[TODO: ...]` and list it in the build notes.
+- Reuse strong live-site copy (package inclusions, service descriptions); rewrite hype language to match the voice in section 1.
+
+---
+
+## 11. Absolute Don'ts
+
+- Do not invent colors, fonts, sizes, spacing, radii or opacity values.
+- Do not put more than one gold button on a screen, use white text on gold, or let gold exceed 10% of a page.
+- Do not use fluid/vw text or any font size outside section 4.
+- Do not use pills outside buttons, inputs and toggles, drop shadows heavier than `0 1px 2px rgba(17,19,21,0.08)`, gradients other than the photo overlay, or glassmorphism.
+- Do not stretch or distort any image or logo.
+- Do not add popups, modals on load, chat widgets or cookie walls that cover content.
+- Do not open internal links in a new tab.
+- Do not create clickable divs.
+- Do not use "Click here", "Learn More", "Book Now" (use "Book a shoot"), or ALL CAPS headings.
+- Do not use stock photography.
+- Do not produce generic AI-looking layouts (icon-in-circle feature grids, gradient blobs, three identical centered cards with no hierarchy).
+
+---
+
+## 12. Business Facts & Site Map
+
+**Contact (use exactly)**:
+- Phone: 617-410-6689, `tel:+16174106689`
+- Email: dronehomemedia@gmail.com **[CONFIRM: domain email]**
+- Address: 32 John H. Finley III Way, Framingham, MA 01701 (confirmed; matches the Google Business Profile). Update any directory listing that still shows Sturbridge.
+- Hours: Google Business Profile shows opening at 8 AM Monday. **[CONFIRM: full weekly hours for schema and footer]**
+- Booking platform: Aryeo. Order form: https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d
+- Client log in: https://listings.dronehomemedia.com/login
+- Client portal: https://listings.dronehomemedia.com/portal
+- iOS app: https://apps.apple.com/us/app/drone-home-media/id6450371630
+- Social: Instagram, Facebook, LinkedIn, YouTube **[CONFIRM: exact profile URLs]**
+- Google Analytics 4 Measurement ID: `G-N1LMWRQWHC`
+- Verification meta tags (copy exactly into every page `<head>`; read from the live Wix site):
+  - `<meta name="google-site-verification" content="pB6zeiRhNGTPNBxFagzajMulooWJ3QR_WVYIKWoXkZk">`
+  - `<meta name="msvalidate.01" content="9EF4194C8562C7CABD58D1A54EDEB8FD">` (Bing)
+  - `<meta name="p:domain_verify" content="dba91176a855b4c6a0f238d585f6140e">` (Pinterest)
+- Google rating: 5.0★, 30 reviews. Google category: Photographer (consider adding "Real estate photographer" as a category in the Business Profile).
+- Photography and video: all images on the site are owned by DHM. Use only DHM work; the owner will supply a curated set.
+
+**Service area**: All of Massachusetts (Greater Boston, Worcester County, Western MA, Cape Cod & Islands), Rhode Island, Connecticut, southern New Hampshire and Vermont.
+
+**Main navigation**:
+- Listing Media: Photography, Video, Drone, Floor Plans, Matterport, Virtual Staging
+- Packages
+- Portfolio (new)
+- Brand Marketing: Social Media Management, Content Production, Digital Brand Audits
+- About: Our Team, Service Areas, FAQs, Blog, Contact
+- Log in (text link) · Book a shoot (gold button)
+
+**Live URL list (preserve exactly, served as `/slug/index.html` on Netlify)**:
+
+| URL | Page | Action |
+|-----|------|--------|
+| `/` | Home | Keep |
+| `/services` | Services overview | Keep |
+| `/real-estate-photography` | Photography | Keep (add H1) |
+| `/video-production` | Video Production | Keep |
+| `/video-options` | Video options | Keep **[CONFIRM: merge into /video-production?]** |
+| `/real-estate-virtual-staging` | Virtual Staging | Keep |
+| `/real-estate-floor-plans` | Floor Plans | Keep |
+| `/matterport` | Matterport | Keep |
+| `/brand-marketing` | Brand Marketing | Keep |
+| `/social-media-management` | Social Media Management | Keep |
+| `/create-package` | Content Production | Keep |
+| `/digital-brand-audits` | Digital Brand Audits | Keep |
+| `/build-package-social-media-marketing` | Build Package | Keep |
+| `/accelerate-package-social-media-marketing` | Accelerate Package | Keep |
+| `/signature-package-social-media-marketing` | Signature Package (social) | Keep |
+| `/about` | About | Keep (fix title) |
+| `/our-team` | Our Team | Keep |
+| `/contact-us` | Contact | Keep |
+| `/areas-we-serve` | Service Areas | Keep (link all regions) |
+| `/boston-real-estate-photography` | Region: Greater Boston | Rewrite to template |
+| `/worcester-county-real-estate-photography` | Region: Worcester County | Rewrite to template |
+| `/real-estate-photography-western-massachusetts` | Region: Western MA | Rewrite to template |
+| `/cape-cod-real-estate-photography` | Region: Cape Cod & Islands | Rewrite to template |
+| `/rhode-island-real-estate-photography` | Region: Rhode Island | Rewrite to template |
+| `/connecticut-real-estate-photography` | Region: Connecticut | Rewrite to template |
+| `/frequently-asked-questions` | FAQs | Keep (add FAQ schema) |
+| `/blog` | Blog | Keep |
+| `/case-studies` | Case studies | Keep **[CONFIRM: blog or case studies? Fix footer link]** |
+| `/home-preparation` | Home Prep Guide | Keep |
+| `/working-with-drone-home-media` | Working With DHM | Keep |
+| `/terms-and-conditions` | Terms | Keep |
+| `/accessibility-statement` | Accessibility | Keep |
+| `/redfin` | Unknown | **[CONFIRM: purpose]** |
+| `/blank-18` | "Coming Soon" website design | 301 → `/brand-marketing`; remove from sitemap |
+| `/packages` | Packages (new) | New |
+| `/portfolio` | Portfolio (new) | New |
+| Blog post URLs | From blog-posts-sitemap.xml | Keep all **[TODO: export list]** |
+
+**Region page template**: H1 "[Region] Real Estate Photography & Video"; intro naming specific towns and neighborhoods; property types common there (e.g., Back Bay brownstones, Cape shingle-style, Newport waterfront); 3–6 portfolio images from that region; packages summary with link to `/packages`; one testimonial from an agent in that region; 4–5 region-specific FAQs; list of towns served; closing CTA. Minimum 600 words of unique content. Never swap-the-name duplicates.
+
+---
+
+## 13. Living Document & Change Propagation (Critical)
+
+This document is a living guide.
+
+**Hard rule for the AI**:
+- If the user requests a design, spacing, color, typography, component or functional change for any reason, the AI must:
+  1. Make the change on the site.
+  2. Immediately update this guidelines document with the new rule so future pages stay consistent.
+- Changes apply **site-wide by default**.
+- Only limit a change to one page if the user explicitly says "only this page", "just the homepage", or similar.
+- After updating the document, confirm the new rule in the reply and add a line to the Change Log (section 16).
+
+---
+
+## 14. SEO Migration Rules (Critical)
+
+**Preserve existing URLs**:
+- Keep every URL in section 12 exactly the same (they are already indexed).
+- Do not change slugs unless the user explicitly asks.
+- Start from existing titles and meta descriptions; fix broken ones (e.g., "About | My SiteAbout Us").
+
+**Redirects**:
+- Any changed URL gets a permanent 301 in Netlify `_redirects`, pointing to the closest matching page.
+- Never redirect multiple old URLs to the homepage. No redirect chains.
+- Keep redirects live at least 1 year (preferably indefinitely).
+
+**On-page**:
+- One H1 per page containing the page's main keyword and, for region pages, the region.
+- Canonical tag on every page. `robots.txt` and XML sitemap at launch.
+- Structured data: `LocalBusiness` (name, address, phone, geo, service area, hours, sameAs social links), `Service` for each service page, `Offer` for each package with price, `AggregateRating`/`Review` only for reviews that are visible on the page, `FAQPage` on FAQ sections, `BreadcrumbList` site-wide.
+- Name, address and phone must match the Google Business Profile character for character.
+
+**Launch & monitoring**:
+- Keep the Google, Bing and Pinterest verification tags from section 12 so ownership carries over without re-verifying.
+- **Reviews**: 30 reviews against 20,000+ homes is the biggest local-SEO gap. Add a review request to the Aryeo delivery email linking to the Google review form, and show live reviews on the site.
+- Submit the new sitemap after launch. Monitor 404s and indexing for the first 2 weeks.
+- Expect temporary ranking movement while Google recrawls.
+
+**Analytics**:
+- GA4 on every page, in the `<head>`. Track as conversions: clicks on any "Book" button, phone clicks, form submissions, App Store clicks.
+
+---
+
+## 15. Quick AI Prompt (Copy & Paste Exactly)
+
+```
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.5 exactly. No deviations.
+
+Colors only: #111315 ink, #1C1F23 charcoal, #2A2D31 graphite (ink hover only),
+#3A3D42 body text, #6B6860 muted, #F7F5F0 stone bg, #EEEAE2 mist, #FFFFFF,
+#C9C6BF silver, #BF9B30 gold, #8A6A1F deep gold (text on white/stone only),
+#B3261E error, #2E6B4F success.
+GOLD RULE: one gold button per screen, always the booking action, ink text on gold.
+Gold accents total 5–10% of each page: eyebrows, dark-section stats, star ratings,
+thin rules, active nav underline, small icons on dark, recommended-package marker.
+Never white text on gold. Links, headings and body text are never gold.
+
+Fonts: Libre Baskerville 400 headings, Poppins 400/600 everything else. Locked sizes:
+Mobile:  H1 34 H2 28 H3 22 Body 16
+Tablet:  H1 42 H2 32 H3 24 Body 17
+Desktop: H1 52 H2 38 H3 26 Body 18
+Buttons 16px Poppins 600. Eyebrows 12–13px uppercase 0.12em. No vw, no clamp, no fluid text.
+
+Spacing only: 4,8,12,16,24,32,40,48,64,80,96,128px.
+Radius: full pill for buttons, inputs and toggles (text areas 24px), 4px cards/images.
+Buttons 48px tall. Focus: 2px solid ink (white on dark).
+Images: object-fit cover in fixed ratios (3:2, 16:9, 4:5, 1:1). Never stretched.
+Only DHM's own photography. No popups.
+
+Packages: Starter, Essentials, Signature with prices, recommended tier marked,
+per-package booking links, compare table, add-ons.
+Primary CTA "Book a shoot" (sentence case labels, as in docs/copy). Never "Learn More", "Click here" or "Book Now".
+Internal links same tab. External target="_blank" rel="noopener noreferrer".
+Semantic HTML, one H1, WCAG AA, LCP < 2.5s mobile.
+Preserve all URLs in section 12; 301 any changes. Netlify Forms. GA4 G-N1LMWRQWHC + verification tags on every page.
+Logos from /assets/logo only (Ink on light, White on dark). Prices from /data/packages.json.
+Build every page only from the section patterns and blueprints in 8a.
+No placeholder text. No generic AI look.
+
+IMPORTANT: If I request any design or functional change, update this guidelines document
+with the new rule so it applies site-wide unless I say "only this page".
+```
+
+---
+
+## 16. Change Log
+
+- **v1.5** (2026-12-14): Body and UI font changed from Inter to Poppins 400/600 at the owner's request (section 4); Libre Baskerville headings unchanged; Poppins has no tabular figures, so prices drop that rule. Buttons, inputs, selects and the region toggle changed from 2px corners to full pills, text areas 24px; each toggle option is now its own pill (sections 5, 6, 7, 11). Desktop header: nav items 12px apart and never wrap, header items 16px apart, and the logo never shrinks, so the wider font fits at 1024px.
+- **v1.4** (2026-12-14): Copy deck `docs/copy/home-and-packages.md` approved and applied. Button, link and navigation labels switched to sentence case to match it ("Book a shoot", "Compare packages", "Log in", "Send my request"), and the copy deck now wins on wording (section 6). Header and mobile-bar gold behavior extended to every in-page gold button (section 8a). Comparison table always visible on `/packages`; add-ons moved to their own `/packages` section; card and table wording kept in `data/packages.json` (section 10a). Request-form error text added (section 7).
+- **v1.3** (2026-12-13): Added section 8a: eight section patterns with layout options, rhythm rules, header gold-button behavior, and section-by-section blueprints for Home, Packages, service, Portfolio, region and About pages. Matches the layout whiteboard.
+- **v1.2** (2026-12-13): Gold proportion changed from under 5% to a 5–10% range per page. Added the list of supporting gold accents (eyebrows, dark-section stats, star ratings, thin rules, active nav underline, small icons on dark, featured-image keyline). One gold button per screen and ink text on gold are unchanged.
+- **v1.1** (2026-12-13): Logo files converted from the owner's Illustrator originals into Ink/White SVG and PNG sets plus favicons (section 2). Wix theme colors mapped to the new palette; gold `#BF9B30` confirmed (section 3). Poppins retired, Libre Baskerville kept (section 4). Package prices and the regional price toggle added (section 10a). Address confirmed as Framingham; Aryeo booking; GA4 `G-N1LMWRQWHC`; Google, Bing and Pinterest verification tags; 5.0★ / 30 Google reviews (section 12).
+- **v1.0** (2026-12-13): First version, based on the site audit. Gold limited to one primary action per screen with ink text (white on gold failed contrast at 2.64:1). Type reduced from 4 families and 17 sizes to Libre Baskerville + Inter on a locked scale. Button text raised from 10px to 16px. Radius standardized to 2px/4px. Newsletter popup removed. Packages rebuilt as a priced comparison component. URL list and region page template added.
+
+---
+
+*Version 1.5 — Strict + Living Document. Use with every AI session.*

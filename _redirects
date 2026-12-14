@@ -1,0 +1,9 @@
+# Permanent redirects from old Wix URLs (guidelines section 14). Keep for at least one year.
+/blank-18    /brand-marketing    301
+
+# Keep project files off the public site
+/docs/*            /404.html  404!
+/CLAUDE.md         /404.html  404!
+/CONTENT-TODO.md   /404.html  404!
+/partials/*        /404.html  404!
+/scripts/*         /404.html  404!

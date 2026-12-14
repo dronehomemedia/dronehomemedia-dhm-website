@@ -1,0 +1,100 @@
+{
+  "_note": "Prices from Aryeo. 'eastern' = the 'All Other Companies' rate (public default, covers Eastern MA, RI and NH). 'ct_western_ma' = the 'CT & Western MA' rate. null = still missing; the site shows [TODO] until filled. Card and table wording follows docs/copy/home-and-packages.md word for word. Run `node scripts/build.mjs` after editing.",
+  "regions": [
+    {
+      "id": "eastern",
+      "label": "Eastern MA, RI and NH",
+      "default": true
+    },
+    {
+      "id": "ct_western_ma",
+      "label": "Connecticut and Western MA"
+    }
+  ],
+  "booking_url": "https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d",
+  "packages": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "best_for": "Listings that need the essentials",
+      "price": {
+        "eastern": null,
+        "ct_western_ma": null
+      },
+      "savings": 151,
+      "savings_confirmed": false,
+      "recommended": false,
+      "booking_url": null,
+      "inclusions": [
+        "Up to 42 photos",
+        "Up to 10 drone photos",
+        "Floor plans",
+        "Branded and unbranded property website"
+      ],
+      "delivery": "Next business day"
+    },
+    {
+      "id": "essentials",
+      "name": "Essentials",
+      "best_for": "Everyday listings that need video",
+      "price": {
+        "eastern": 799,
+        "ct_western_ma": null
+      },
+      "savings": 151,
+      "savings_confirmed": true,
+      "recommended": true,
+      "booking_url": null,
+      "inclusions": [
+        "Everything in Starter, plus a 45–90 second walkthrough video"
+      ],
+      "delivery": "Photos next business day · video in 3–5 business days"
+    },
+    {
+      "id": "signature",
+      "name": "Signature",
+      "best_for": "Statement listings and your personal brand",
+      "price": {
+        "eastern": 1149,
+        "ct_western_ma": 999
+      },
+      "savings": 251,
+      "savings_confirmed": true,
+      "recommended": false,
+      "booking_url": null,
+      "inclusions": [
+        "Everything in Starter, plus the 1–2 minute cinematic Platinum Video and two vertical social reels"
+      ],
+      "delivery": "Photos next business day · video and reels in 3–5 business days"
+    }
+  ],
+  "comparison": [
+    { "feature": "Edited interior and exterior photos", "values": ["Up to 42", "Up to 42", "Up to 42"] },
+    { "feature": "Edited drone photos", "values": ["Up to 10", "Up to 10", "Up to 10"] },
+    { "feature": "Detailed floor plans", "values": ["Included", "Included", "Included"] },
+    { "feature": "Branded and unbranded property website", "values": ["Included", "Included", "Included"] },
+    { "feature": "Walkthrough video, about 45–90 seconds", "values": [null, "Included", null] },
+    { "feature": "Platinum Video, cinematic, about 1–2 minutes, with drone footage", "values": [null, null, "Included"] },
+    { "feature": "Agent on camera or voice-over", "values": [null, null, "Optional"] },
+    { "feature": "Vertical social media reels", "values": [null, null, "2"] },
+    { "feature": "Photos, floor plans and website", "values": ["Next business day", "Next business day", "Next business day"] },
+    { "feature": "Video and reels", "values": [null, "3–5 business days", "3–5 business days"] }
+  ],
+  "addons": [
+    {
+      "name": "Twilight photography",
+      "description": "The listing at dusk, lit from inside.",
+      "price": null
+    },
+    {
+      "name": "Virtual staging",
+      "description": "Empty or dated rooms, digitally furnished.",
+      "price": null
+    },
+    {
+      "name": "Matterport 3D tour",
+      "description": "A walk-through for buyers who can't visit in person.",
+      "price": null
+    }
+  ]
+}

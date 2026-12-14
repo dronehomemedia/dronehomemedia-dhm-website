@@ -1,0 +1,173 @@
+#!/usr/bin/env node
+/*
+ * Drone Home Media — in-place build.
+ * Fills marker blocks in every page's .html so the shared header/footer stay
+ * identical and package data comes from one file (data/packages.json).
+ *
+ *   <!-- @partial header -->   ... <!-- /@partial -->   ← partials/header.html
+ *   <!-- @packages -->         ... <!-- /@packages -->  ← region toggle + cards
+ *   <!-- @packages note -->    ... <!-- /@packages -->  ← same, with the note under the toggle
+ *   <!-- @compare -->          ... <!-- /@compare -->   ← comparison table + book buttons
+ *   <!-- @addons -->           ... <!-- /@addons -->    ← add-on cards with prices
+ *   <!-- @offers-schema -->    ... <!-- /@offers-schema --> ← Offer JSON-LD
+ *
+ * Copy inside the rendered blocks follows docs/copy/home-and-packages.md.
+ * Run: node scripts/build.mjs   (safe to run repeatedly)
+ */
+import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
+import { join, dirname, relative } from "node:path";
+import { fileURLToPath } from "node:url";
+
+const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+const data = JSON.parse(readFileSync(join(root, "data/packages.json"), "utf8"));
+const SKIP = new Set(["node_modules", "partials", "docs", "scripts", ".git", "assets", "fonts", "css", "js", "data", ".netlify"]);
+
+const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+const money = (n) => "$" + Number(n).toLocaleString("en-US");
+const todo = (what) => `<span class="todo">[TODO${what ? ": " + esc(what) : ""}]</span>`;
+const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+const defaultRegion = (data.regions.find((r) => r.default) || data.regions[0]).id;
+const bookUrl = (p) => p.booking_url || data.booking_url;
+const bookButton = (p, extra = "") =>
+  `<a class="button ${p.recommended ? "button--gold" : "button--ink"}${extra}" data-book href="${esc(bookUrl(p))}" target="_blank" rel="noopener noreferrer">Book ${esc(p.name)}</a>`;
+
+function renderPrice(pkg) {
+  return data.regions.map((r) => {
+    const v = pkg.price[r.id];
+    const hidden = r.id === defaultRegion ? "" : " hidden";
+    return `<span data-region="${r.id}"${hidden}>${v == null ? todo() : esc(money(v))}</span>`;
+  }).join("");
+}
+
+function renderPackages(args) {
+  const note = args.includes("note") ? `\n  <p class="region-toggle__note small">Prices change with the region of the property.</p>` : "";
+  const toggle = `<div class="region-toggle-wrap">
+<fieldset class="region-toggle" data-region-toggle>
+  <legend>Pricing for</legend>
+  <div class="region-toggle__options">
+${data.regions.map((r) => `    <input type="radio" name="region" id="region-${r.id}" value="${r.id}"${r.id === defaultRegion ? " checked" : ""}><label for="region-${r.id}">${esc(r.label)}</label>`).join("\n")}
+  </div>
+</fieldset>${note}
+</div>`;
+
+  const cards = data.packages.map((p) => {
+    const rec = p.recommended;
+    const savings = p.savings
+      ? `Save ${esc(money(p.savings))} vs. booking separately${p.savings_confirmed ? "" : " " + todo("confirm")}`
+      : "";
+    return `
+  <li class="package${rec ? " package--recommended" : ""}">
+    <div class="media media--placeholder ratio-3x2 package__photo">${todo("photo")}</div>
+    <div class="package__body">
+      <div class="package__marker">${rec ? '<span class="eyebrow">Most booked</span>' : ""}</div>
+      <h3>${esc(p.name)}</h3>
+      <p class="package__best">${esc(p.best_for)}</p>
+      <p class="package__price" aria-live="polite">${renderPrice(p)}</p>
+      <p class="package__savings">${savings}</p>
+      <ul class="package__list">
+${p.inclusions.map((i) => `        <li>${CHECK}<span>${esc(i)}</span></li>`).join("\n")}
+      </ul>
+      <p class="package__delivery">${esc(p.delivery)}</p>
+      ${bookButton(p)}
+    </div>
+  </li>`;
+  }).join("");
+
+  return `${toggle}\n<ul class="packages">${cards}\n</ul>`;
+}
+
+function renderCompare() {
+  const cell = (v) => {
+    if (v == null) return `<td><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`;
+    if (v === "Included") return `<td><span class="compare__check">${CHECK}Included</span></td>`;
+    return `<td>${esc(v)}</td>`;
+  };
+  const head = data.packages.map((p) => `<th scope="col">${esc(p.name)}</th>`).join("");
+  const rows = data.comparison.map((r) =>
+    `      <tr><th scope="row">${esc(r.feature)}</th>${r.values.map(cell).join("")}</tr>`
+  ).join("\n");
+  return `<div class="compare" tabindex="0" role="region" aria-labelledby="compare-title">
+  <table>
+    <thead><tr><th scope="col">Feature</th>${head}</tr></thead>
+    <tbody>
+${rows}
+    </tbody>
+  </table>
+</div>
+<div class="button-row compare__buttons">
+  ${data.packages.map((p) => bookButton(p)).join("\n  ")}
+</div>`;
+}
+
+function renderAddons() {
+  const items = data.addons.map((a) => `  <li class="addon">
+    <h3>${esc(a.name)}</h3>
+    <p>${esc(a.description)}</p>
+    <p class="addon__price">${a.price == null ? todo() : esc(money(a.price))}</p>
+  </li>`).join("\n");
+  return `<ul class="addons grid grid--3">\n${items}\n</ul>`;
+}
+
+function renderOffers() {
+  const offers = [];
+  for (const p of data.packages) {
+    const v = p.price[defaultRegion];
+    if (v == null) continue; // never publish a price we don't have
+    offers.push({
+      "@type": "Offer",
+      name: `${p.name} listing media package`,
+      price: String(v),
+      priceCurrency: "USD",
+      url: bookUrl(p),
+    });
+  }
+  const json = {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: "Listing media packages",
+    itemListElement: offers,
+  };
+  return `<script type="application/ld+json">\n${JSON.stringify(json, null, 2)}\n</script>`;
+}
+
+const partials = {};
+for (const f of readdirSync(join(root, "partials"))) {
+  partials[f.replace(/\.html$/, "")] = readFileSync(join(root, "partials", f), "utf8").trim();
+}
+
+const renderers = {
+  partial: (args) => {
+    if (!(args in partials)) throw new Error(`unknown partial "${args}"`);
+    return partials[args];
+  },
+  packages: renderPackages,
+  compare: renderCompare,
+  addons: renderAddons,
+  "offers-schema": renderOffers,
+};
+
+// <!-- @name args --> ... <!-- /@name -->  (a function replacer, so "$151" is never read as a backreference)
+const MARKER = /<!-- @([\w-]+)((?: [^>]*?)?) -->[\s\S]*?<!-- \/@\1(?: [^>]*?)? -->/g;
+
+function processFile(file) {
+  const before = readFileSync(file, "utf8");
+  const html = before.replace(MARKER, (_, name, rawArgs) => {
+    const args = rawArgs.trim();
+    const render = renderers[name];
+    if (!render) throw new Error(`${relative(root, file)}: unknown marker @${name}`);
+    return `<!-- @${name}${args ? " " + args : ""} -->\n${render(args)}\n<!-- /@${name} -->`;
+  });
+  if (html !== before) {
+    writeFileSync(file, html);
+    console.log("built", relative(root, file));
+  }
+}
+
+function walk(dir) {
+  for (const name of readdirSync(dir)) {
+    const p = join(dir, name);
+    if (statSync(p).isDirectory()) { if (!SKIP.has(name)) walk(p); }
+    else if (name.endsWith(".html")) processFile(p);
+  }
+}
+walk(root);
