@@ -140,9 +140,20 @@
 
   <!-- 1A Hero: full-bleed listing photo, text bottom-left -->
   <section class="hero on-photo" data-hero aria-labelledby="hero-title">
-    <div class="hero__media media media--placeholder">
-      <span class="todo">[TODO: hero photo or 10–20 second clip of a luxury listing]</span>
+    <div class="hero__media media">
+      <picture>
+        <source type="image/avif" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.avif 640w, /assets/photos/hero-home-2025-poster-1024.avif 1024w, /assets/photos/hero-home-2025-poster-1600.avif 1600w, /assets/photos/hero-home-2025-poster-2400.avif 2400w">
+        <source type="image/webp" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.webp 640w, /assets/photos/hero-home-2025-poster-1024.webp 1024w, /assets/photos/hero-home-2025-poster-1600.webp 1600w, /assets/photos/hero-home-2025-poster-2400.webp 2400w">
+        <img src="/assets/photos/hero-home-2025-poster-1600.jpg" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.jpg 640w, /assets/photos/hero-home-2025-poster-1024.jpg 1024w, /assets/photos/hero-home-2025-poster-1600.jpg 1600w, /assets/photos/hero-home-2025-poster-2400.jpg 2400w" width="2400" height="1350" alt="Aerial view of a harbor town and its waterfront on the New England coast" fetchpriority="high">
+      </picture>
+      <video id="hero-video" class="hero__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"
+        data-src-desktop="/assets/photos/hero-home-2025-1080.mp4"
+        data-src-mobile="/assets/photos/hero-home-2025-720.mp4"></video>
     </div>
+    <button class="hero__pause" type="button" data-video-toggle aria-controls="hero-video" aria-label="Pause background video" aria-pressed="false" hidden>
+      <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+      <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+    </button>
     <div class="container">
       <div class="hero__content">
         <span class="eyebrow">Listings, elevated.</span>

@@ -223,7 +223,8 @@ a:hover { text-decoration-thickness: 2px; }
 .dark h1, .dark h2, .dark h3, .dark h4 { color: var(--white); }
 .dark a { color: var(--white); }
 .dark :focus-visible { outline-color: var(--white); }
-.dark .eyebrow, .on-photo .eyebrow { color: var(--gold); }  /* Gold on Ink/Charcoal and over photos */
+.dark .eyebrow { color: var(--gold); }        /* Gold on solid Ink/Charcoal */
+.on-photo .eyebrow { color: var(--white); }   /* White over photos and video: gold cannot hold 4.5:1 over moving footage */
 
 /* Mist sections: Deep Gold is forbidden on Mist, so eyebrows use Body Text */
 .section--mist { background: var(--mist); }
@@ -607,12 +608,18 @@ input:focus, select:focus, textarea:focus {
   border: 0;
 }
 .hero__media.media--placeholder { background: var(--ink); align-items: flex-start; padding-top: var(--s-24); }
+.hero__media > picture, .hero__media > video { position: absolute; inset: 0; width: 100%; height: 100%; }
 .hero__media img, .hero__media video { width: 100%; height: 100%; object-fit: cover; }
-.hero__media::after {               /* bottom gradient: transparent → 70% Ink */
+.hero__video { opacity: 0; transition: opacity var(--dur) var(--ease); }  /* fades in over the still once playing */
+.hero__video.is-playing { opacity: 1; }
+.hero__media::after {               /* 55% Ink overlay + bottom gradient to 70% Ink (section 8) */
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(17, 19, 21, 0.7), rgba(17, 19, 21, 0) 70%);
+  z-index: 1;
+  background:
+    linear-gradient(to top, rgba(17, 19, 21, 0.7), rgba(17, 19, 21, 0) 70%),
+    linear-gradient(rgba(17, 19, 21, 0.55), rgba(17, 19, 21, 0.55));
 }
 .hero__content { position: relative; z-index: 1; max-width: 760px; }
 .hero h1 { color: var(--white); }
@@ -620,8 +627,8 @@ input:focus, select:focus, textarea:focus {
 .hero :focus-visible { outline-color: var(--white); }
 .hero__pause {
   position: absolute;
+  top: var(--s-24);
   right: var(--s-24);
-  bottom: var(--s-24);
   z-index: 2;
   width: 44px; height: 44px;
   display: inline-flex; align-items: center; justify-content: center;
@@ -630,7 +637,12 @@ input:focus, select:focus, textarea:focus {
   border: 1px solid var(--white);
   border-radius: var(--r-control);
   cursor: pointer;
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease);
 }
+.hero__pause:hover { background: var(--white); color: var(--ink); }
+.hero__pause svg { width: 20px; height: 20px; }
+.hero__pause .icon-play, .hero__pause[aria-pressed="true"] .icon-pause { display: none; }
+.hero__pause[aria-pressed="true"] .icon-play { display: block; }
 @media (min-width: 1024px) {
   .hero { min-height: 720px; padding-bottom: var(--s-96); }
 }

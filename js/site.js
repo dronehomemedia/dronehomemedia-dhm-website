@@ -93,20 +93,34 @@
     });
   });
 
-  /* ---------- Hero video pause control ---------- */
+  /* ---------- Hero video ----------
+     The still (picture) loads first and stays for reduced-motion visitors.
+     Otherwise the right-sized clip loads after the page and fades in. */
   document.querySelectorAll("[data-video-toggle]").forEach(function (btn) {
     var video = document.getElementById(btn.getAttribute("aria-controls"));
     if (!video) return;
-    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
-      video.pause();
-      video.removeAttribute("autoplay");
-      btn.setAttribute("aria-pressed", "true");
-      btn.setAttribute("aria-label", "Play background video");
+    var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function setState(paused) {
+      btn.setAttribute("aria-pressed", String(paused));
+      btn.setAttribute("aria-label", paused ? "Play background video" : "Pause background video");
     }
+    function start() {
+      if (!video.getAttribute("src")) {
+        var wide = window.matchMedia("(min-width: 1024px)").matches;
+        video.src = video.getAttribute(wide ? "data-src-desktop" : "data-src-mobile");
+      }
+      var p = video.play();
+      if (p && p.catch) p.catch(function () { setState(true); });
+    }
+    video.addEventListener("playing", function () { video.classList.add("is-playing"); setState(false); });
+    video.addEventListener("pause", function () { setState(true); });
+    btn.hidden = false;
     btn.addEventListener("click", function () {
-      if (video.paused) { video.play(); btn.setAttribute("aria-pressed", "false"); btn.setAttribute("aria-label", "Pause background video"); }
-      else { video.pause(); btn.setAttribute("aria-pressed", "true"); btn.setAttribute("aria-label", "Play background video"); }
+      if (video.paused) start(); else video.pause();
     });
+    if (reduce) { setState(true); return; }
+    if (document.readyState === "complete") start();
+    else window.addEventListener("load", start);
   });
 
   /* ---------- GA4 conversions (section 14) ---------- */

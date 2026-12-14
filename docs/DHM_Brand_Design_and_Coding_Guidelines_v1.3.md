@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.5 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.6 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -91,7 +91,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 - Exactly **one** gold-filled button visible per screen (viewport). It is always the primary booking action.
 - Gold buttons use **Ink text** (`#111315` on `#BF9B30` = 7.05:1). White text on gold is forbidden (2.64:1, fails WCAG).
 - **Supporting gold accents** (allowed in addition to the one gold button):
-  - Eyebrow labels above headings (Gold on Ink/Charcoal; Deep Gold on White/Stone).
+  - Eyebrow labels above headings (Gold on solid Ink/Charcoal; Deep Gold on White/Stone). Over photos and video, eyebrows are White: gold falls to about 3:1 over bright footage.
   - Stat numbers in the proof strip when it sits on a dark section ("20,000+", "2,000+", "5.0★").
   - Star ratings on testimonials and review badges.
   - 1–2px rules and dividers, and the underline on the active navigation item.
@@ -239,9 +239,10 @@ On dark backgrounds: `color: #FFFFFF; border-color: #FFFFFF;`
 - Use only DHM's own photography and video. No stock. Each image must be real work.
 - Every image: `object-fit: cover` inside a fixed aspect-ratio box. Never set both width and height in a way that distorts. Allowed ratios: 3:2 (standard photo), 16:9 (video, hero), 4:5 (portrait/mobile features), 1:1 (team).
 - Logos (press, brokerage): `object-fit: contain`, uniform height 28px mobile / 32px desktop, grayscale or single-color Silver/Muted, never stretched.
-- Text over photography: Ink overlay at 55% opacity (`rgba(17,19,21,0.55)`) or a bottom gradient from transparent to 70% Ink. This is the only allowed opacity value.
+- Text over photography: Ink overlay at 55% opacity (`rgba(17,19,21,0.55)`) or a bottom gradient from transparent to 70% Ink. Over video, use both together, so white text holds 7:1 or more on every frame. These are the only allowed opacity values.
 - Formats: AVIF with WebP fallback via `<picture>`, `srcset` with 640/1024/1600/2400 widths, `loading="lazy"` on everything below the fold, `fetchpriority="high"` on the hero image.
-- Hero video: muted, looped, `playsinline`, under 6MB, with a poster image; never autoplay with sound. Provide a pause control.
+- Hero video: muted, looped, `playsinline`, no audio track, 10–20 seconds, under 6MB; never autoplay with sound. Provide a 44px round pause/play control (top right of the hero). Export two H.264 MP4s, 1920×1080 (desktop, ≥1024px) and 1280×720 (smaller screens), with 0.5s fades in and out so the loop is seamless. Name files with a version (e.g. `hero-home-2025-1080.mp4`), because `/assets/` is cached for a year.
+- The still (`<picture>` with AVIF/WebP/JPEG at 640/1024/1600/2400, `fetchpriority="high"`) loads first and is the LCP image. The video loads after the page, picks its size by screen width and fades in over the still. With `prefers-reduced-motion`, the video is never downloaded; the still stays, with a play button.
 - Every image has descriptive, unique `alt` text naming the property type and town where known (e.g., "Twilight exterior of a shingle-style home in Wellesley").
 
 ---
@@ -475,7 +476,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.5 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.6 exactly. No deviations.
 
 Colors only: #111315 ink, #1C1F23 charcoal, #2A2D31 graphite (ink hover only),
 #3A3D42 body text, #6B6860 muted, #F7F5F0 stone bg, #EEEAE2 mist, #FFFFFF,
@@ -516,6 +517,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.6** (2026-12-14): Home hero video added from the owner's 2025 reel (seconds 5–25). Hero video spec expanded: two sizes, versioned filenames, still image as LCP, reduced-motion behavior, round pause control (section 8). Over video, the 55% overlay and bottom gradient are combined. Eyebrows over photos and video are White instead of Gold (section 3).
 - **v1.5** (2026-12-14): Body and UI font changed from Inter to Poppins 400/600 at the owner's request (section 4); Libre Baskerville headings unchanged; Poppins has no tabular figures, so prices drop that rule. Buttons, inputs, selects and the region toggle changed from 2px corners to full pills, text areas 24px; each toggle option is now its own pill (sections 5, 6, 7, 11). Desktop header: nav items 12px apart and never wrap, header items 16px apart, and the logo never shrinks, so the wider font fits at 1024px.
 - **v1.4** (2026-12-14): Copy deck `docs/copy/home-and-packages.md` approved and applied. Button, link and navigation labels switched to sentence case to match it ("Book a shoot", "Compare packages", "Log in", "Send my request"), and the copy deck now wins on wording (section 6). Header and mobile-bar gold behavior extended to every in-page gold button (section 8a). Comparison table always visible on `/packages`; add-ons moved to their own `/packages` section; card and table wording kept in `data/packages.json` (section 10a). Request-form error text added (section 7).
 - **v1.3** (2026-12-13): Added section 8a: eight section patterns with layout options, rhythm rules, header gold-button behavior, and section-by-section blueprints for Home, Packages, service, Portfolio, region and About pages. Matches the layout whiteboard.
@@ -525,4 +527,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.5 — Strict + Living Document. Use with every AI session.*
+*Version 1.6 — Strict + Living Document. Use with every AI session.*
