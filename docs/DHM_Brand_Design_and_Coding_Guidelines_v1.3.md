@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.10 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.11 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -189,6 +189,12 @@ Label: "Book a shoot" (or "Book [Package Name]" inside the package component).
 - Hover: `--shadow-button-hover` (gold: `--shadow-gold-hover`) and a 1px rise (`translateY(-1px)`). Pressing returns the button to rest. Under reduced motion it does not rise.
 - Outline buttons have a White fill (not transparent), so the lift shows on Stone. On dark surfaces and over photos, outline buttons stay transparent with no shadow.
 - The region toggle pills and the hero pause button use `--shadow-button`. Cards, panels, images, the header and the booking bar stay flat (the `--shadow` hairline at most). The one exception is the selected package card, which uses `--shadow-card-lift` (section 10a).
+- **Top light (v1.11)**: light falls on every button from above.
+  - Filled buttons (gold, ink, an outline button's ink hover, the selected region pill) get a 1px rim of light along the top edge and a faint shade along the bottom: `--light-top-gold` = `inset 0 1px 0 rgba(255,255,255,0.55), inset 0 -1px 0 rgba(138,106,31,0.35)`; `--light-top-ink` = `inset 0 1px 0 rgba(255,255,255,0.22), inset 0 -1px 0 rgba(0,0,0,0.25)`.
+  - They also get `--sheen`, a White sheen over the top half (24% at the top, gone by 56%), built with eight eased stops (craft rule 6). This sheen is the only gradient allowed besides the photo scrim.
+  - White outline buttons get only the bottom shade (`--light-top-white`).
+  - The light sits in front of the drop shadow: `box-shadow: var(--light-top-…), var(--shadow-…)`.
+  - Text contrast is unchanged or higher, because the sheen only lightens the fill under Ink text.
 - Labels never wrap: `white-space: nowrap` (craft rule 5). Under 640px, buttons in a `.button-row` stack full width instead.
 
 **Label case**: buttons, links and navigation use sentence case, written exactly as in the approved copy deck (`docs/copy/`): "Book a shoot", "Compare packages", "Log in", "Send my request". Only proper nouns and package names are capitalized. Where this document and the copy deck differ on wording, the copy deck wins.
@@ -339,9 +345,9 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - **Booking**: buttons link to the Aryeo order form. The current form is shared by all packages; if separate Aryeo order forms are created per package, swap each button's link in `packages.json`. **[CONFIRM: per-package order form links]**
 - **Recommended package: Signature (v1.10, confirmed by the owner).** It carries the "Most booked" eyebrow in Deep Gold, and the eyebrow stays on Signature whichever card is selected.
 - **Selectable cards (v1.10)**: the package cards work as one choice. Signature is selected on load. Clicking or tapping anywhere on a card selects it; keyboard users arrow through visually hidden radio buttons, each named by the package's H3, and the whole card shows the focus ring. Only one card is selected at a time:
-  - **Selected card:** White, 1px Ink keyline, 4px Gold top bar, raised 8px with `--shadow-card-lift` (`0 2px 4px rgba(21,20,17,0.06), 0 24px 48px -16px rgba(21,20,17,0.24)`), price at 106%. Its "Book [Package]" button is the section's only gold button.
-  - **Other cards:** White, Silver border, flat, outline buttons. On hover the border turns Ink and the cursor is a pointer.
-  - **Animation:** on select, the gold bar draws in from the left (450ms ease-out). The card lifts on `--ease-spring` (`cubic-bezier(0.34,1.4,0.64,1)`, 450ms), a small overshoot that settles. The button colors cross-fade, and the card left behind settles back. With reduced motion there is no lift or scale; the keyline, bar, shadow and gold button still change.
+  - **Selected card (v1.11, stronger):** White, 1px Ink keyline, 4px Gold top bar, raised 16px and scaled to 102%, price at 106%. Its shadow is `--shadow-card-lift`: `0 2px 4px rgba(21,20,17,0.06), 0 16px 32px -12px rgba(21,20,17,0.20), 0 40px 80px -24px rgba(138,106,31,0.38)`, a warm lift plus a Deep Gold glow. Its "Book [Package]" button is the section's only gold button.
+  - **Other cards:** White, Silver border, flat, outline buttons, and stepped back to 97% so the selected card stands forward. On hover they come up to 98.5%, the border turns Ink and the cursor is a pointer.
+  - **Animation:** on select, the gold bar draws in from the left (450ms ease-out). The card lifts on `--ease-spring` (`cubic-bezier(0.34,1.4,0.64,1)`, 450ms), a small overshoot that settles. The button colors cross-fade, and the card left behind settles back. On a visitor's pick (not on page load), a gold ring pulses once outward from the card, 16px over 800ms. With reduced motion there is no lift or scale; the keyline, bar, shadow and gold button still change, and there is no ring pulse.
   - **Follow-on effects:** on `/packages`, the comparison table highlights the same column (Stone cells, 2px gold underline on the header), and the book buttons under the table move their gold to match. On phones, the swipe cards open on the selected card, and picking another card scrolls it into view.
   - **Tracking:** each user selection sends the GA4 event `package_select` with the package id.
   - No Ink-filled cards.
@@ -548,7 +554,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.10 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.11 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -593,6 +599,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.11** (2026-12-15): Top light added to buttons: a 1px rim of light along the top edge, a faint bottom shade, and an eased sheen on filled buttons (section 6). The selected package pops more: it rises 16px, scales to 102% and gets a Deep Gold glow. The other cards step back to 97%, and a gold ring pulses once when a visitor picks a card (section 10a).
 - **v1.10** (2026-12-15): Gold proportion minimum dropped; gold is now capped at 10% with no floor (section 3). Signature is the recommended ("Most booked") package and is selected on load. Package cards are now selectable: the selected card lifts with a spring animation, draws a 4px gold top bar, and takes the section's gold button. The comparison table column and the under-table buttons follow the selection. Added the `--shadow-card-lift`, `--ease-spring` and `--dur-select` tokens (sections 3, 6, 10a).
 - **v1.9** (2026-12-15): Header logo changed to the stacked wordmark at 32px on every screen; the desktop nav links now share the free width (section 2). Buttons get warm-tinted layered shadows and a 1px hover lift. The gold button gets a Deep Gold glow, and outline buttons get a White fill (section 6). Added 10b (20 UX laws) and 10c (17 design craft rules), each saying how the site applies it. Changes made to apply them:
   - Ink, Charcoal, Graphite and Body Text re-hued from cool grey to the brand's warm hue (section 3).
@@ -620,4 +627,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.10 — Strict + Living Document. Use with every AI session.*
+*Version 1.11 — Strict + Living Document. Use with every AI session.*

@@ -121,6 +121,13 @@
         cell.classList.toggle("is-selected", cell.getAttribute("data-pkg") === id);
       });
       update();
+      if (fromUser && !reduceMotion) {
+        var picked = list.querySelector('.package[data-pkg="' + id + '"]');
+        picked.classList.remove("is-picked");
+        void picked.offsetWidth;   /* restart the ring animation */
+        picked.classList.add("is-picked");
+        picked.addEventListener("animationend", function () { picked.classList.remove("is-picked"); }, { once: true });
+      }
       if (fromUser && typeof window.gtag === "function") window.gtag("event", "package_select", { package: id });
       var card = list.querySelector('.package[data-pkg="' + id + '"]');
       if (fromUser && card && list.scrollWidth > list.clientWidth) {

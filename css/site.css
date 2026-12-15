@@ -49,11 +49,23 @@
   /* Shadows (v1.9): always tinted with the surface's own hue, never pure black.
      Cards and panels stay flat (--shadow). Only buttons and floating controls lift. */
   --shadow: 0 1px 2px rgba(21, 20, 17, 0.08);
+  /* Top light (v1.11): light falls on buttons from above. A 1px rim of light along the top
+     edge, a faint shade along the bottom, and an eased sheen on filled buttons. */
+  --light-top-gold: inset 0 1px 0 rgba(255, 255, 255, 0.55), inset 0 -1px 0 rgba(138, 106, 31, 0.35);
+  --light-top-ink: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(0, 0, 0, 0.25);
+  --light-top-white: inset 0 -1px 0 rgba(21, 20, 17, 0.08);
+  --sheen: linear-gradient(to bottom,
+    rgba(255, 255, 255, 0.24) 0%, rgba(255, 255, 255, 0.21) 8%, rgba(255, 255, 255, 0.16) 17%,
+    rgba(255, 255, 255, 0.11) 26%, rgba(255, 255, 255, 0.07) 35%, rgba(255, 255, 255, 0.035) 43%,
+    rgba(255, 255, 255, 0.01) 50%, rgba(255, 255, 255, 0) 56%);   /* eased stops, craft rule 6 */
+
   --shadow-button: 0 1px 2px rgba(21, 20, 17, 0.10), 0 4px 12px -2px rgba(21, 20, 17, 0.16);
   --shadow-button-hover: 0 2px 4px rgba(21, 20, 17, 0.12), 0 10px 24px -4px rgba(21, 20, 17, 0.22);
   --shadow-gold: 0 1px 2px rgba(138, 106, 31, 0.22), 0 6px 16px -4px rgba(138, 106, 31, 0.45);
   --shadow-gold-hover: 0 2px 4px rgba(138, 106, 31, 0.24), 0 12px 28px -6px rgba(138, 106, 31, 0.55);
-  --shadow-card-lift: 0 2px 4px rgba(21, 20, 17, 0.06), 0 24px 48px -16px rgba(21, 20, 17, 0.24);  /* selected package card only (v1.10) */
+  /* Selected package card only: warm lift plus a Deep Gold ambient glow (v1.11) */
+  --shadow-card-lift: 0 2px 4px rgba(21, 20, 17, 0.06), 0 16px 32px -12px rgba(21, 20, 17, 0.20),
+                      0 40px 80px -24px rgba(138, 106, 31, 0.38);
 
   /* Type families (section 4) */
   --font-serif: "Libre Baskerville", Georgia, serif;
@@ -290,30 +302,30 @@ a:hover { text-decoration-thickness: 2px; }
   text-align: center;
   white-space: nowrap;          /* rule 5: a button label never wraps */
   cursor: pointer;
-  box-shadow: var(--shadow-button);
+  box-shadow: var(--light-top-white), var(--shadow-button);
   transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
               box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
 }
-.button:hover { text-decoration: none; box-shadow: var(--shadow-button-hover); transform: translateY(-1px); }
-.button:active { box-shadow: var(--shadow-button); transform: none; }
+.button:hover { text-decoration: none; box-shadow: var(--light-top-white), var(--shadow-button-hover); transform: translateY(-1px); }
+.button:active { box-shadow: var(--light-top-white), var(--shadow-button); transform: none; }
 .button--lg { min-height: var(--btn-h-lg); }
 
 /* Primary — gold, ONE per screen, always the booking action, ink text */
-.button--gold { background: var(--gold); color: var(--ink); box-shadow: var(--shadow-gold); }
-.button--gold:hover { background: var(--ink); color: var(--white); box-shadow: var(--shadow-button-hover); }
-.button--gold:active { box-shadow: var(--shadow-gold); }
+.button--gold { background-color: var(--gold); background-image: var(--sheen); color: var(--ink); box-shadow: var(--light-top-gold), var(--shadow-gold); }
+.button--gold:hover { background-color: var(--ink); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
+.button--gold:active { box-shadow: var(--light-top-gold), var(--shadow-gold); }
 .dark .button--gold, .on-photo .button--gold { color: var(--ink); }
 .dark .button--gold:hover, .on-photo .button--gold:hover { background: var(--white); color: var(--ink); }
 
 /* Secondary — ink */
-.button--ink { background: var(--ink); color: var(--white); }
-.button--ink:hover { background: var(--graphite); }
+.button--ink { background-color: var(--ink); background-image: var(--sheen); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button); }
+.button--ink:hover { background-color: var(--graphite); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
 .dark .button--ink, .on-photo .button--ink { background: var(--white); color: var(--ink); }
 .dark .button--ink:hover, .on-photo .button--ink:hover { background: var(--mist); }
 
 /* Tertiary — outline */
 .button--outline { background: var(--white);   /* solid White so the lift reads on Stone */ color: var(--ink); border-color: var(--ink); }
-.button--outline:hover { background: var(--ink); color: var(--white); }
+.button--outline:hover { background-color: var(--ink); background-image: var(--sheen); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
 .dark .button--outline, .on-photo .button--outline { background: transparent; box-shadow: none; color: var(--white); border-color: var(--white); }
 .dark .button--outline:hover, .on-photo .button--outline:hover { background: var(--white); color: var(--ink); }
 
@@ -503,8 +515,8 @@ h1 .todo, h2 .todo, h3 .todo { font-size: inherit; font-family: var(--font-serif
 
 /* Header "Book a Shoot": ink outline while another gold button is on screen,
    gold otherwise (js/site.js toggles .is-gold). */
-.header-book.is-gold { background: var(--gold); color: var(--ink); border-color: var(--gold); box-shadow: var(--shadow-gold); }
-.header-book.is-gold:hover { background: var(--ink); color: var(--white); border-color: var(--ink); box-shadow: var(--shadow-button-hover); }
+.header-book.is-gold { background-color: var(--gold); background-image: var(--sheen); color: var(--ink); border-color: var(--gold); box-shadow: var(--light-top-gold), var(--shadow-gold); }
+.header-book.is-gold:hover { background-color: var(--ink); color: var(--white); border-color: var(--ink); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
 
 /* ---------- Mobile sticky booking bar ---------- */
 .booking-bar {
@@ -729,7 +741,7 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   color: var(--ink);
   cursor: pointer;
 }
-.region-toggle input:checked + label { background: var(--ink); color: var(--white); }
+.region-toggle input:checked + label { background-color: var(--ink); background-image: var(--sheen); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button); }
 .region-toggle input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .packages {
@@ -739,8 +751,8 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
   gap: var(--gap);
   overflow-x: auto;
   scroll-snap-type: x mandatory;
-  padding-top: var(--s-16);         /* room for the selected card's lift and focus ring */
-  padding-bottom: var(--s-40);      /* room for its shadow inside the scroll box */
+  padding-top: var(--s-32);         /* room for the selected card's lift and focus ring */
+  padding-bottom: var(--s-64);      /* room for its glow inside the scroll box */
   margin: 0 calc(-1 * var(--s-24));
   padding-left: var(--s-24);
   padding-right: var(--s-24);
@@ -759,7 +771,9 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
               box-shadow var(--dur-select) var(--ease),
               border-color var(--dur) var(--ease);
 }
-.package:hover:not(.is-selected) { border-color: var(--ink); }
+/* The cards that aren't selected step back, so the selected one stands forward (v1.11) */
+.packages:has(.is-selected) .package:not(.is-selected) { transform: scale(0.97); }
+.packages:has(.is-selected) .package:not(.is-selected):hover { transform: scale(0.985); border-color: var(--ink); }
 .package__photo { border-radius: 0; border: 0; border-bottom: 1px solid var(--silver); }
 .package__body { display: flex; flex-direction: column; flex: 1; padding: var(--card-pad); }
 .package__marker { min-height: 18px; }
@@ -794,11 +808,18 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 }
 .package.is-selected {
   border-color: var(--ink);
-  transform: translateY(calc(-1 * var(--s-8)));
+  transform: translateY(calc(-1 * var(--s-16))) scale(1.02);
   box-shadow: var(--shadow-card-lift);
+  z-index: 1;
   cursor: default;
 }
 .package.is-selected::before { transform: scaleX(1); }
+/* On a user's pick, a gold ring pulses out once from the card (v1.11) */
+.package.is-picked { animation: package-ring 800ms var(--ease) 1; }
+@keyframes package-ring {
+  0%   { box-shadow: var(--shadow-card-lift), 0 0 0 0 rgba(191, 155, 48, 0.55); }
+  100% { box-shadow: var(--shadow-card-lift), 0 0 0 16px rgba(191, 155, 48, 0); }
+}
 .package:has(.package__select:focus-visible) { outline: 2px solid var(--ink); outline-offset: 4px; }
 .package .button { transition: background-color var(--dur-select) var(--ease), color var(--dur-select) var(--ease),
                    border-color var(--dur-select) var(--ease), box-shadow var(--dur-select) var(--ease), transform var(--dur) var(--ease); }
@@ -1052,5 +1073,7 @@ blockquote { hanging-punctuation: first last; }
 
 @media (prefers-reduced-motion: reduce) {
   .button:hover { transform: none; }
-  .package.is-selected, .package.is-selected .package__price { transform: none; }  /* selection still shows by keyline, bar and shadow */
+  .package.is-selected, .package.is-selected .package__price,
+  .packages:has(.is-selected) .package:not(.is-selected) { transform: none; }
+  .package.is-picked { animation: none; }  /* selection still shows by keyline, bar and shadow */
 }
