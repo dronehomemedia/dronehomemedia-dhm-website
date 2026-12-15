@@ -21,7 +21,7 @@ If the owner asks for any design or functional change, make it on the site and u
 - GA4 `G-N1LMWRQWHC` and the three verification meta tags (guidelines section 12) in every page `<head>`.
 
 ## Assets
-- Logos: `/assets/logo/` (Ink version on light backgrounds, White on dark). The header uses `dhm-logo-horizontal`.
+- Logos: `/assets/logo/` (Ink version on light backgrounds, White on dark). The header uses the stacked `dhm-logo-wordmark` (since guidelines v1.9); the footer keeps `dhm-logo-horizontal`.
 - Favicons: `/favicon.svg`, `/favicon-32.png`, `/favicon-180.png` (Apple touch icon), `/favicon-512.png`.
 - Photos and video: `/assets/photos/`. All photography is owned by Drone Home Media. If the folder is empty, use neutral grey placeholder blocks at the correct aspect ratio with a `[TODO: photo]` label. Do not use stock images.
 - Package prices and inclusions: `/data/packages.json`. Render packages from this file so prices are changed in one place.

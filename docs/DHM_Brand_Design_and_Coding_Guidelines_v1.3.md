@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.8 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.9 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -38,19 +38,19 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 ## 2. Logo
 
 - Official marks: the "DHM" outlined monogram in a square frame, paired with the "DRONE HOME MEDIA" wordmark.
-- Source files: the owner's Illustrator files (single-color vector). Web exports live in `/assets/logo/`, each in an **Ink** (`#111315`) version for light backgrounds and a **White** (`#FFFFFF`) version for dark backgrounds and over photography:
+- Source files: the owner's Illustrator files (single-color vector). Web exports live in `/assets/logo/`, each in an **Ink** (`#151411`) version for light backgrounds and a **White** (`#FFFFFF`) version for dark backgrounds and over photography:
 
 | File | Use |
 |------|-----|
-| `dhm-logo-horizontal-{ink,white}.svg` | **Primary.** Monogram left, wordmark right. Site header, footer, email signatures |
-| `dhm-logo-wordmark-{ink,white}.svg` | Wordmark with "MEDIA" beneath and monogram right. Wide hero or footer placements only |
+| `dhm-logo-horizontal-{ink,white}.svg` | Monogram left, wordmark right. Site footer, email signatures, any space under 32px tall |
+| `dhm-logo-wordmark-{ink,white}.svg` | **Stacked. Site header (v1.9).** "DRONE HOME" with "MEDIA" beneath and the monogram right. Never below 32px tall, so "MEDIA" stays legible |
 | `dhm-monogram-{ink,white}.svg` | Monogram alone. Social avatars, watermarks, loading states |
 | `dhm-monogram-vertical-large-{ink,white}.svg` / `-small-` | Monogram with vertical wordmark. Print, video end cards. Not for the website header |
 | `favicon.svg`, `favicon-32.png`, `favicon-180.png` (Apple touch), `favicon-512.png` | White monogram on an Ink tile, so the thin outlines stay legible at small sizes |
 
-- Header logo: `dhm-logo-horizontal`, 28px tall on mobile, 32px on desktop.
+- Header logo (v1.9): the stacked `dhm-logo-wordmark`, 32px tall at every width (210px wide), token `--header-logo-h`. It does not grow on desktop because at 1024px the header has no room left. The desktop nav links share the free width (`justify-content: space-evenly`, 8px minimum gap).
 - The logo is never gold. Gold is reserved for the single primary action (section 3).
-- Minimum height: 28px mobile, 32px desktop (header). Minimum clear space: the height of the "DH" monogram on all sides.
+- Minimum height: 32px for the stacked wordmark; 28px mobile and 32px desktop for the horizontal logo. Minimum clear space: the height of the "DH" monogram on all sides.
 - Alt text: "Drone Home Media" (never empty).
 - Do not stretch, recolor outside the two versions, rotate, add shadows or glows, or place on busy areas of a photo without the overlay from section 8.
 
@@ -60,10 +60,10 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 
 | Role | Hex | Allowed Use |
 |------|-----|-------------|
-| Ink | `#111315` | Accent: headings, body-text emphasis, outline buttons, thin rules, the selected toggle option, logo (light version). Never a section or card background |
-| Charcoal | `#1C1F23` | Reserved. Not used for backgrounds since v1.7 |
-| Graphite | `#2A2D31` | Hover state for Ink buttons only; dividers on dark sections |
-| Body Text | `#3A3D42` | All body copy on light backgrounds |
+| Ink | `#151411` | Accent: headings, body-text emphasis, outline buttons, thin rules, the selected toggle option, logo (light version). Never a section or card background |
+| Charcoal | `#23211C` | Reserved. Not used for backgrounds since v1.7 |
+| Graphite | `#312F2A` | Hover state for Ink buttons only; dividers on dark sections |
+| Body Text | `#42403A` | All body copy on light backgrounds |
 | Muted Text | `#6B6860` | Captions, meta, secondary labels on light backgrounds (never body paragraphs) |
 | Stone | `#F7F5F0` | **Secondary surface (off-white).** Alternating sections, proof strip, footer |
 | Mist | `#EEEAE2` | Table header rows, image placeholders, hover fills. Not a section background |
@@ -74,12 +74,14 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 | Error | `#B3261E` | Form error text and borders only |
 | Success | `#2E6B4F` | Success messages and checkmarks only |
 
+**One hue for every neutral (v1.9, craft rule 4)**: every neutral is a tint or shade of the brand's warm hue (about 43°, the hue of Gold, Stone, Mist, Silver and Muted). Until v1.8, Ink, Charcoal, Graphite and Body Text were cool blue-greys (210–218°). They were re-hued at the same lightness. Cool greys mixed into warm pages make a design look generic and AI-made. The logo SVGs and `favicon.svg` use the new Ink; the PNG exports keep `#111315` until they are next exported.
+
 **Where these came from (Wix theme → new palette)**:
 
 | Wix theme color | Decision |
 |-----------------|----------|
 | `#BF9B30` gold | **Kept exactly** as DHM Gold; its use is restricted (gold rule below) |
-| `#000000` black | Softened to Ink `#111315` |
+| `#000000` black | Softened to Ink `#151411` (warm-shifted from `#111315` in v1.9) |
 | `#FFFFFF` white | Kept |
 | `#E8E8E8` light gray | Replaced by warm Mist `#EEEAE2` / Stone `#F7F5F0` |
 | `#C2C1C1` mid gray | Replaced by warm Silver `#C9C6BF` |
@@ -89,7 +91,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 
 **The gold rule (most important rule in this document)**:
 - Exactly **one** gold-filled button visible per screen (viewport). It is always the primary booking action.
-- Gold buttons use **Ink text** (`#111315` on `#BF9B30` = 7.05:1). White text on gold is forbidden (2.64:1, fails WCAG).
+- Gold buttons use **Ink text** (`#151411` on `#BF9B30` = 6.97:1). White text on gold is forbidden (2.64:1, fails WCAG).
 - **Supporting gold accents** (allowed in addition to the one gold button):
   - Eyebrow labels above headings (Deep Gold on White/Stone; Gold on solid Ink/Charcoal where one is used). Over photos and video, eyebrows are White: gold falls to about 3:1 over bright footage.
   - The 2px top border of the recommended package card.
@@ -106,7 +108,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 **Hard rules**:
 - Use only the hex values above. No other colors, no opacity variations except the photo overlay in section 8.
 - Contrast minimum: 4.5:1 body text, 3:1 large text and UI (WCAG AA).
-- Verified pairs: Ink on Stone 17.1:1 · Body Text on Stone 10.0:1 · Muted Text on Stone 5.1:1 · Silver on Ink 10.9:1 · White on Ink 18.6:1 · Ink on Gold 7.05:1 · Gold on Charcoal 6.3:1 · Deep Gold on White 5.05:1 · Deep Gold on Stone 4.6:1 · Error on White 6.5:1 · Success on White 6.3:1.
+- Verified pairs (v1.9 values): Ink on White 18.4:1 · Ink on Stone 16.9:1 · Body Text on White 10.4:1 · Body Text on Stone 9.5:1 · Body Text on Mist 8.6:1 · Muted Text on Stone 5.1:1 · Silver on Ink 10.8:1 · White on Ink 18.4:1 · Ink on Gold 6.97:1 · Gold on Charcoal 6.1:1 · Deep Gold on White 5.05:1 · Deep Gold on Stone 4.6:1 · Error on White 6.5:1 · Success on White 6.3:1.
 - Forbidden pairs: White on Gold (2.64:1) · Deep Gold on Mist (4.2:1).
 
 ---
@@ -177,25 +179,33 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 ## 6. Buttons & Links
 
 **Primary button (gold, one per screen)**:
-`background: #BF9B30; color: #111315; height: 48px; padding: 0 28px; border-radius: 999px; font: 600 16px Poppins;`
-Hover: background `#111315`, color `#FFFFFF` on light backgrounds; background `#FFFFFF`, color `#111315` on dark backgrounds.
+`background: #BF9B30; color: #151411; height: 48px; padding: 0 28px; border-radius: 999px; font: 600 16px Poppins;`
+Hover: background `#151411`, color `#FFFFFF` on light backgrounds; background `#FFFFFF`, color `#151411` on dark backgrounds.
 Label: "Book a shoot" (or "Book [Package Name]" inside the package component).
+
+**Button elevation (v1.9)**: buttons lift off the page with a soft, layered shadow tinted with the hue beneath them (craft rule 16), never grey or black.
+- Ink and outline buttons: `--shadow-button: 0 1px 2px rgba(21,20,17,0.10), 0 4px 12px -2px rgba(21,20,17,0.16)`.
+- Gold button: `--shadow-gold: 0 1px 2px rgba(138,106,31,0.22), 0 6px 16px -4px rgba(138,106,31,0.45)`. This Deep Gold glow makes it the element that sits highest on the page (Von Restorff).
+- Hover: `--shadow-button-hover` (gold: `--shadow-gold-hover`) and a 1px rise (`translateY(-1px)`). Pressing returns the button to rest. Under reduced motion it does not rise.
+- Outline buttons have a White fill (not transparent), so the lift shows on Stone. On dark surfaces and over photos, outline buttons stay transparent with no shadow.
+- The region toggle pills and the hero pause button use `--shadow-button`. Cards, panels, images, the header and the booking bar stay flat (the `--shadow` hairline at most).
+- Labels never wrap: `white-space: nowrap` (craft rule 5). Under 640px, buttons in a `.button-row` stack full width instead.
 
 **Label case**: buttons, links and navigation use sentence case, written exactly as in the approved copy deck (`docs/copy/`): "Book a shoot", "Compare packages", "Log in", "Send my request". Only proper nouns and package names are capitalized. Where this document and the copy deck differ on wording, the copy deck wins.
 
 **Secondary button (ink)**:
-`background: #111315; color: #FFFFFF; border: none;` same size and radius. Hover: `#2A2D31`.
-On dark backgrounds: `background: #FFFFFF; color: #111315;` Hover: `#EEEAE2`.
+`background: #151411; color: #FFFFFF; border: none;` same size and radius. Hover: `#312F2A`.
+On dark backgrounds: `background: #FFFFFF; color: #151411;` Hover: `#EEEAE2`.
 
 **Tertiary button (outline)**:
-`background: transparent; color: #111315; border: 1px solid #111315;` Hover: background `#111315`, color `#FFFFFF`.
+`background: transparent; color: #151411; border: 1px solid #151411;` Hover: background `#151411`, color `#FFFFFF`.
 On dark backgrounds: `color: #FFFFFF; border-color: #FFFFFF;`
 
-**Text link**: `color: #111315; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;` Hover: thickness 2px. On dark backgrounds: `#FFFFFF`. Body-text links are always underlined. Links are never gold.
+**Text link**: `color: #151411; text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px;` Hover: thickness 2px. On dark backgrounds: `#FFFFFF`. Body-text links are always underlined. Links are never gold.
 
 **Arrow link** (for "See Photography →" style links in cards): Poppins 600 16px, Ink, with a 16px arrow icon; underline on hover and focus.
 
-**Focus outline (all interactive elements)**: `2px solid #111315`, 3px offset on light backgrounds; `2px solid #FFFFFF` on dark.
+**Focus outline (all interactive elements)**: `2px solid #151411`, 3px offset on light backgrounds (2px on form fields); `2px solid #FFFFFF` on dark. Never `outline: none`, form fields included (craft rule 11). Style it with `:focus-visible`. Field borders also turn Ink on focus but keep their 1px width, so nothing shifts.
 
 **Link rules**:
 - Same-site links open in the same tab. Never `target="_blank"` internally.
@@ -340,13 +350,66 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 
 ---
 
+### 10b. UX laws (v1.9)
+
+Every page and component is checked against these twenty laws. "On the site" says how DHM applies each one; a new page or component must do the same.
+
+| # | Law | What it means | On the site |
+|---|-----|---------------|-------------|
+| 1 | Aesthetic-usability effect | People see attractive designs as easier to use and more trustworthy, and forgive small flaws in polished interfaces. | Polish is a requirement, not decoration: locked type scale, one hue for all neutrals, real DHM photography only, no stray alignment edges (10c rule 1). |
+| 2 | Law of proximity | Things placed close together read as one group; spacing creates relationships without labels. | Spacing scale only. Label to field 8px, field to field 24px; heading to its text 16px, section to section 64–96px. Nav links sit at least 8px apart so each reads on its own. |
+| 3 | Von Restorff (isolation) effect | Among similar items, the one that stands out gets noticed and remembered. | One gold button per screen, and it is the only element with a gold glow. One recommended package (Ink keyline, gold top border, "Most booked"). |
+| 4 | Zeigarnik effect | Unfinished tasks stay in mind; progress and open checklists encourage completion. | Not used for persuasion. Applies to the booking flow (Aryeo) and any future multi-step form: show the step count. The request form is one short step and does not need it. |
+| 5 | Tesler's law | Complexity can't be removed, only moved. Move it onto the system. | The chosen pricing region is remembered across pages. The booking-date field blocks past dates. Prices render from one data file. |
+| 6 | Law of Prägnanz | People read visuals in the simplest, most orderly way. | Simple shapes: full pills for controls, 4px cards, hairline rules, a 12-column grid. No decorative blobs or overlapping layers. |
+| 7 | Serial position effect | People remember the first and last items best. | Every page starts with the strongest proof (hero video, stats) and ends with the booking action (closing band or request form). Nav order puts listing media first; "Book a shoot" is last in the header. |
+| 8 | Progressive disclosure | Show essentials first; reveal secondary detail on request. | FAQ answers open on request (`<details>`). Nav sub-pages sit in dropdowns. Home shows three package cards and links to the full comparison; add-ons appear only on `/packages`. |
+| 9 | Law of common region | Items inside a shared boundary or background read as a group. | Package cards, add-on cards and the request form each have their own White card with a Silver border; sections alternate White and Stone so each band reads as one unit. |
+| 10 | Goal-gradient effect | Effort rises as the goal nears; visible progress speeds completion. | The request form asks for four required fields only, marked up front, with the send button right after. Any future multi-step flow shows progress ("Step 2 of 3"). |
+| 11 | Law of similarity | Things that look alike are expected to work alike. | One style per role: every primary action is the same gold pill, every secondary an outline pill, every text link underlined Ink. Nothing that isn't a button looks like one. |
+| 12 | Recognition over recall | Seeing options beats remembering them. | Prices for the selected region are always shown, not described. The comparison table's row labels stay in view while it scrolls sideways on phones. The service field is a list, not free text. |
+| 13 | Pareto principle | About 80% of value comes from 20% of features. | The booking action, packages and proof get the most space on every page. Secondary services sit in one compact row. |
+| 14 | Occam's razor | Choose the simplest solution that works; remove what doesn't help. | No sliders, popups or chat widgets. No progress bar on a one-step form. Plain HTML/CSS/JS. |
+| 15 | Parkinson's law | Tasks expand to fill the time allowed. Make steps faster than expected. | Short forms with `autocomplete` on every contact field, smart defaults (service, region), no account needed to request a quote, booking in one click from any screen. |
+| 16 | Uniform connectedness | Visually connected items (lines, frames, shared backgrounds) read as more related than items that are only close. | The three "How it works" steps sit on one continuous Ink line. The proof stats share one hairline row. |
+| 17 | Paradox of the active user | People skip manuals and start using right away. | Guidance sits where it is needed: the note under the region toggle, error messages under each field, labels that say what happens ("Send my request"). No tours or intro overlays. |
+| 18 | Cognitive load | The total mental effort an interface demands. | One idea per section, one primary action per screen, clear labels, sentence case, 68-character line length, no jargon. |
+| 19 | Default effect | People keep pre-selected options. Defaults must be honest and help the user. | Region defaults to Eastern MA (the public rate) and then to the visitor's last choice. The request form defaults to "Listing media package", the most common request. Never pre-select a paid add-on, newsletter sign-up or upsell. |
+| 20 | Peak-end rule | Experiences are judged by their peak and their end. | The peak is the full-strength hero video; the end of every page is a calm, clear booking band. Form success shows an inline confirmation that says what happens next. |
+
+### 10c. Design craft rules (v1.9)
+
+| # | Rule | Standard | On the site |
+|---|------|----------|-------------|
+| 1 | Fewer alignment lines | Align to as few edges as possible. A stray edge a few pixels off is noise. | Everything aligns to the container edge (24px mobile, 32px desktop) or the center. Fieldset legends have zero padding so they line up with the content below them. |
+| 2 | Meta tags and preview image | Real title, meta description and Open Graph tags with a preview image on every page. | Each page has a unique `<title>`, description, canonical, `og:title/description/url/image` (1200×630, `assets/photos/og-*.jpg`, with `og:image:alt`) and `twitter:card` `summary_large_image`. |
+| 3 | 24 fps or more | Animations, GIFs and video loops run at 24 fps or more. | The hero loop is 23.976 fps (film-standard 24p), exported from the original at its native rate. Never drop frames to save weight; cut length or resolution instead. |
+| 4 | All shades the same hue | Neutrals come from the main brand hue. Cool or mixed greys on warm pages look generic and AI-made. | All neutrals share the warm hue of about 43° (section 3). New greys are not allowed. |
+| 5 | Buttons on one line | Labels never wrap: nowrap, shorter labels, or stack full width on small screens. | `.button { white-space: nowrap }`. Under 640px, button rows stack full width. If a label won't fit at 320px, shorten it in the copy deck. |
+| 6 | Eased gradients | Gradients get extra color stops along an ease curve, so there is no visible edge. | The only allowed gradient is the photo scrim (section 8). It must use at least 8 stops on an ease-out curve, e.g. `rgba(21,20,17,.55) 0%, .53 9%, .48 19%, .41 29%, .33 40%, .24 52%, .15 65%, .07 79%, .02 91%, 0 100%`, never a two-stop linear fade. |
+| 7 | Slashed zeros in code | Codes and IDs use `font-variant-numeric: slashed-zero`. | Set on `code`, `kbd` and `.code` (order numbers, MLS IDs, promo codes). The self-hosted Poppins subset has no OpenType features, so it shows a plain zero until a font with the `zero` feature is added. |
+| 8 | Fade overlaps as a group | When overlapping items fade, set opacity on the wrapper, not each item. | No overlapping fades yet. The hero video fades as one element over the still. Any future group (stacked thumbnails, badges) fades on its parent. |
+| 9 | Highlights stick out | Active and selected states grow outward (outline, shadow, offset) instead of adding padding that moves content. | Focus rings sit outside (`outline-offset`). Field borders change color, not width. Hover lift uses `transform`, so nothing reflows. The selected region pill changes fill only. |
+| 10 | Use the design system | Semantic colors map to design-system tokens. | Components use only CSS custom properties from `:root` (`--ink`, `--gold`, `--shadow-button`...). Raw hex values appear only in the token block. |
+| 11 | Keep the focus ring | Never remove focus outlines. Style them with `:focus-visible` (WCAG 2.4.7). | 2px Ink ring on every interactive element, form fields included; White on dark. |
+| 12 | Nothing scrolls sideways | Use `overflow-wrap: anywhere` and `min-width: 0` on flex and grid children. Don't just hide overflow on body. | No `overflow-x: hidden` on body or html. Text elements use `overflow-wrap: anywhere`; wide content (comparison table, swipe cards) scrolls inside its own box. Checked from 320px up. |
+| 13 | No thin small text | No thin or extra-light weights on small text. | Only Poppins 400 and 600 and Libre Baskerville 400 are loaded. Text under 16px is never lighter than 400. |
+| 14 | Urgency in words | Never rely on color alone; add words or icons (WCAG 1.4.1). | Errors are red and say what to fix in words ("Enter your email so we can reply."). Success adds a check icon and a sentence. Comparison checks carry "Included" text. Gold is never the only signal of the recommended package: it also says "Most booked". |
+| 15 | Full screens in svh | Use `100svh`, not `100vh` or `100dvh`. | The hero video caps at `calc(100svh - header)`, so the mobile address bar never hides the bottom. |
+| 16 | Tint shadows on color | Tint shadows with a darker version of the background's hue, never pure grey or black. | All shadow tokens use warm Ink `rgba(21,20,17,…)`; the gold button's shadow uses Deep Gold `rgba(138,106,31,…)` (section 6). |
+| 17 | Hang the quote marks | Opening quote marks hang outside the text edge (optical margin alignment). | `blockquote { hanging-punctuation: first last }` (Safari), plus a `.hang` span with a −0.42em indent around the opening mark for other browsers. Use it on every review once real quotes arrive. |
+
+---
+
 ## 11. Absolute Don'ts
 
 - Do not invent colors, fonts, sizes, spacing, radii or opacity values.
 - Do not put more than one gold button on a screen, use white text on gold, or let gold exceed 10% of a page.
 - Do not use fluid/vw text or any font size outside section 4.
-- Do not use pills outside buttons, inputs and toggles, drop shadows heavier than `0 1px 2px rgba(17,19,21,0.08)`, gradients other than the photo overlay, or glassmorphism.
+- Do not use pills outside buttons, inputs and toggles, shadows other than the tokens in section 6 (buttons and floating controls only; cards stay flat), untinted grey or black shadows, gradients other than the photo overlay, or glassmorphism.
 - Do not stretch or distort any image or logo.
+- Do not hide horizontal overflow on `body` or `html`. Fix the element that overflows.
+- Do not use `100vh` or `100dvh`. Full-screen heights use `100svh`.
 - Do not add popups, modals on load, chat widgets or cookie walls that cover content.
 - Do not open internal links in a new tab.
 - Do not create clickable divs.
@@ -478,10 +541,10 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.8 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.9 exactly. No deviations.
 
-Colors only: #111315 ink, #1C1F23 charcoal, #2A2D31 graphite (ink hover only),
-#3A3D42 body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
+Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
+#42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
 #EEEAE2 mist,
 #C9C6BF silver, #BF9B30 gold, #8A6A1F deep gold (text on white/stone only),
 #B3261E error, #2E6B4F success.
@@ -499,7 +562,9 @@ Buttons 16px Poppins 600. Eyebrows 12–13px uppercase 0.12em. No vw, no clamp, 
 
 Spacing only: 4,8,12,16,24,32,40,48,64,80,96,128px.
 Radius: full pill for buttons, inputs and toggles (text areas 24px), 4px cards/images.
-Buttons 48px tall. Focus: 2px solid ink (white on dark).
+Buttons 48px tall, never wrap, warm-tinted lift shadow (gold button: deep-gold glow).
+Focus: 2px solid ink (white on dark); never remove it. Header logo: stacked wordmark, 32px.
+Apply the UX laws (10b) and design craft rules (10c).
 Images: object-fit cover in fixed ratios (3:2, 16:9, 4:5, 1:1). Never stretched.
 Only DHM's own photography. No popups.
 
@@ -521,6 +586,20 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.9** (2026-12-15): Header logo changed to the stacked wordmark at 32px on every screen; the desktop nav links now share the free width (section 2). Buttons get warm-tinted layered shadows and a 1px hover lift. The gold button gets a Deep Gold glow, and outline buttons get a White fill (section 6). Added 10b (20 UX laws) and 10c (17 design craft rules), each saying how the site applies it. Changes made to apply them:
+  - Ink, Charcoal, Graphite and Body Text re-hued from cool grey to the brand's warm hue (section 3).
+  - Focus rings kept on form fields.
+  - No hidden overflow on body.
+  - Button labels never wrap.
+  - Open Graph and Twitter tags, with a 1200×630 preview image, on every page.
+  - FAQ answers open on request.
+  - The How it works steps are joined by one line.
+  - On phones, the comparison table's row labels stay in view while it scrolls.
+  - The region choice is remembered across pages.
+  - The booking-date field blocks past dates.
+  - The request form defaults to "Listing media package".
+  - Blockquotes hang their opening quote marks.
+  - The region toggle legend is aligned to the content edge.
 - **v1.8** (2026-12-14): Hero D reordered at the owner's request: the promo video comes first, full-bleed under the header and capped at the screen height, with the headline section below it (section 8a). Mobile booking bar now shows whenever no other gold button is on screen, matching the header button, so the first screen always has a booking action (section 8a).
 - **v1.7** (2026-12-14): New direction at the owner's request: magazine, luxury and Apple rather than a media company. White is the primary surface and Stone (off-white) the secondary; Ink, Graphite and Charcoal become accents only, with no dark sections (section 3). Home hero is the new Hero D: centered text on White above a full-bleed video with no overlay (section 8a). Proof strip, closing band, footer and mobile booking bar moved to White/Stone. Proof numbers set in Libre Baskerville. Recommended package is a White card with an Ink keyline. Secondary package buttons are outlines. Gold proportion minimum marked [CONFIRM].
 - **v1.6** (2026-12-14): Home hero video added from the owner's 2025 reel (seconds 5–25). Hero video spec expanded: two sizes, versioned filenames, still image as LCP, reduced-motion behavior, round pause control (section 8). Over video, the 55% overlay and bottom gradient are combined. Eyebrows over photos and video are White instead of Gold (section 3).
@@ -533,4 +612,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.8 — Strict + Living Document. Use with every AI session.*
+*Version 1.9 — Strict + Living Document. Use with every AI session.*

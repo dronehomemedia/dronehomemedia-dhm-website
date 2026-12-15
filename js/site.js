@@ -73,15 +73,32 @@
   }
   update();
 
-  /* ---------- Package region toggle ---------- */
-  document.querySelectorAll("[data-region-toggle]").forEach(function (fs) {
-    fs.addEventListener("change", function (e) {
-      var region = e.target.value;
-      var scope = fs.closest("[data-packages]") || document;
-      scope.querySelectorAll("[data-region]").forEach(function (el) {
-        el.hidden = el.getAttribute("data-region") !== region;
-      });
+  /* ---------- Package region toggle ----------
+     Tesler's law / default effect: the region a visitor picks is remembered
+     across pages, so they choose it once. */
+  var REGION_KEY = "dhm-region";
+  function showRegion(fs, region) {
+    var scope = fs.closest("[data-packages]") || document;
+    scope.querySelectorAll("[data-region]").forEach(function (el) {
+      el.hidden = el.getAttribute("data-region") !== region;
     });
+  }
+  var savedRegion = null;
+  try { savedRegion = localStorage.getItem(REGION_KEY); } catch (err) {}
+  document.querySelectorAll("[data-region-toggle]").forEach(function (fs) {
+    var saved = savedRegion && fs.querySelector('input[value="' + savedRegion + '"]');
+    if (saved && !saved.checked) { saved.checked = true; showRegion(fs, savedRegion); }
+    fs.addEventListener("change", function (e) {
+      showRegion(fs, e.target.value);
+      try { localStorage.setItem(REGION_KEY, e.target.value); } catch (err) {}
+    });
+  });
+
+  /* ---------- Date fields: no past dates (smart default, fewer errors) ---------- */
+  document.querySelectorAll('input[type="date"]').forEach(function (input) {
+    var d = new Date();
+    d.setMinutes(d.getMinutes() - d.getTimezoneOffset());
+    input.min = d.toISOString().slice(0, 10);
   });
 
   /* ---------- Hero video ----------
