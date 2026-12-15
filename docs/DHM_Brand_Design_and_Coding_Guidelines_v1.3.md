@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.9 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.10 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -94,14 +94,14 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 - Gold buttons use **Ink text** (`#151411` on `#BF9B30` = 6.97:1). White text on gold is forbidden (2.64:1, fails WCAG).
 - **Supporting gold accents** (allowed in addition to the one gold button):
   - Eyebrow labels above headings (Deep Gold on White/Stone; Gold on solid Ink/Charcoal where one is used). Over photos and video, eyebrows are White: gold falls to about 3:1 over bright footage.
-  - The 2px top border of the recommended package card.
+  - The 4px top bar of the selected package card, and the 2px gold underline on its comparison-table column (v1.10).
   - Star ratings on testimonials and review badges.
   - 1–2px rules and dividers, and the underline on the active navigation item.
   - Small line icons (24px max) on dark backgrounds.
-  - The "Most booked" marker and the 2px top border of the recommended package card.
+  - The "Most booked" marker (Deep Gold eyebrow) on the recommended package.
   - A 2px gold border or keyline framing one featured portfolio image per section.
 - Gold is never used for: body links, secondary or tertiary buttons, headings, body text, large fills, section or card backgrounds, or more than one highlighted card per section.
-- **Gold proportion: 5–10% of every page, measured by visible area across a full scroll.** **[CONFIRM: since v1.7 the light palette leaves pages under 5% gold. Either drop the 5% minimum (gold = the booking button plus thin accents), or add accents.]** Under 5% and the brand reads as plain black and white; over 10% and gold stops guiding the eye to the booking action. If a page runs over 10%, remove supporting accents first, never the primary button.
+- **Gold proportion: no more than 10% of any page, measured by visible area across a full scroll (v1.10: the 5% minimum was dropped at the owner's request).** On the light palette, gold is the booking button plus thin accents, and a page with very little gold is correct. Over 10% and gold stops guiding the eye to the booking action. If a page runs over 10%, remove supporting accents first, never the primary button. Never add gold just to raise the share.
 - **Look and feel (v1.7): magazine, luxury and Apple, not a media company.** White is the primary surface and Stone (off-white) the secondary; sections alternate between the two. Ink and Graphite are accents only (type, outlines, hairline rules), never section, card or bar backgrounds. Photography and video carry the color, shown full strength without overlays wherever text can sit beside them instead of on them.
 - Target proportion per page: 75–85% White/Stone, 10–20% photography and video, Ink only as type and rules, gold under 10%.
 
@@ -188,7 +188,7 @@ Label: "Book a shoot" (or "Book [Package Name]" inside the package component).
 - Gold button: `--shadow-gold: 0 1px 2px rgba(138,106,31,0.22), 0 6px 16px -4px rgba(138,106,31,0.45)`. This Deep Gold glow makes it the element that sits highest on the page (Von Restorff).
 - Hover: `--shadow-button-hover` (gold: `--shadow-gold-hover`) and a 1px rise (`translateY(-1px)`). Pressing returns the button to rest. Under reduced motion it does not rise.
 - Outline buttons have a White fill (not transparent), so the lift shows on Stone. On dark surfaces and over photos, outline buttons stay transparent with no shadow.
-- The region toggle pills and the hero pause button use `--shadow-button`. Cards, panels, images, the header and the booking bar stay flat (the `--shadow` hairline at most).
+- The region toggle pills and the hero pause button use `--shadow-button`. Cards, panels, images, the header and the booking bar stay flat (the `--shadow` hairline at most). The one exception is the selected package card, which uses `--shadow-card-lift` (section 10a).
 - Labels never wrap: `white-space: nowrap` (craft rule 5). Under 640px, buttons in a `.button-row` stack full width instead.
 
 **Label case**: buttons, links and navigation use sentence case, written exactly as in the approved copy deck (`docs/copy/`): "Book a shoot", "Compare packages", "Log in", "Send my request". Only proper nouns and package names are capitalized. Where this document and the copy deck differ on wording, the copy deck wins.
@@ -337,7 +337,14 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - **Regional pricing**: Aryeo also has a "CT & Western MA" rate (Signature $999). Show a two-option toggle above the cards — "Eastern MA, RI & NH" / "Connecticut & Western MA" — that swaps prices live. Default to the Eastern MA rate. **[CONFIRM: Starter and Essentials CT & Western MA prices, and whether any other rate groups should be public]**
 - Prices live in one data file (`/data/packages.json`) so they can be updated in one place and reused by the comparison table, region pages and `Offer` schema.
 - **Booking**: buttons link to the Aryeo order form. The current form is shared by all packages; if separate Aryeo order forms are created per package, swap each button's link in `packages.json`. **[CONFIRM: per-package order form links]**
-- Recommended package: White card with a 1px Ink keyline and 2px Gold top border, on a Stone section, with a "Most booked" eyebrow in Deep Gold and the only gold button in the section. The other two cards are White with Silver borders and outline buttons. No Ink-filled cards. **[CONFIRM: which package is most booked — currently assumed Essentials]**
+- **Recommended package: Signature (v1.10, confirmed by the owner).** It carries the "Most booked" eyebrow in Deep Gold, and the eyebrow stays on Signature whichever card is selected.
+- **Selectable cards (v1.10)**: the package cards work as one choice. Signature is selected on load. Clicking or tapping anywhere on a card selects it; keyboard users arrow through visually hidden radio buttons, each named by the package's H3, and the whole card shows the focus ring. Only one card is selected at a time:
+  - **Selected card:** White, 1px Ink keyline, 4px Gold top bar, raised 8px with `--shadow-card-lift` (`0 2px 4px rgba(21,20,17,0.06), 0 24px 48px -16px rgba(21,20,17,0.24)`), price at 106%. Its "Book [Package]" button is the section's only gold button.
+  - **Other cards:** White, Silver border, flat, outline buttons. On hover the border turns Ink and the cursor is a pointer.
+  - **Animation:** on select, the gold bar draws in from the left (450ms ease-out). The card lifts on `--ease-spring` (`cubic-bezier(0.34,1.4,0.64,1)`, 450ms), a small overshoot that settles. The button colors cross-fade, and the card left behind settles back. With reduced motion there is no lift or scale; the keyline, bar, shadow and gold button still change.
+  - **Follow-on effects:** on `/packages`, the comparison table highlights the same column (Stone cells, 2px gold underline on the header), and the book buttons under the table move their gold to match. On phones, the swipe cards open on the selected card, and picking another card scrolls it into view.
+  - **Tracking:** each user selection sends the GA4 event `package_select` with the package id.
+  - No Ink-filled cards.
 - The full comparison table is always visible on `/packages` (section id `compare`); the Home packages section links to it with "Compare every feature" (`/packages#compare`). The table (rows: photos, drone photos, floor plans, walkthrough video, cinematic video, agent on camera, vertical reels, property website, delivery time). Checkmarks in Success green with text labels for screen readers.
 - Add-ons appear on `/packages` only, as a section of cards ("Add to any package"): name, one line and price, rendered from `data/packages.json`. Rush delivery is not listed until the copy deck adds it. The Home packages section has no add-ons row.
 - Card wording ("best for", inclusions, delivery) and the comparison rows also live in `data/packages.json`, matching the copy deck word for word.
@@ -541,7 +548,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.9 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.10 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -550,7 +557,7 @@ Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #B3261E error, #2E6B4F success.
 GOLD RULE: one gold button per screen, always the booking action, ink text on gold.
 LIGHT PAGES: White and Stone surfaces only; ink is an accent, never a background.
-Gold accents total 5–10% of each page [CONFIRM]: eyebrows, dark-section stats, star ratings,
+Gold stays under 10% of each page (no minimum): eyebrows, dark-section stats, star ratings,
 thin rules, active nav underline, small icons on dark, recommended-package marker.
 Never white text on gold. Links, headings and body text are never gold.
 
@@ -586,6 +593,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.10** (2026-12-15): Gold proportion minimum dropped; gold is now capped at 10% with no floor (section 3). Signature is the recommended ("Most booked") package and is selected on load. Package cards are now selectable: the selected card lifts with a spring animation, draws a 4px gold top bar, and takes the section's gold button. The comparison table column and the under-table buttons follow the selection. Added the `--shadow-card-lift`, `--ease-spring` and `--dur-select` tokens (sections 3, 6, 10a).
 - **v1.9** (2026-12-15): Header logo changed to the stacked wordmark at 32px on every screen; the desktop nav links now share the free width (section 2). Buttons get warm-tinted layered shadows and a 1px hover lift. The gold button gets a Deep Gold glow, and outline buttons get a White fill (section 6). Added 10b (20 UX laws) and 10c (17 design craft rules), each saying how the site applies it. Changes made to apply them:
   - Ink, Charcoal, Graphite and Body Text re-hued from cool grey to the brand's warm hue (section 3).
   - Focus rings kept on form fields.
@@ -612,4 +620,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.9 — Strict + Living Document. Use with every AI session.*
+*Version 1.10 — Strict + Living Document. Use with every AI session.*

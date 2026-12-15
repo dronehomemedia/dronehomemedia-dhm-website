@@ -41,6 +41,6 @@ For reference only, pull from the live site when needed (e.g. https://www.droneh
 
 ## Before calling any page done
 - Check it at 375px, 768px and 1280px wide: no horizontal scroll, no stretched images, text sizes match the table in section 4.
-- Count gold buttons per screen (max one) and check gold stays within 5–10% of the page.
+- Count gold buttons per screen (max one) and check gold stays under 10% of the page (no minimum).
 - Run Lighthouse on mobile: aim for LCP under 2.5s and Accessibility 95+.
 - Unique `<title>` and meta description, canonical tag, valid structured data.

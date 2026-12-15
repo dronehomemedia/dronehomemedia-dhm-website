@@ -48,11 +48,13 @@
      gold when no in-page gold button is on screen. */
   var headerBook = document.querySelector(".header-book");
   var bar = document.querySelector(".booking-bar");
-  var pageGold = Array.prototype.slice.call(document.querySelectorAll("main .button--gold"));
+  /* Package book buttons are watched too: the gold one moves with the selected package. */
+  var pageGold = Array.prototype.slice.call(document.querySelectorAll("main .button--gold, main [data-pkg].button"));
   var visibleGold = new Set();
 
   function update() {
-    var otherGold = visibleGold.size > 0;
+    var otherGold = false;
+    visibleGold.forEach(function (el) { if (el.classList.contains("button--gold")) otherGold = true; });
     if (headerBook) headerBook.classList.toggle("is-gold", !otherGold);
     if (bar) {
       var show = !otherGold;   /* same rule as the header button: visible whenever no other gold button is on screen */
@@ -92,6 +94,56 @@
       showRegion(fs, e.target.value);
       try { localStorage.setItem(REGION_KEY, e.target.value); } catch (err) {}
     });
+  });
+
+  /* ---------- Package picker (v1.10) ----------
+     The recommended package (Signature) is selected on load. Clicking anywhere on a
+     card, or arrowing through the hidden radios, selects it: the card lifts, its
+     button turns gold (all others outline, so one gold per section), and the
+     comparison table highlights the same column. */
+  var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  document.querySelectorAll("[data-package-picker]").forEach(function (list) {
+    var scope = list.closest("main") || document;
+    function cardLeft(card) {
+      return list.scrollLeft + card.getBoundingClientRect().left - list.getBoundingClientRect().left
+        - parseFloat(getComputedStyle(list).paddingLeft);
+    }
+    function select(id, fromUser) {
+      list.querySelectorAll(".package").forEach(function (card) {
+        card.classList.toggle("is-selected", card.getAttribute("data-pkg") === id);
+      });
+      scope.querySelectorAll(".button[data-pkg]").forEach(function (btn) {
+        var on = btn.getAttribute("data-pkg") === id;
+        btn.classList.toggle("button--gold", on);
+        btn.classList.toggle("button--outline", !on);
+      });
+      scope.querySelectorAll(".compare [data-pkg]").forEach(function (cell) {
+        cell.classList.toggle("is-selected", cell.getAttribute("data-pkg") === id);
+      });
+      update();
+      if (fromUser && typeof window.gtag === "function") window.gtag("event", "package_select", { package: id });
+      var card = list.querySelector('.package[data-pkg="' + id + '"]');
+      if (fromUser && card && list.scrollWidth > list.clientWidth) {
+        /* swipe-card layout: bring the picked card fully into view */
+        list.scrollTo({ left: cardLeft(card), behavior: reduceMotion ? "auto" : "smooth" });
+      }
+    }
+    list.addEventListener("change", function (e) {
+      if (e.target.classList.contains("package__select")) select(e.target.value, true);
+    });
+    list.addEventListener("click", function (e) {
+      if (e.target.closest("a, button, input, label")) return;
+      var card = e.target.closest(".package");
+      if (!card || card.classList.contains("is-selected")) return;
+      var radio = card.querySelector(".package__select");
+      radio.checked = true;
+      radio.dispatchEvent(new Event("change", { bubbles: true }));
+    });
+    /* On phones, start the swipe cards on the pre-selected package */
+    var start = list.querySelector(".package.is-selected");
+    if (start && list.scrollWidth > list.clientWidth) {
+      list.scrollLeft = cardLeft(start);
+    }
   });
 
   /* ---------- Date fields: no past dates (smart default, fewer errors) ---------- */

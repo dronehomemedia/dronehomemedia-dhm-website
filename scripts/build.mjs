@@ -29,7 +29,7 @@ const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 const defaultRegion = (data.regions.find((r) => r.default) || data.regions[0]).id;
 const bookUrl = (p) => p.booking_url || data.booking_url;
 const bookButton = (p, extra = "") =>
-  `<a class="button ${p.recommended ? "button--gold" : "button--outline"}${extra}" data-book href="${esc(bookUrl(p))}" target="_blank" rel="noopener noreferrer">Book ${esc(p.name)}</a>`;
+  `<a class="button ${p.recommended ? "button--gold" : "button--outline"}${extra}" data-book data-pkg="${esc(p.id)}" href="${esc(bookUrl(p))}" target="_blank" rel="noopener noreferrer">Book ${esc(p.name)}</a>`;
 
 function renderPrice(pkg) {
   return data.regions.map((r) => {
@@ -56,11 +56,12 @@ ${data.regions.map((r) => `    <input type="radio" name="region" id="region-${r.
       ? `Save ${esc(money(p.savings))} vs. booking separately${p.savings_confirmed ? "" : " " + todo("confirm")}`
       : "";
     return `
-  <li class="package${rec ? " package--recommended" : ""}">
+  <li class="package${rec ? " package--recommended is-selected" : ""}" data-pkg="${esc(p.id)}">
+    <input class="package__select visually-hidden" type="radio" name="package-pick" id="pick-${esc(p.id)}" value="${esc(p.id)}" aria-labelledby="pkg-name-${esc(p.id)}"${rec ? " checked" : ""}>
     <div class="media media--placeholder ratio-3x2 package__photo">${todo("photo")}</div>
     <div class="package__body">
       <div class="package__marker">${rec ? '<span class="eyebrow">Most booked</span>' : ""}</div>
-      <h3>${esc(p.name)}</h3>
+      <h3 id="pkg-name-${esc(p.id)}">${esc(p.name)}</h3>
       <p class="package__best">${esc(p.best_for)}</p>
       <p class="package__price" aria-live="polite">${renderPrice(p)}</p>
       <p class="package__savings">${savings}</p>
@@ -73,16 +74,18 @@ ${p.inclusions.map((i) => `        <li>${CHECK}<span>${esc(i)}</span></li>`).joi
   </li>`;
   }).join("");
 
-  return `${toggle}\n<ul class="packages">${cards}\n</ul>`;
+  return `${toggle}\n<ul class="packages" data-package-picker>${cards}\n</ul>`;
 }
 
 function renderCompare() {
-  const cell = (v) => {
-    if (v == null) return `<td><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`;
-    if (v === "Included") return `<td><span class="compare__check">${CHECK}Included</span></td>`;
-    return `<td>${esc(v)}</td>`;
+  const sel = (i) => (data.packages[i].recommended ? ' class="is-selected"' : "");
+  const pk = (i) => ` data-pkg="${esc(data.packages[i].id)}"`;
+  const cell = (v, i) => {
+    if (v == null) return `<td${pk(i)}${sel(i)}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`;
+    if (v === "Included") return `<td${pk(i)}${sel(i)}><span class="compare__check">${CHECK}Included</span></td>`;
+    return `<td${pk(i)}${sel(i)}>${esc(v)}</td>`;
   };
-  const head = data.packages.map((p) => `<th scope="col">${esc(p.name)}</th>`).join("");
+  const head = data.packages.map((p, i) => `<th scope="col"${pk(i)}${sel(i)}>${esc(p.name)}</th>`).join("");
   const rows = data.comparison.map((r) =>
     `      <tr><th scope="row">${esc(r.feature)}</th>${r.values.map(cell).join("")}</tr>`
   ).join("\n");

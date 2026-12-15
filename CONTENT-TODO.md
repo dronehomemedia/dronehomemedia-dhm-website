@@ -5,7 +5,7 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Starter price (both rates) and the Essentials Connecticut & Western MA price → `data/packages.json`
 - [ ] Add-on prices: twilight, virtual staging, Matterport → `data/packages.json`
 - [ ] Separate Aryeo order-form link for each package (optional) → `data/packages.json`
-- [ ] Confirm the recommended package (currently Essentials) → `data/packages.json`
+- [x] Recommended package: Signature (owner, v1.10)
 - [ ] 15–20 best listing photos → `assets/photos/`
 - [x] Home hero video (2025 reel, seconds 5–25) → `assets/photos/hero-home-2025-*`
 - [ ] Hero still image: confirm the town shown in the opening harbor aerial, for its alt text → `index.html`
