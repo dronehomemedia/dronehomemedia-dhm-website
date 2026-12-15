@@ -24,8 +24,8 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 ## Added 2026-12-15 (v1.12)
 - [ ] Approve the Portfolio page copy (draft in `docs/copy/portfolio.md`): title, meta description, filter names, "[n] photos" line
 - [ ] Towns for portfolio captions → `data/portfolio.json` (only "Weston, MA" is known, from a filename)
-- [ ] Confirm DHM has model releases / client OK for the brand-shoot photos (people) in the portfolio
-- [ ] Confirm it's OK to show the brokerage logos ("Trusted by agents at"): Compass, Coldwell Banker, Keller Williams, Berkshire Hathaway HomeServices, Sotheby's International Realty, RE/MAX, Century 21, Hammond
+- [x] Brand-shoot photos (people) cleared for the portfolio (owner, 2026-12-15)
+- [x] Brokerage logos cleared for "Trusted by agents at" (owner, 2026-12-15): Compass, Coldwell Banker, Keller Williams, Berkshire Hathaway HomeServices, Sotheby's International Realty, RE/MAX, Century 21, Hammond
 - [ ] Portfolio video: add listing video clips when ready (no "Video" filter until there are clips)
 - [ ] Home portal feature photo: still a placeholder (no app/portal photo in the uploads)
 - [x] Mission and vision statements (owner, `docs/copy/home-mission.md`)
