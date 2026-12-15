@@ -1,0 +1,326 @@
+{
+  "_note": "Portfolio source of truth. Add a photo: put {id}-640.webp, -800.webp, -1024.webp, -1600.webp and -1024.jpg in assets/photos/portfolio/, add an entry here, run node scripts/build.mjs. Order here = order on the page. 'featured' (1-3) = Home Featured work, 1 is the large image. Replacing a photo? Give it a new id: /assets/ files are cached for a year.",
+  "sizes": [
+    640,
+    800,
+    1024,
+    1600
+  ],
+  "categories": [
+    {
+      "id": "all",
+      "label": "All"
+    },
+    {
+      "id": "interiors",
+      "label": "Interiors"
+    },
+    {
+      "id": "exteriors",
+      "label": "Exteriors"
+    },
+    {
+      "id": "drone",
+      "label": "Drone"
+    },
+    {
+      "id": "twilight",
+      "label": "Twilight"
+    },
+    {
+      "id": "waterfront",
+      "label": "Waterfront"
+    },
+    {
+      "id": "staging",
+      "label": "Virtual staging"
+    },
+    {
+      "id": "brand",
+      "label": "Brand"
+    }
+  ],
+  "items": [
+    {
+      "id": "estate-twilight-aerial",
+      "w": 1600,
+      "h": 900,
+      "alt": "Aerial view of a hilltop estate lit up at dusk, with a pink and blue sky over wooded hills",
+      "tags": [
+        "twilight",
+        "drone",
+        "exteriors"
+      ],
+      "caption": "Twilight"
+    },
+    {
+      "id": "modern-farmhouse-pool",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Modern farmhouse with white panel siding and an infinity pool, on a sunny afternoon",
+      "tags": [
+        "exteriors"
+      ],
+      "caption": "Exteriors"
+    },
+    {
+      "id": "living-room-leather-sofa",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Bright living room with a cognac leather sofa, linen chairs and a round wood coffee table",
+      "tags": [
+        "interiors"
+      ],
+      "caption": "Interiors"
+    },
+    {
+      "id": "colonial-twilight",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Shingled colonial with a wraparound porch, every window lit at twilight",
+      "tags": [
+        "twilight",
+        "exteriors"
+      ],
+      "caption": "Twilight"
+    },
+    {
+      "id": "dock-aerial",
+      "w": 1600,
+      "h": 1199,
+      "alt": "Overhead drone shot of a private dock reaching into clear green water",
+      "tags": [
+        "drone",
+        "waterfront"
+      ],
+      "caption": "Drone",
+      "featured": 2
+    },
+    {
+      "id": "wine-cellar",
+      "w": 1600,
+      "h": 1069,
+      "alt": "Wine room with floor-to-ceiling racks, a diamond bin wall and wooden cases",
+      "tags": [
+        "interiors"
+      ],
+      "caption": "Interiors",
+      "featured": 3
+    },
+    {
+      "id": "backyard-firepit-twilight",
+      "w": 1600,
+      "h": 1069,
+      "alt": "Stone fire pit and lit pool terrace behind a wooded home at twilight",
+      "tags": [
+        "twilight",
+        "exteriors"
+      ],
+      "caption": "Twilight · Weston, MA",
+      "featured": 1
+    },
+    {
+      "id": "coastline-aerial",
+      "w": 1600,
+      "h": 1198,
+      "alt": "Aerial of a waterfront home on a rocky point, with a long beach curving behind it",
+      "tags": [
+        "drone",
+        "waterfront"
+      ],
+      "caption": "Drone"
+    },
+    {
+      "id": "home-office",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Home office with built-in bookshelves, a writing desk and a tufted ottoman",
+      "tags": [
+        "interiors"
+      ],
+      "caption": "Interiors"
+    },
+    {
+      "id": "pool-estate-aerial",
+      "w": 1600,
+      "h": 1066,
+      "alt": "Drone view of a white colonial with a kidney-shaped pool and patio set in lawn",
+      "tags": [
+        "drone",
+        "exteriors"
+      ],
+      "caption": "Drone"
+    },
+    {
+      "id": "living-room-city-view",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Corner living room with floor-to-ceiling windows and a city view",
+      "tags": [
+        "interiors"
+      ],
+      "caption": "Interiors"
+    },
+    {
+      "id": "shoreline-neighborhood-aerial",
+      "w": 1600,
+      "h": 1066,
+      "alt": "Aerial of a shoreline neighborhood running out to open ocean",
+      "tags": [
+        "drone",
+        "waterfront"
+      ],
+      "caption": "Drone"
+    },
+    {
+      "id": "staged-great-room",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Virtually staged great room with a sectional sofa, glass coffee table and rug",
+      "tags": [
+        "staging"
+      ],
+      "caption": "Virtual staging"
+    },
+    {
+      "id": "staged-living-room",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Virtually staged condo living room with a lounge chair, media console and dining table",
+      "tags": [
+        "staging"
+      ],
+      "caption": "Virtual staging"
+    },
+    {
+      "id": "staged-bedroom",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Virtually staged bedroom with a wood bed, green throw and abstract art",
+      "tags": [
+        "staging"
+      ],
+      "caption": "Virtual staging"
+    },
+    {
+      "id": "staged-bonus-room",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Virtually staged bonus room under skylights with a leather sofa and a TV wall",
+      "tags": [
+        "staging"
+      ],
+      "caption": "Virtual staging"
+    },
+    {
+      "id": "brand-team-portrait",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Three real estate agents standing together at a white kitchen island",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-agent-with-dog",
+      "w": 1600,
+      "h": 1103,
+      "alt": "Agent seated in a leather chair against a brick wall, her dog sitting at her feet",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-interview-set",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Interview set: a man in a blazer seated in a studio while a camera records",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-team-meeting",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Two agents talking at a dining table with laptops and coffee mugs",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-agent-rooftop",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Smiling man in a red vest leaning on a railing with his phone",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-headshot",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Headshot of a smiling agent in a white top, in soft window light",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-studio-portrait",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Man in black seated in a studio in front of a camera on a tripod",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-team-kitchen",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Three agents sitting at a kitchen counter, smiling at the camera",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-agent-desk-dog",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Agent working at a desk with a laptop while her dog watches",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-interview-brick",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Woman in a blue blouse seated for an on-camera interview in a brick loft",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    },
+    {
+      "id": "brand-studio-set",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Photo studio in a brick mill with a lit white cyclorama and stands",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand"
+    }
+  ]
+}

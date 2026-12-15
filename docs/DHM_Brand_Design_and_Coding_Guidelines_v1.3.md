@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.11 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.12 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -271,8 +271,9 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 
 | # | Pattern | Options | Where |
 |---|---------|---------|-------|
-| 1 | Hero | A full-bleed listing photo, text bottom-left (with overlay) · B split, text 5 / photo 7 · C video reel, centered · **D editorial: full-bleed photo or video first, directly under the header with no overlay (16:9, never taller than the screen below the header; 4:5 on phones), then the eyebrow, H1, lead and buttons centered on White below it** | D Home and most pages · B Packages, About · C Portfolio only · A only where text must sit on a photo |
-| 2 | Proof strip | **A stats band on Stone: Libre Baskerville numerals (H2 size, Ink) over hairline rules, plus press row** · B light rating bar + logos | A Home, service pages · B region pages |
+| 1 | Hero | A full-bleed listing photo, text bottom-left (with overlay) · B split, text 5 / photo 7 · C video reel, centered · **D editorial: full-bleed photo or video first, directly under the header with no overlay (16:9, never taller than the screen below the header; 4:5 on phones), then the H1, lead and buttons centered on White below it (no eyebrow on the Home hero since v1.12)** | D Home and most pages · B Packages, About · C Portfolio only · A only where text must sit on a photo |
+| 2 | Proof strip | **A stats band on Stone: Libre Baskerville numerals (H2 size, Ink) over hairline rules, a press row, then a "Trusted by agents at" row of brokerage logos (v1.12)** · B light rating bar + logos | A Home, service pages · B region pages |
+| 2B | Mission and vision | **Editorial statement on White (v1.12)**: "Mission" eyebrow (H2), the mission in Libre Baskerville at H2 size, Ink, with hanging quote marks; a Silver hairline; then a "Vision" eyebrow (H3) and the vision in lead-size Body Text. Left-aligned to the container edge, max 880px wide. Wording from `docs/copy/home-mission.md`, word for word | Home only, directly after the proof strip |
 | 3 | Featured work | **A mosaic, one large + two** · B horizontal gallery | A Home, region pages · B service pages |
 | 4 | Packages | **A photo-topped cards + region toggle** · B plain cards + comparison table | A wherever packages appear · B under A on /packages only |
 | 5 | Content split | **A photo 7 / text 5, sides alternate** · B full-bleed photo + floating card · C before/after slider | A default · B one highlight per page · C twilight and virtual staging only |
@@ -287,10 +288,16 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - The header's "Book a shoot" is an ink outline whenever another gold button is on screen (the hero, the recommended package card, the closing band, the request form), and gold otherwise. On mobile, the sticky booking bar follows the same rule: it shows whenever no other gold button is on screen, including over a Hero D video, so a booking action is always visible.
 
 **Page blueprints (top to bottom)**:
-- **Home**: Hero D (video) · Proof A · Work A · Packages A · Split A (photography) · Split A flipped (video) · Reviews A · How it works (3 steps) · Service areas · Split B (portal and app) · Close A · Footer
+- **Home**: Hero D (video) · Proof A (with client logos) · Mission and vision (2B) · Work A · Packages A · Split A (photography) · Split A flipped (video) · Reviews A · How it works (3 steps) · Service areas · Split B (portal and app) · Close A · Footer
 - **Packages** (`/packages`): Hero B · Packages A + region toggle · Packages B table · Add-ons · Reviews B · Pricing FAQ · Close B · Footer
 - **Service pages**: Hero A · Proof A · Split A (what's included) · Work B · Split C (where it applies) · Packages A · FAQ · Close A · Footer
-- **Portfolio** (`/portfolio`): Hero C · Filter tabs (All, Estates, Waterfront, Twilight, Video) · Image grid with full-screen viewer · Close A · Footer
+- **Portfolio** (`/portfolio`, v1.12): centered H1 on White · filter chips · masonry grid · full-screen viewer · Close A · Footer.
+  - **Data:** everything is rendered by the build from `data/portfolio.json`: photos, alt text, tags, captions and order. Home's Recent work uses the items marked `featured` 1–3, with 1 as the large image. Package card photos (`photo` in `packages.json`) and one-off page photos (`<!-- @photo id classes -->`) come from the same file. Adding a photo is a data edit plus four image files (see `assets/photos/README.md`).
+  - **Filter chips:** All, Interiors, Exteriors, Drone, Twilight, Waterfront, Virtual staging, Brand. A chip only appears once a photo has that tag. Chips are pill toggles with `aria-pressed`; the active chip is filled Ink with the top light. They sit in one row that never wraps: it swipes sideways under 1024px and is centered above.
+  - **Filtering:** the grid updates in place. The matching photos fade up 16px with a 40ms stagger, and the count updates ("[n] photos", announced politely). Each filter use sends the GA4 event `portfolio_filter`.
+  - **Grid:** a CSS-columns masonry with 1, 2 or 3 columns, so photos keep their natural aspect ratio. The caption sits below each photo in small Muted text ("Category · Town"). On hover the image zooms to 103% inside its 4px-radius frame.
+  - **Viewer:** a native `<dialog>` on White with the photo framed by `--shadow-card-lift`, the caption and "n / total" below, round 48px White buttons (close, previous, next), arrow keys, swipe, and Escape. It only steps through the currently filtered photos. The URL becomes `/portfolio#id`, so any photo can be linked; Home's Recent work tiles link this way. Focus returns to the tile on close. Without JS, tiles are plain links to the large image.
+  - **Loading:** the first three tiles load immediately (the first with high priority) and the rest lazily. WebP comes at 640, 800, 1024 and 1600 with a 1024 JPG fallback. Every image has width and height set, so nothing shifts.
 - **Region pages**: Hero A (local photo) · Proof B · Split A (local intro) · Work A (local shoots) · Packages A · Reviews B (local agents) · Towns served · Region FAQ · Close B · Footer
 - **About / Our Team**: Hero B · Split A (story) · Proof A · Team grid · Press row · Reviews A · Close A · Footer
 
@@ -554,7 +561,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.11 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.12 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -599,6 +606,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.12** (2026-12-15): At the owner's request, the "Listings, elevated." eyebrow is removed from the Home hero. A Mission and vision band (pattern 2B) now sits after the proof strip, using the owner's wording. Home sections after it swap White and Stone so they still alternate. The proof strip gains a "Trusted by agents at" row of eight brokerage logos, recolored to Muted and sized to equal visual area: one row on desktop, a 2-column grid on phones and 4 columns on tablets. Portfolio is now data-driven (`data/portfolio.json`) with filter chips, a masonry grid and a full-screen viewer (section 8a). The owner's new photography is used for Home's Recent work, the package cards, the photography and video splits, and the Packages hero and request photo.
 - **v1.11** (2026-12-15): Top light added to buttons: a 1px rim of light along the top edge, a faint bottom shade, and an eased sheen on filled buttons (section 6). The selected package pops more: it rises 16px, scales to 102% and gets a Deep Gold glow. The other cards step back to 97%, and a gold ring pulses once when a visitor picks a card (section 10a).
 - **v1.10** (2026-12-15): Gold proportion minimum dropped; gold is now capped at 10% with no floor (section 3). Signature is the recommended ("Most booked") package and is selected on load. Package cards are now selectable: the selected card lifts with a spring animation, draws a 4px gold top bar, and takes the section's gold button. The comparison table column and the under-table buttons follow the selection. Added the `--shadow-card-lift`, `--ease-spring` and `--dur-select` tokens (sections 3, 6, 10a).
 - **v1.9** (2026-12-15): Header logo changed to the stacked wordmark at 32px on every screen; the desktop nav links now share the free width (section 2). Buttons get warm-tinted layered shadows and a 1px hover lift. The gold button gets a Deep Gold glow, and outline buttons get a White fill (section 6). Added 10b (20 UX laws) and 10c (17 design craft rules), each saying how the site applies it. Changes made to apply them:
@@ -627,4 +635,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.11 — Strict + Living Document. Use with every AI session.*
+*Version 1.12 — Strict + Living Document. Use with every AI session.*

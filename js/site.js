@@ -43,6 +43,12 @@
     if (window.matchMedia("(min-width: 1024px)").matches && !e.target.closest(".site-nav")) closeAll(null);
   });
 
+  /* ---------- Current page in the nav (gold underline) ---------- */
+  var here = location.pathname.replace(/\/$/, "") || "/";
+  document.querySelectorAll(".site-nav a[href]").forEach(function (l) {
+    if (l.getAttribute("href").replace(/\/$/, "") === here && here !== "/") l.setAttribute("aria-current", "page");
+  });
+
   /* ---------- Gold rule: one gold button per screen ----------
      The header button (desktop) and the sticky booking bar (mobile) only show
      gold when no in-page gold button is on screen. */
@@ -152,6 +158,97 @@
       list.scrollLeft = cardLeft(start);
     }
   });
+
+  /* ---------- Portfolio (v1.12) ----------
+     Chips filter the grid (with a short staggered fade-up); tiles open a
+     full-screen viewer with arrows, swipe and Escape. /portfolio#photo-id
+     opens that photo directly (Home's Featured work links this way). */
+  var folio = document.querySelector("[data-folio]");
+  if (folio) {
+    var items = Array.prototype.slice.call(folio.querySelectorAll(".folio__item"));
+    var chips = document.querySelectorAll("[data-filter]");
+    var countEl = document.querySelector("[data-folio-count]");
+    function applyFilter(tag, animate) {
+      var n = 0;
+      items.forEach(function (li) {
+        var show = tag === "all" || li.getAttribute("data-tags").split(" ").indexOf(tag) !== -1;
+        li.hidden = !show;
+        li.classList.remove("is-entering");
+        if (show) {
+          if (animate && !reduceMotion) { li.style.setProperty("--i", Math.min(n, 12)); void li.offsetWidth; li.classList.add("is-entering"); }
+          n++;
+        }
+      });
+      if (countEl) countEl.textContent = n;
+      chips.forEach(function (c) { c.setAttribute("aria-pressed", String(c.getAttribute("data-filter") === tag)); });
+    }
+    chips.forEach(function (c) {
+      c.addEventListener("click", function () {
+        var tag = c.getAttribute("data-filter");
+        applyFilter(tag, true);
+        if (typeof window.gtag === "function") window.gtag("event", "portfolio_filter", { filter: tag });
+      });
+    });
+
+    var dlg = document.querySelector("[data-viewer-dialog]");
+    if (dlg && typeof dlg.showModal === "function") {
+      var vImg = dlg.querySelector(".viewer__img");
+      var vCap = dlg.querySelector("[data-viewer-caption]");
+      var vCount = dlg.querySelector("[data-viewer-count]");
+      var current = 0, visible = [];
+      function show(i) {
+        visible = items.filter(function (li) { return !li.hidden; });
+        current = (i + visible.length) % visible.length;
+        var li = visible[current], a = li.querySelector("a"), img = li.querySelector("img");
+        vImg.classList.remove("is-entering");
+        vImg.src = a.getAttribute("href");
+        vImg.width = +a.getAttribute("data-w"); vImg.height = +a.getAttribute("data-h");
+        vImg.alt = img.alt;
+        void vImg.offsetWidth; vImg.classList.add("is-entering");
+        vCap.textContent = a.getAttribute("data-caption");
+        vCount.textContent = (current + 1) + " / " + visible.length;
+        history.replaceState(null, "", "#" + li.id);
+        [1, -1].forEach(function (d) {   /* preload neighbours */
+          var nb = visible[(current + d + visible.length) % visible.length];
+          if (nb) (new Image()).src = nb.querySelector("a").getAttribute("href");
+        });
+      }
+      function open(li) {
+        visible = items.filter(function (x) { return !x.hidden; });
+        dlg.showModal();
+        document.documentElement.style.overflow = "hidden";
+        show(visible.indexOf(li));
+      }
+      folio.addEventListener("click", function (e) {
+        var a = e.target.closest("[data-viewer]");
+        if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+        e.preventDefault();
+        open(a.closest(".folio__item"));
+      });
+      dlg.querySelector("[data-viewer-prev]").addEventListener("click", function () { show(current - 1); });
+      dlg.querySelector("[data-viewer-next]").addEventListener("click", function () { show(current + 1); });
+      dlg.querySelector("[data-viewer-close]").addEventListener("click", function () { dlg.close(); });
+      dlg.addEventListener("keydown", function (e) {
+        if (e.key === "ArrowLeft") { e.preventDefault(); show(current - 1); }
+        if (e.key === "ArrowRight") { e.preventDefault(); show(current + 1); }
+      });
+      dlg.addEventListener("close", function () {
+        document.documentElement.style.overflow = "";
+        history.replaceState(null, "", location.pathname + location.search);
+        var li = visible[current];
+        if (li) li.querySelector("a").focus();
+      });
+      var startX = null;
+      vImg.addEventListener("pointerdown", function (e) { startX = e.clientX; });
+      vImg.addEventListener("pointerup", function (e) {
+        if (startX === null) return;
+        var dx = e.clientX - startX; startX = null;
+        if (Math.abs(dx) > 50) show(current + (dx < 0 ? 1 : -1));
+      });
+      var deep = location.hash && document.getElementById(location.hash.slice(1));
+      if (deep && deep.classList.contains("folio__item")) open(deep);
+    }
+  }
 
   /* ---------- Date fields: no past dates (smart default, fewer errors) ---------- */
   document.querySelectorAll('input[type="date"]').forEach(function (input) {

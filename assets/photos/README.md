@@ -1,8 +1,18 @@
-Put Drone Home Media's own photos and video here (all owned by DHM; no stock images).
+Drone Home Media's own photos and video (all owned by DHM; no stock images).
 
-Suggested names, so pages can find them:
-- hero-home.jpg (or hero-home.mp4 plus hero-home-poster.jpg)
-- work-01.jpg ... work-20.jpg, each named with property type and town in the image alt text
-- twilight-before.jpg / twilight-after.jpg for the before/after slider
+## Portfolio photos — `portfolio/`
+Every photo used on the site (portfolio grid, Home featured work, package cards, page photos)
+lives here and is listed in `data/portfolio.json`.
 
-Export at least 2400px on the long edge; the build creates the smaller sizes.
+To add a photo:
+1. Export four files from a 1600px-long-edge master, named after a short id
+   (e.g. `lakefront-colonial`): `{id}-640.webp`, `{id}-800.webp`, `{id}-1024.webp`
+   (WebP, quality ~78) and `{id}-1024.jpg` (fallback).
+2. Add an entry to `data/portfolio.json`: id, w/h of the 1600 master, alt text (describe the
+   photo), tags (interiors, exteriors, drone, twilight, waterfront, staging, brand), caption
+   ("Category · Town"), and `featured: 1-3` to put it in Home's Recent work.
+3. Run `node scripts/build.mjs`. Order in the file = order on the page.
+Replacing a photo: use a new id. Files under /assets are cached for a year.
+
+## Hero video
+`hero-home-2025-{1080,720}.mp4` plus `hero-home-2025-poster-*` stills (see guidelines section 8).

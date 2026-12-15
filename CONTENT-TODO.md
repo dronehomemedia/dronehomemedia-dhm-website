@@ -20,3 +20,13 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Request form: typical response time for the success message → `packages/index.html`
 - [ ] Direct link to the Google reviews ("Read all reviews on Google" currently opens a Google Maps search for the business) → `index.html`, `packages/index.html`
 - [ ] Navigation: the copy deck has no menu link to the /brand-marketing overview page; add one, or confirm it stays reachable only from other pages
+
+## Added 2026-12-15 (v1.12)
+- [ ] Approve the Portfolio page copy (draft in `docs/copy/portfolio.md`): title, meta description, filter names, "[n] photos" line
+- [ ] Towns for portfolio captions → `data/portfolio.json` (only "Weston, MA" is known, from a filename)
+- [ ] Confirm DHM has model releases / client OK for the brand-shoot photos (people) in the portfolio
+- [ ] Confirm it's OK to show the brokerage logos ("Trusted by agents at"): Compass, Coldwell Banker, Keller Williams, Berkshire Hathaway HomeServices, Sotheby's International Realty, RE/MAX, Century 21, Hammond
+- [ ] Portfolio video: add listing video clips when ready (no "Video" filter until there are clips)
+- [ ] Home portal feature photo: still a placeholder (no app/portal photo in the uploads)
+- [x] Mission and vision statements (owner, `docs/copy/home-mission.md`)
+- [x] Remove "Listings, elevated." from the Home hero (owner)

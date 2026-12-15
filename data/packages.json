@@ -15,6 +15,7 @@
   "packages": [
     {
       "id": "starter",
+      "photo": "living-room-leather-sofa",
       "name": "Starter",
       "best_for": "Listings that need the essentials",
       "price": {
@@ -35,6 +36,7 @@
     },
     {
       "id": "essentials",
+      "photo": "modern-farmhouse-pool",
       "name": "Essentials",
       "best_for": "Everyday listings that need video",
       "price": {
@@ -52,6 +54,7 @@
     },
     {
       "id": "signature",
+      "photo": "estate-twilight-aerial",
       "name": "Signature",
       "best_for": "Statement listings and your personal brand",
       "price": {

@@ -1,0 +1,53 @@
+{
+  "_note": "Brokerage logos for the 'Trusted by agents at' row. Files: assets/logos/clients/{id}.png, single color Muted #6B6860, 96px tall. w/h = file pixels.",
+  "logos": [
+    {
+      "id": "compass",
+      "name": "Compass",
+      "w": 700,
+      "h": 96
+    },
+    {
+      "id": "coldwell-banker",
+      "name": "Coldwell Banker",
+      "w": 216,
+      "h": 96
+    },
+    {
+      "id": "keller-williams",
+      "name": "Keller Williams",
+      "w": 210,
+      "h": 96
+    },
+    {
+      "id": "berkshire-hathaway",
+      "name": "Berkshire Hathaway HomeServices",
+      "w": 135,
+      "h": 96
+    },
+    {
+      "id": "sothebys",
+      "name": "Sotheby's International Realty",
+      "w": 272,
+      "h": 96
+    },
+    {
+      "id": "remax",
+      "name": "RE/MAX",
+      "w": 521,
+      "h": 96
+    },
+    {
+      "id": "century-21",
+      "name": "Century 21",
+      "w": 813,
+      "h": 96
+    },
+    {
+      "id": "hammond",
+      "name": "Hammond Residential Real Estate",
+      "w": 410,
+      "h": 96
+    }
+  ]
+}
