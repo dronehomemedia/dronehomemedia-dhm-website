@@ -1206,3 +1206,107 @@ blockquote { hanging-punctuation: first last; }
   .folio__item.is-entering, .viewer__img.is-entering { animation: none; }
   .folio__link:hover img, .mosaic__link:hover img { transform: none; }
 }
+
+/* =====================================================================
+   AKER PREVIEW (branch aker-preview only — not in the guidelines yet)
+   Everything is scoped to <body class="v-aker"> on Home, so it can be
+   compared with the live site and then merged or dropped as one block.
+   Moves: monumental light type, full-bleed photo bands, text-arrow
+   secondary actions, flat surfaces (only the gold button lifts),
+   numbered hairline list, paired feature cards.
+   ===================================================================== */
+.v-aker {
+  --fs-display: 38px;
+  --fs-h2: 30px;
+  --fs-statement: 28px;
+  --track-display: -0.025em;
+  --track-heading: -0.02em;
+  --shadow: none;                                                   /* cards are flat: depth comes from tone and photography */
+  --shadow-card-lift: 0 24px 48px -24px rgba(21, 20, 17, 0.22);     /* selected package keeps a plain lift, no gold glow */
+}
+@media (min-width: 640px) {
+  .v-aker { --fs-display: 60px; --fs-h2: 40px; --fs-statement: 40px; }
+}
+@media (min-width: 1024px) {
+  .v-aker { --fs-display: 84px; --fs-h2: 56px; --fs-statement: 52px; }
+}
+.v-aker h2:not(.eyebrow) { letter-spacing: var(--track-heading); line-height: 1.08; }
+.v-aker h3:not(.eyebrow) { letter-spacing: -0.01em; }
+
+/* Flat: only the gold button keeps its lift and top light */
+.v-aker .button:not(.button--gold),
+.v-aker .button:not(.button--gold):hover { box-shadow: none; background-image: none; transform: none; }
+
+/* Hero: full screen under the header, headline set over the footage bottom-left */
+.v-aker .hero-ed__media {
+  aspect-ratio: auto;
+  height: calc(100svh - var(--header-h) - 73px);   /* phones and tablets: leave room for the sticky booking bar */
+  min-height: 480px;
+  max-height: none;
+}
+.v-aker .hero-ed__media::after {          /* bottom scrim so white type holds 4.5:1 over any frame */
+  content: "";
+  position: absolute; inset: 0; z-index: 1;
+  background: linear-gradient(to top, rgba(21, 20, 17, 0.72) 0%, rgba(21, 20, 17, 0.38) 30%, rgba(21, 20, 17, 0) 60%);
+  pointer-events: none;
+}
+.v-aker .hero-ak__title {
+  position: absolute; left: 0; right: 0; bottom: 0; z-index: 2;
+  padding-bottom: var(--s-40);
+}
+.v-aker .hero-ak__title h1 {
+  max-width: 20ch;
+  margin: 0;
+  color: var(--white);
+  font-size: var(--fs-display);
+  line-height: 1.04;
+  letter-spacing: var(--track-display);
+}
+.v-aker .hero__pause { top: var(--s-24); bottom: auto; z-index: 3; }
+.v-aker .hero-ed__body { padding-top: var(--s-48); padding-bottom: var(--s-64); }
+.v-aker .hero-ed__text { max-width: none; margin: 0; text-align: left; display: grid; gap: var(--s-32); }
+.v-aker .hero-ed__text .lead { margin: 0; max-width: 600px; }
+.v-aker .hero-ed__text .button-row { justify-content: flex-start; align-items: center; gap: var(--s-24); }
+@media (min-width: 1024px) {
+  .v-aker .hero-ed__media { height: calc(100svh - var(--header-h)); }   /* no booking bar on desktop */
+  .v-aker .hero-ak__title { padding-bottom: var(--s-64); }
+  .v-aker .hero-ed__body { padding-top: var(--s-64); padding-bottom: var(--s-96); }
+  .v-aker .hero-ed__text { grid-template-columns: minmax(0, 600px) auto; justify-content: space-between; align-items: end; }
+}
+
+/* Mission: the statement steps up to near-display size */
+.v-aker .mission__inner > * { max-width: 1040px; }
+.v-aker .mission__statement { font-size: var(--fs-statement); line-height: 1.14; letter-spacing: var(--track-heading); }
+
+/* Full-bleed photo band between sections: no frame, no text */
+.v-aker .band { border-radius: 0; aspect-ratio: 4 / 3; background: var(--stone); }
+@media (min-width: 640px) { .v-aker .band { aspect-ratio: 16 / 9; max-height: 80svh; width: 100%; } }
+@media (min-width: 1024px) { .v-aker .band { aspect-ratio: 21 / 9; } }
+
+/* How it works: numbered rows on hairlines */
+.v-aker .steps { grid-template-columns: 1fr; gap: 0; border-top: 0; }
+.v-aker .steps li { display: grid; gap: var(--s-8); padding: var(--s-32) 0; border-top: 1px solid var(--silver); }
+.v-aker .steps li:last-child { border-bottom: 1px solid var(--silver); }
+.v-aker .steps li::before { font-family: var(--font-sans); font-size: var(--fs-small); color: var(--muted); margin: 0; }
+.v-aker .steps h3, .v-aker .steps p { margin: 0; }
+@media (min-width: 640px) {
+  .v-aker .steps li { grid-template-columns: 64px minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--gap); align-items: baseline; }
+}
+
+/* Paired feature cards: one solid Stone card + one photo card */
+.v-aker .pair { display: grid; gap: var(--s-16); }
+.v-aker .pair__card {
+  display: flex; flex-direction: column; gap: var(--s-16);
+  padding: var(--s-40) var(--s-24);
+  background: var(--stone);
+  border-radius: var(--r-card);
+}
+.v-aker .pair__card h2 { margin: var(--s-8) 0 0; }
+.v-aker .pair__card .more-services { margin-top: auto; padding-top: var(--s-16); }   /* links sit at the card's foot */
+.v-aker .pair__media { aspect-ratio: 4 / 5; }
+@media (min-width: 640px) { .v-aker .pair__card { padding: var(--s-48); } }
+@media (min-width: 1024px) {
+  .v-aker .pair { grid-template-columns: 1fr 1fr; }
+  .v-aker .pair__card { padding: var(--s-64); min-height: 560px; }
+  .v-aker .pair__media { aspect-ratio: auto; min-height: 100%; }
+}

@@ -205,7 +205,8 @@ function renderPhoto(args) {
   const [id, ...rest] = args.split(/\s+/);
   const eager = rest.includes("eager");
   const cls = rest.filter((c) => c !== "eager").join(" ");
-  return `<div class="media ${cls}">${picture(photo(id), "(min-width: 1024px) 58vw, 100vw", { eager })}</div>`;
+  const sizes = cls.split(" ").includes("band") ? "100vw" : "(min-width: 1024px) 58vw, 100vw";  // full-bleed band (Aker preview)
+  return `<div class="media ${cls}">${picture(photo(id), sizes, { eager })}</div>`;
 }
 
 const renderers = {

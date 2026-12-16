@@ -90,7 +90,7 @@
 </script>
 <!-- /@offers-schema -->
 </head>
-<body>
+<body class="v-aker">
 <!-- @partial header -->
 <a class="skip-link" href="#main">Skip to main content</a>
 <header class="site-header">
@@ -148,7 +148,7 @@
 
 <main id="main">
 
-  <!-- 1D Hero: editorial — full-bleed video first, then centered text on White, no overlay -->
+  <!-- Aker preview: full-screen video with the headline set over it, bottom-left; intro and actions on White below -->
   <section class="hero-ed" data-hero aria-labelledby="hero-title">
     <div class="hero-ed__media media">
       <picture>
@@ -163,14 +163,16 @@
         <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
         <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       </button>
+      <div class="container hero-ak__title on-photo">
+        <h1 id="hero-title">Real estate photography and video for New England's finest listings.</h1>
+      </div>
     </div>
     <div class="container hero-ed__body">
       <div class="hero-ed__text">
-        <h1 id="hero-title">Real estate photography and video for New England's finest listings.</h1>
         <p class="lead">Photos, drone, floor plans and a property website by the next business day. Video in three to five. Shot by a full-time team with 20,000+ projects since 2015.</p>
         <div class="button-row">
           <a class="button button--gold button--lg" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a>
-          <a class="button button--outline button--lg" href="/packages">Compare packages</a>
+          <a class="arrow-link" href="/packages">Compare packages <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
         </div>
       </div>
     </div>
@@ -228,6 +230,10 @@
     </div>
   </section>
 
+  <!-- Aker preview: full-bleed photo band -->
+  <!-- @photo coastline-aerial band -->
+<div class="media band"><picture><source type="image/webp" srcset="/assets/photos/portfolio/coastline-aerial-640.webp 640w, /assets/photos/portfolio/coastline-aerial-800.webp 800w, /assets/photos/portfolio/coastline-aerial-1024.webp 1024w, /assets/photos/portfolio/coastline-aerial-1600.webp 1600w" sizes="100vw"><img src="/assets/photos/portfolio/coastline-aerial-1024.jpg" width="1024" height="767" alt="Aerial of a waterfront home on a rocky point, with a long beach curving behind it" loading="lazy" decoding="async"></picture></div>
+<!-- /@photo -->
   <!-- 3A Featured work: mosaic, one large + two -->
   <section class="section section--stone" aria-labelledby="work-title">
     <div class="container">
@@ -386,6 +392,10 @@
     </div>
   </section>
 
+  <!-- Aker preview: full-bleed photo band -->
+  <!-- @photo pool-estate-aerial band -->
+<div class="media band"><picture><source type="image/webp" srcset="/assets/photos/portfolio/pool-estate-aerial-640.webp 640w, /assets/photos/portfolio/pool-estate-aerial-800.webp 800w, /assets/photos/portfolio/pool-estate-aerial-1024.webp 1024w, /assets/photos/portfolio/pool-estate-aerial-1600.webp 1600w" sizes="100vw"><img src="/assets/photos/portfolio/pool-estate-aerial-1024.jpg" width="1024" height="682" alt="Drone view of a white colonial with a kidney-shaped pool and patio set in lawn" loading="lazy" decoding="async"></picture></div>
+<!-- /@photo -->
   <!-- How it works (3 steps) -->
   <section class="section section--white" aria-labelledby="how-title">
     <div class="container">
@@ -420,11 +430,10 @@
     </div>
   </section>
 
-  <!-- 5B Split: full-bleed photo + floating card (portal and app) -->
-  <section class="feature" aria-labelledby="portal-title">
-    <div class="feature__media media media--placeholder"><span class="todo">[TODO: photo]</span></div>
-    <div class="container">
-      <div class="feature__card">
+  <!-- Aker preview: paired feature cards, one solid + one photo (portal and app) -->
+  <section class="section section--white" aria-labelledby="portal-title">
+    <div class="container pair">
+      <div class="pair__card">
         <span class="eyebrow">Client portal and app</span>
         <h2 id="portal-title">Every listing in one place.</h2>
         <p>Download your media, see past and upcoming shoots, and order new services from the portal or the DHM app for iPhone.</p>
@@ -433,9 +442,13 @@
           <li><a class="arrow-link" data-app href="https://apps.apple.com/us/app/drone-home-media/id6450371630" target="_blank" rel="noopener noreferrer">Get the iPhone app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
         </ul>
       </div>
+      <div class="pair__media media media--placeholder"><span class="todo">[TODO: photo]</span></div>
     </div>
   </section>
-
+  <!-- Aker preview: full-bleed photo band -->
+  <!-- @photo shoreline-neighborhood-aerial band -->
+<div class="media band"><picture><source type="image/webp" srcset="/assets/photos/portfolio/shoreline-neighborhood-aerial-640.webp 640w, /assets/photos/portfolio/shoreline-neighborhood-aerial-800.webp 800w, /assets/photos/portfolio/shoreline-neighborhood-aerial-1024.webp 1024w, /assets/photos/portfolio/shoreline-neighborhood-aerial-1600.webp 1600w" sizes="100vw"><img src="/assets/photos/portfolio/shoreline-neighborhood-aerial-1024.jpg" width="1024" height="682" alt="Aerial of a shoreline neighborhood running out to open ocean" loading="lazy" decoding="async"></picture></div>
+<!-- /@photo -->
   <!-- 7A Closing CTA: light band, one gold button -->
   <section class="closing" aria-labelledby="close-title">
     <div class="container">
@@ -445,7 +458,7 @@
       </div>
       <div class="button-row">
         <a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a>
-        <a class="button button--outline" data-phone href="tel:+16174106689">Call 617-410-6689</a>
+        <a class="arrow-link" data-phone href="tel:+16174106689">Call 617-410-6689 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       </div>
     </div>
   </section>
