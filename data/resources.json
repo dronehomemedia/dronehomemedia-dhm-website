@@ -46,6 +46,36 @@
       "pdf": "/assets/resources/pdf/dhm-listing-concierge.pdf",
       "summary": "For Coldwell Banker agents: see your total cost.",
       "meta": "For Coldwell Banker agents: compare Listing Concierge packages with DHM photography and video, and see your out-of-pocket total."
+    },
+    {
+      "id": "home-prep",
+      "path": "/home-preparation",
+      "title": "Home prep guide",
+      "h1": "Home prep guide",
+      "photo": "living-room-leather-sofa",
+      "pdf": null,
+      "summary": "Add your logo or name and share it with sellers.",
+      "meta": "A room-by-room checklist to get a listing ready for photos, video or a twilight shoot. Add your logo or name and download it for your clients."
+    },
+    {
+      "id": "working-with-dhm",
+      "path": "/working-with-drone-home-media",
+      "title": "Working with DHM",
+      "h1": "Working with DHM",
+      "photo": "brand-team-kitchen",
+      "pdf": "/assets/resources/pdf/dhm-working-with-dhm.pdf",
+      "summary": "Booking, shoot day, delivery times and fees.",
+      "meta": "What to expect when you work with Drone Home Media: how to book, how long a shoot takes, when your media arrives, and our cancellation and weather policy."
+    },
+    {
+      "id": "faqs",
+      "path": "/frequently-asked-questions",
+      "title": "FAQs",
+      "h1": "Frequently asked questions",
+      "photo": "home-office",
+      "pdf": "/assets/resources/pdf/dhm-faqs.pdf",
+      "summary": "Short answers about booking, shoots and media.",
+      "meta": "Answers to common questions about Drone Home Media: booking, shoot length, crew size, turnaround, cancellations, rain and photo editing."
     }
   ],
   "answers": [
@@ -86,20 +116,6 @@
         "/resources/video-styles/"
       ]
     }
-  ],
-  "more": [
-    [
-      "Home prep guide",
-      "/home-preparation"
-    ],
-    [
-      "Working with DHM",
-      "/working-with-drone-home-media"
-    ],
-    [
-      "FAQs",
-      "/frequently-asked-questions"
-    ]
   ],
   "video_styles": {
     "styles": [
@@ -1180,5 +1196,282 @@
         null
       ]
     ]
-  }
+  },
+  "prep": {
+    "intro": "Work through this list before the photographer arrives. A home that's staged and cleared photographs better and can help it sell faster.",
+    "sections": [
+      {
+        "id": "exterior",
+        "title": "Exterior",
+        "photo": "modern-farmhouse-pool",
+        "groups": [
+          [
+            "",
+            [
+              "Park vehicles away from the front of the house",
+              "Make sure no contractors are scheduled during the shoot",
+              "Mow the grass and clear debris from sidewalks and driveways",
+              "Power wash sidewalks and driveways if needed",
+              "Put garbage and recycling cans in the garage",
+              "Take down seasonal decorations",
+              "Clean up pet waste",
+              "Hide children's toys and pet items",
+              "Remove and store the pool cleaner, nets and chemical bottles",
+              "Make sure sprinklers won't run before or during the shoot",
+              "Roll up or store hoses",
+              "Arrange patio furniture neatly",
+              "Cover or clean the grill"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "interior",
+        "title": "Interior",
+        "photo": "living-room-leather-sofa",
+        "groups": [
+          [
+            "Every room",
+            [
+              "Check that all light bulbs work, and turn them on",
+              "Turn off all fans",
+              "Open blinds and pull back curtains",
+              "Hide pet items: bowls, kennels, beds and toys",
+              "Put pets in a separate room or the garage",
+              "Take down seasonal decorations"
+            ]
+          ],
+          [
+            "Kitchen",
+            [
+              "Take magnets and photos off the refrigerator",
+              "Hide garbage cans in the pantry or garage",
+              "Empty the sink and put away dish soap and cleaning supplies",
+              "Turn on lights above the sink and stove, and under and above cabinets",
+              "Clear the counters. Less is more"
+            ]
+          ],
+          [
+            "Bathrooms",
+            [
+              "Hide toiletries: shampoo, toothbrushes and soap",
+              "Hide robes, laundry, hampers, garbage cans and scales",
+              "Remove all rugs in the main bathroom",
+              "Clean the mirror"
+            ]
+          ]
+        ]
+      },
+      {
+        "id": "twilight",
+        "title": "Twilight",
+        "photo": "backyard-firepit-twilight",
+        "intro": "Only if a twilight shoot is booked.",
+        "groups": [
+          [
+            "",
+            [
+              "Park vehicles down the street or in the garage",
+              "Turn on all lights inside and out, including the pool and spa, but no flood lights",
+              "Lower the blinds and open them, and pull back curtains",
+              "Turn off all fans, inside and out",
+              "Put garbage and recycling cans in the garage",
+              "Turn on spa and water features",
+              "Light outdoor gas fire areas"
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "working": {
+    "steps": [
+      [
+        "Book",
+        "Order online, in the DHM app or through your client portal. We confirm every order by email."
+      ],
+      [
+        "Prepare the home",
+        "Send your seller the home prep guide, so the home is ready when we arrive."
+      ],
+      [
+        "Shoot day",
+        "We photograph, film and measure the home in one visit."
+      ],
+      [
+        "Get your media",
+        "Photos, floor plans and Matterport arrive the next business day."
+      ]
+    ],
+    "shoot": [
+      [
+        "Photos and floor plans",
+        "One crew member. Photo-ready homes under 4,000 square feet",
+        "1.5 hours"
+      ],
+      [
+        "With Matterport or video",
+        "Two crew members, sometimes three for larger homes",
+        "2 hours"
+      ],
+      [
+        "Homes over 4,000 square feet",
+        "For photos and floor plans",
+        "2 hours"
+      ]
+    ],
+    "delivery": [
+      [
+        "Photos, floor plans and Matterport",
+        "Your property website too",
+        "Next business day"
+      ],
+      [
+        "Reels",
+        "Visual and premium reels",
+        "2–3 business days"
+      ],
+      [
+        "Other video",
+        "Complex edits and busy weeks can take longer",
+        "3–5 business days"
+      ]
+    ],
+    "fees": [
+      [
+        "Cancel or reschedule 24 hours ahead or more",
+        "No fee",
+        "Free"
+      ],
+      [
+        "Reschedule for bad weather",
+        "We can often shoot the interior that day and come back for the exterior",
+        "Free"
+      ],
+      [
+        "Reschedule within 24 hours",
+        "Charged to the agent",
+        "$50"
+      ],
+      [
+        "Cancel within 24 hours",
+        "Charged to the agent",
+        "$75"
+      ],
+      [
+        "We can't get in, or it's canceled once we arrive",
+        "Charged to the agent",
+        "50% of the shoot"
+      ]
+    ]
+  },
+  "faqs": [
+    {
+      "id": "booking",
+      "title": "Booking",
+      "items": [
+        {
+          "q": "How do I book a shoot?",
+          "a": "Order online, in the DHM app or through your client portal. If you use Listing Concierge, you can request us in the Listing Concierge portal. Questions? Email dronehomemedia@gmail.com or call 617-410-6689.",
+          "link": null
+        },
+        {
+          "q": "How far ahead should I book?",
+          "a": "About a week ahead is best, since some times of year fill up faster. We can sometimes fit you in the same week, or even the next day if another shoot moves.",
+          "link": null
+        },
+        {
+          "q": "Is my shoot confirmed once I place an order?",
+          "a": "Not yet. Our scheduling team confirms every order placed in the app or portal, and emails you to confirm it.",
+          "link": [
+            "See how to place an order",
+            "/resources/app/#place-order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoot-day",
+      "title": "Shoot day",
+      "items": [
+        {
+          "q": "How do I get the home ready?",
+          "a": "Put away everything nonessential and follow our checklist. You can add your logo to it and send it to your seller.",
+          "link": [
+            "Open the home prep guide",
+            "/home-preparation"
+          ]
+        },
+        {
+          "q": "How long does a shoot take?",
+          "a": "About an hour and a half for photos and floor plans, if the home is photo-ready and under 4,000 square feet. Allow two hours if you add Matterport or video, or if the home is larger.",
+          "link": null
+        },
+        {
+          "q": "How many people will come?",
+          "a": "One crew member for photos and a floor plan. Matterport or video adds a second, and sometimes a third for larger homes.",
+          "link": null
+        },
+        {
+          "q": "What if it rains?",
+          "a": "We can still photograph the interior. In light rain we can shoot the exterior too, then edit in a blue sky and green grass. In heavy rain, and for video, we move to a nicer day and try for the next one. There's no fee to reschedule for weather.",
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes and cancellations",
+      "items": [
+        {
+          "q": "What does it cost to cancel or reschedule?",
+          "a": "Nothing, if you tell us at least 24 hours ahead. Within 24 hours, it's $50 to reschedule or $75 to cancel. If we arrive and can't get in, or the shoot is canceled at that point, the fee is 50% of the shoot. Fees are charged to the agent.",
+          "link": [
+            "See all fees",
+            "/working-with-drone-home-media#changes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Your media",
+      "items": [
+        {
+          "q": "When will I get my media?",
+          "a": "Photos, floor plans, Matterport and your property website arrive the next business day. Reels take 2–3 business days, and other video takes 3–5. Complex edits and busy weeks can take longer, so call us if it's urgent.",
+          "link": null
+        },
+        {
+          "q": "Can you edit out furniture, or fix the grass and sky?",
+          "a": "Yes. We can remove furniture and stray cords, green up the grass and turn a gray sky blue. Virtual staging can furnish an empty room or replace dated furniture.",
+          "link": null
+        },
+        {
+          "q": "How do I get my photos onto my phone?",
+          "a": "Open the order in the DHM app and tap Download Media. Check off what you want, then tap Download Selected.",
+          "link": [
+            "See the steps",
+            "/resources/app/#download-all"
+          ]
+        },
+        {
+          "q": "Which email do I use to sign in to the app?",
+          "a": "The same email address DHM delivers your media to.",
+          "link": [
+            "See how to sign in",
+            "/resources/app/#sign-in"
+          ]
+        },
+        {
+          "q": "Which video should I choose for a listing?",
+          "a": "Reels are made for social. The Standard Walkthrough suits the MLS. Platinum Video covers both from one shoot.",
+          "link": [
+            "See video styles",
+            "/resources/video-styles/"
+          ]
+        }
+      ]
+    }
+  ]
 }

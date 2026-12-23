@@ -42,3 +42,8 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Listing Concierge: DHM photo price for other states (page says to call)
 - [x] PDF versions of the guides (made from `data/resources.json`)
 - [ ] Compare the PDFs with the owner's Google Docs for anything missing
+
+## Added 2026-12-23 (v1.16, home prep guide, Working with DHM, FAQs) → `data/resources.json`
+- [ ] Approve the copy (tightened from the current pages)
+- [ ] Confirm the fees and policies taken from the current FAQ page: $50 to reschedule and $75 to cancel within 24 hours, 50% if we can't get in, no weather fee
+- [ ] Packages FAQ still has an open weather-policy question; the answer is now in the FAQs

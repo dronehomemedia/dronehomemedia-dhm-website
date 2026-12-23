@@ -13,11 +13,12 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = join(root, "dist-resources");
 rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
-for (const p of ["resources", "css", "js", "fonts", "assets/logo", "assets/resources", "assets/photos/og-home-2025-1200x630.jpg", "favicon.svg", "favicon-32.png", "favicon-180.png", "favicon-512.png"])
+const own = ["resources", "home-preparation", "working-with-drone-home-media", "frequently-asked-questions"];
+for (const p of [...own, "css", "js", "fonts", "assets/logo", "assets/resources", "assets/photos/og-home-2025-1200x630.jpg", "favicon.svg", "favicon-32.png", "favicon-180.png", "favicon-512.png"])
   cpSync(join(root, p), join(out, p), { recursive: true });
 
 const photos = new Set();
-(function walk(dir) {
+own.forEach((p) => (function walk(dir) {
   for (const n of readdirSync(dir)) {
     const f = join(dir, n);
     if (statSync(f).isDirectory()) { walk(f); continue; }
@@ -30,7 +31,7 @@ const photos = new Set();
     for (const m of html.matchAll(/\/assets\/photos\/[\w.\/-]+\.(?:webp|avif|jpg|mp4)/g)) photos.add(m[0]);
     writeFileSync(f, html);
   }
-})(join(out, "resources"));
+})(join(out, p)));
 mkdirSync(join(out, "assets/photos/portfolio"), { recursive: true });
 for (const p of photos) cpSync(join(root, p), join(out, p));
 

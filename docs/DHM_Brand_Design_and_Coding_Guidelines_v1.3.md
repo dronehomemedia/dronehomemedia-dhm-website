@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.15 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.16 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -307,7 +307,7 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 
 Reference pages for agents. They inform first and sell second, so the answer comes before anything decorative.
 
-- **Hub** (`/resources`): H1, one line and a search field · Services and prices (one photo card per guide: name and one line, the whole card is the link) · Working with us (the app card beside plain links) · Quick answers (FAQ pattern) · Close A · Footer.
+- **Hub** (`/resources`): H1, one line and a search field · Services and prices (one photo card per guide: name and one line, the whole card is the link) · Working with us (home prep guide, app, Working with DHM and FAQs, same cards) · Quick answers (FAQ pattern) · Close A · Footer.
 - **Guide** (`/resources/<guide>`): link back to Resources · H1 and one line · jump links · the content · Other guides · Close A · Footer.
 - **Few clicks:** each guide is one page with everything on it. No step-by-step pagers. Prices sit in the first section. Only repeated or secondary detail opens on request (FAQ answers, the full social package table, a video style's sheet).
 - **Text-led hero:** except for Video styles, these pages have no hero photo and no full-bleed image, so the content starts on the first screen.
@@ -318,8 +318,12 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - **Tiles** show a still, name, one line and price. With a mouse, resting on a tile plays a muted preview. Choosing a goal fades the matching tiles in, as on Portfolio.
   - **Sheet:** a tile opens a full-screen White `<dialog>` with the playing video, a sample switcher, price, inclusions, "Book a shoot" and previous/next style. It opens only on request, has its own address (`/resources/video-styles#reels`), and closes with the button, Escape or the browser's Back.
   - Videos play whole, never cropped. Nothing loads until it is asked for.
+- **Existing URLs (v1.16):** the home prep guide, Working with DHM and FAQs are resource guides too, but stay at `/home-preparation`, `/working-with-drone-home-media` and `/frequently-asked-questions`.
+- **Home prep guide branding tool (v1.16):** the first section. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
+  - The agent's PDF and the unbranded one never mention DHM, including in the file details. Say "the photographer", not "our team", in that checklist.
+  - The logo is handled in the browser and never uploaded (`js/brand-pdf.js`, with pdf-lib, loaded only when the form is used). Pale logos get an Ink block behind them.
 - **Data:** everything comes from `data/resources.json`, rendered by `scripts/build-resources.mjs`. Each guide has an outline "Download PDF" button in its hero. `scripts/build-pdfs.mjs` makes the PDFs from the same data (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
-- **GA4 events:** `resource_search`, `video_goal`, `video_sample_play`, `package_select`.
+- **GA4 events:** `resource_search`, `video_goal`, `video_sample_play`, `prep_guide_download`, `package_select`.
 - **Until launch:** `scripts/export-resources.mjs` makes a standalone copy for its own Netlify site, hidden from search engines. Paths are the same on both, so nothing changes when it merges.
 
 ---
@@ -583,7 +587,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.15 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.16 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -628,6 +632,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.16** (2026-12-23): The home prep guide, Working with DHM and FAQs joined the resource guides, at their existing URLs. Agents can put their own logo or name on the home prep guide PDF (section 8b).
 - **v1.15** (2026-12-23): Every resource guide has a PDF, made from the same data. Reels are delivered in 2–3 business days, other video in 3–5 (owner).
 - **v1.14** (2026-12-23): Resource guides simplified at the owner's request. The hub is now photo cards in two groups, without the sub-links. Video styles is now a gallery filtered by goal, with hover previews and a full-screen sheet per style, replacing the price table and long list. The full social package table opens on request (section 8b).
 - **v1.13** (2026-12-23): Added the resource guides (section 8b): a searchable hub and five guides. "Resources" added to the About menu and the footer. 9:16 boxes allowed for vertical video samples on these pages only (dropped in v1.14).
@@ -660,4 +665,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.15 — Strict + Living Document. Use with every AI session.*
+*Version 1.16 — Strict + Living Document. Use with every AI session.*

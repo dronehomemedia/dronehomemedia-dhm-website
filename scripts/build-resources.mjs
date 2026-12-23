@@ -23,18 +23,19 @@ const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke
 const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
 const CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>';
 const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+const gurl = (g) => g.path || `/resources/${g.id}/`;   // three guides keep the URLs they have on the current site
 const guide = (id) => D.guides.find((g) => g.id === id);
 const partial = (n) => `<!-- @partial ${n} -->\n<!-- /@partial -->`;
 
 /* ---------- Shared pieces ---------- */
-function page({ path, title, meta, crumbs, main }) {
+function page({ path, title, meta, crumbs, main, ld: more = [], js = [] }) {
   const url = `${SITE}${path}`;
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) };
   return `<!DOCTYPE html>
 <html lang="en">
 <head>
 ${partial("head")}
-<script src="/js/resources.js" defer></script>
+<script src="/js/resources.js" defer></script>${js.map((f) => `\n<script src="${f}" defer></script>`).join("")}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(meta)}">
 <link rel="canonical" href="${url}">
@@ -50,7 +51,7 @@ ${partial("head")}
 <meta name="twitter:card" content="summary_large_image">
 <script type="application/ld+json">
 ${JSON.stringify(ld)}
-</script>
+</script>${more.map((x) => `\n<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join("")}
 </head>
 <body>
 ${partial("header")}
@@ -89,13 +90,13 @@ const callBtn = `<a class="button button--outline" data-phone href="tel:+1617410
 const consultBtn = `<a class="button button--gold" href="${D.social.consult_url}" ${EXT}>Schedule a consultation</a>`;
 
 const others = (id, tone) => section("other-guides", tone, "Other guides", `      <ul class="areas">
-${D.guides.filter((g) => g.id !== id).map((g) => `        <li><a href="/resources/${g.id}/">${esc(g.title)} ${ARROW}</a></li>`).join("\n")}
+${D.guides.filter((g) => g.id !== id).map((g) => `        <li><a href="${gurl(g)}">${esc(g.title)} ${ARROW}</a></li>`).join("\n")}
         <li><a href="/resources/">All resources ${ARROW}</a></li>
       </ul>`);
 
 const pdfBtn = (g) => g.pdf ? `\n      <a class="button button--outline guide-hero__pdf" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
-function guidePage(id, { lead, nav, body, close, lastTone }) {
-  const g = guide(id);
+function guidePage(id, { lead, nav, body, close, lastTone, ld, js }) {
+  const g = guide(id), path = g.path || `/resources/${id}`;
   const main = `
   <div class="guide-hero">
     <div class="container">
@@ -115,7 +116,7 @@ ${body}
 ${others(id, lastTone === "stone" ? "white" : "stone")}
 ${close}
 `;
-  return page({ path: `/resources/${id}`, title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, `/resources/${id}`]], main });
+  return page({ path, title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js });
 }
 
 const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`
@@ -361,13 +362,86 @@ ${L.needs.map(([id, t]) => `          <label><input type="checkbox" value="${id}
   });
 }
 
+/* ---------- Home prep guide ----------
+   The branding tool comes first (js/brand-pdf.js), then the checklist itself. */
+function homePrep() {
+  const P = D.prep, T = "/assets/resources/pdf/";
+  const tool = `      <div class="brander" data-brander data-template="${T}home-prep-template.pdf" data-title="Home prep guide">
+        <form class="brander__form" novalidate>
+          <div class="field">
+            <span class="label" id="logo-label">Your logo</span>
+            <label class="drop" data-drop><input class="visually-hidden" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" data-logo aria-labelledby="logo-label"><span><strong>Choose a file</strong><span class="drop__or"> or drop it here</span></span><span class="small">PNG, JPG or SVG</span></label>
+            <p class="brander__file small" aria-live="polite"><span data-logo-name></span> <button class="summary__clear" type="button" data-logo-clear hidden>Remove logo</button></p>
+          </div>
+          <div class="field"><label for="brand-name">Your name or team</label><input id="brand-name" type="text" autocomplete="name" maxlength="80" data-name></div>
+          <div class="field"><label for="brand-contact">Phone or email (optional)</label><input id="brand-contact" type="text" maxlength="80" data-contact></div>
+          <p class="field__error" role="alert" data-brand-error hidden></p>
+          <div class="button-row"><button class="button button--gold" type="submit">Download your guide</button><button class="button button--outline" type="button" data-share hidden>Share</button></div>
+          <p class="brander__done" role="status" data-brand-done hidden></p>
+          <p class="small brander__privacy">Your logo stays on your device. We don't upload or keep it.</p>
+        </form>
+        <div class="brander__paper" aria-hidden="true">
+          <img src="/assets/resources/home-prep-page.webp" width="1020" height="1320" alt="" decoding="async">
+          <span class="brander__empty">Your logo or name</span>
+          <canvas class="brander__head" data-brand-head></canvas>
+          <canvas class="brander__foot" data-brand-foot></canvas>
+        </div>
+      </div>
+      <p class="brander__other">Other versions: <a href="${T}home-prep-guide.pdf" download data-prep-download="plain">No branding (PDF)</a> <a href="${T}dhm-home-prep-guide.pdf" download data-prep-download="dhm">DHM branding (PDF)</a></p>`;
+  const list = (s) => `      <div class="prep">
+        <div class="prep__groups prep__groups--${s.groups.length}">
+${s.groups.map(([t, items]) => `          <div>${t ? `<h3>${esc(t)}</h3>` : ""}${inclusions(items)}</div>`).join("\n")}
+        </div>
+        <div class="prep__photo"><!-- @photo ${s.photo} ratio-3x2 -->\n<!-- /@photo --></div>
+      </div>`;
+  return guidePage("home-prep", {
+    lead: "A checklist your seller can follow before the shoot. Add your logo or name, then send it as your own.",
+    nav: [["Add your brand", "#brand"], ...P.sections.map((s) => [s.title, `#${s.id}`])],
+    body: section("brand", "stone", "Make it yours", tool) + P.sections.map((s, i) => section(s.id, i % 2 ? "stone" : "white", `${s.title} checklist`, list(s), s.intro ? esc(s.intro) : "")).join(""),
+    close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
+    lastTone: "white", js: ["/js/brand-pdf.js"],
+  });
+}
+
+/* ---------- Working with DHM ---------- */
+function working() {
+  const W = D.working;
+  const rows = (a) => `      <ul class="price-list price-list--one">
+${a.map(([t, d, v]) => `        <li><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div><strong>${esc(v)}</strong></li>`).join("\n")}
+      </ul>`;
+  return guidePage("working-with-dhm", {
+    lead: "What to expect, from booking to delivery.",
+    nav: [["How it works", "#how"], ["Shoot day", "#shoot-day"], ["Delivery", "#delivery"], ["Changes and weather", "#changes"]],
+    body: section("how", "stone", "How it works", `${steps(W.steps)}
+      <p class="guides__more"><a href="${gurl(guide("home-prep"))}">Open the home prep guide</a></p>`)
+      + section("shoot-day", "white", "How long a shoot takes", rows(W.shoot))
+      + section("delivery", "stone", "When your media arrives", rows(W.delivery))
+      + section("changes", "white", "Changes, cancellations and weather", rows(W.fees)),
+    close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
+    lastTone: "white",
+  });
+}
+
+/* ---------- FAQs ---------- */
+function faqs() {
+  const all = D.faqs.flatMap((f) => f.items);
+  return guidePage("faqs", {
+    lead: "Short answers about booking, shoots and your media.",
+    nav: D.faqs.map((f) => [f.title, `#${f.id}`]),
+    body: D.faqs.map((f, i) => section(f.id, i % 2 ? "white" : "stone", f.title, faq(f.items))).join(""),
+    close: closing("Still have a question?", "Talk to our team.", bookBtn, callBtn),
+    lastTone: "white",
+    ld: [{ "@context": "https://schema.org", "@type": "FAQPage", mainEntity: all.map((x) => ({ "@type": "Question", name: x.q, acceptedAnswer: { "@type": "Answer", text: x.a } })) }],
+  });
+}
+
 /* ---------- Hub ---------- */
 function searchIndex() {
   const out = [];
   const add = (g, t, d, h, k = "") => out.push({ g, t, d, h, k });
-  const G = (id) => [guide(id).title, `/resources/${id}/`];
+  const G = (id) => [guide(id).title, gurl(guide(id))];
   let [n, p] = G("video-styles");
-  D.guides.forEach((g) => add("Guide", g.title, g.summary, `/resources/${g.id}/`, g.h1));
+  D.guides.forEach((g) => add("Guide", g.title, g.summary, gurl(g), g.id === "home-prep" ? "seller checklist staging clean white label logo branded home preparation" : g.h1));
   D.answers.forEach((a, i) => add("Quick answer", a.q, a.a, a.link ? a.link[1] : `#answer-${i + 1}`, "delivery turnaround how long"));
   D.video_styles.styles.forEach((s) => add(n, s.name, `${s.price} ${s.unit}. ${s.line}.`, `${p}#${s.id}`, `video price cost ${s.best_for.join(" ")} ${s.inclusions.join(" ")}`));
   [n, p] = G("app");
@@ -381,14 +455,21 @@ function searchIndex() {
   D.credits.rules.forEach(([t, d]) => add(n, t, d, `${p}#rules`, "credits share transfer expire overage"));
   [n, p] = G("listing-concierge");
   D.concierge.options.forEach((o) => add(n, o.name, `${money(o.cb + o.dhm)} total. ${o.why}`, `${p}#compare`, "coldwell banker cb lc price cost invoice"));
-  D.more.forEach(([t, h]) => add("More from DHM", t, "", h, "prepare home staging checklist"));
+  [n, p] = G("home-prep");
+  D.prep.sections.forEach((s) => add(n, `${s.title} checklist`, s.groups.flatMap((x) => x[1]).slice(0, 2).join(". ") + ".", `${p}#${s.id}`, s.groups.flat(2).join(" ")));
+  [n, p] = G("working-with-dhm");
+  D.working.fees.forEach(([t, , c]) => add(n, t, c, `${p}#changes`, "fee cancel cancellation reschedule weather rain policy"));
+  [n, p] = G("faqs");
+  const known = new Set(D.answers.map((a) => a.q));
+  D.faqs.forEach((f) => f.items.filter((x) => !known.has(x.q)).forEach((x) => add(n, x.q, x.a, `${p}#${f.id}`)));
   return out;
 }
 function hub() {
   const thumb = (g) => g.photo ? `<!-- @photo ${g.photo} ratio-3x2 -->\n<!-- /@photo -->` : `<div class="media ratio-3x2"><img src="${g.photo_src}" width="1200" height="652" alt="${esc(g.photo_alt)}" loading="lazy" decoding="async"></div>`;
+  const WORK = ["home-prep", "app", "working-with-dhm", "faqs"];
   const card = (g) => `        <li class="guide-card">
           <div class="guide-card__media">${thumb(g)}</div>
-          <h3><a href="/resources/${g.id}/">${esc(g.title)}</a></h3>
+          <h3><a href="${gurl(g)}">${esc(g.title)}</a></h3>
           <p>${esc(g.summary)}</p>
         </li>`;
   const main = `
@@ -417,38 +498,34 @@ ${searchIndex().map((r) => `        <li hidden data-t="${esc(r.t.toLowerCase())}
     <div class="container">
       <h2 id="guides-title">Services and prices</h2>
       <ul class="guides">
-${D.guides.filter((g) => g.id !== "app").map(card).join("\n")}
+${D.guides.filter((g) => !WORK.includes(g.id)).map(card).join("\n")}
       </ul>
     </div>
   </section>
   <section class="section section--white" id="working" aria-labelledby="working-title">
     <div class="container">
       <h2 id="working-title">Working with us</h2>
-      <div class="hub-split">
-        <ul class="guides guides--one">
-${card(guide("app"))}
-        </ul>
-        <ul class="areas areas--stack">
-${D.more.map(([t, h]) => `          <li><a href="${h}">${esc(t)} ${ARROW}</a></li>`).join("\n")}
-        </ul>
-      </div>
+      <ul class="guides">
+${WORK.map((id) => card(guide(id))).join("\n")}
+      </ul>
     </div>
   </section>
   <section class="section section--stone" id="answers" aria-labelledby="answers-title">
     <div class="container">
       <h2 id="answers-title">Quick answers</h2>
 ${faq(D.answers).replace(/<li><details>/g, (() => { let i = 0; return () => `<li id="answer-${++i}"><details>`; })())}
+      <p class="guides__more"><a href="${gurl(guide("faqs"))}">See all FAQs</a></p>
     </div>
   </section>
   </div>
 ${closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn)}
 `;
-  return page({ path: "/resources", title: "Resources for Agents | Drone Home Media", meta: "Guides for agents working with Drone Home Media: video styles and prices, the DHM app, social media packages and video credit plans.", crumbs: [["Home", "/"], ["Resources", "/resources"]], main });
+  return page({ path: "/resources", title: "Resources for Agents | Drone Home Media", meta: "Guides for agents working with Drone Home Media: video styles and prices, the home prep guide, the DHM app, social media packages, booking and FAQs.", crumbs: [["Home", "/"], ["Resources", "/resources"]], main });
 }
 
-const pages = { "": hub(), "video-styles": videoStyles(), app: app(), "social-media-packages": social(), "video-credits": credits(), "listing-concierge": concierge() };
+const pages = { "": hub(), "video-styles": videoStyles(), app: app(), "social-media-packages": social(), "video-credits": credits(), "listing-concierge": concierge(), "/home-preparation": homePrep(), "/working-with-drone-home-media": working(), "/frequently-asked-questions": faqs() };
 for (const [id, html] of Object.entries(pages)) {
-  const dir = join(root, "resources", id);
+  const dir = id[0] === "/" ? join(root, id) : join(root, "resources", id);
   mkdirSync(dir, { recursive: true });
   writeFileSync(join(dir, "index.html"), html);
 }
