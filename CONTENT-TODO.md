@@ -47,4 +47,4 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Approve the copy (tightened from the current pages)
 - [x] Fees and policies confirmed (owner): $50 to reschedule and $75 to cancel within 24 hours, 50% if we can't get in, no weather fee
 - [ ] Packages FAQ still has an open weather-policy question; the answer is now in the FAQs
-- [ ] Approve the shorter section headings and one-line intros (v1.19)
+- [x] Shorter section headings and one-line intros approved (owner, v1.19)
