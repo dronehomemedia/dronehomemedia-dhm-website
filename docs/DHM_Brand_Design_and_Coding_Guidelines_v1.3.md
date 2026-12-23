@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.16 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.17 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -311,7 +311,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Guide** (`/resources/<guide>`): link back to Resources · H1 and one line · jump links · the content · Other guides · Close A · Footer.
 - **Few clicks:** each guide is one page with everything on it. No step-by-step pagers. Prices sit in the first section. Only repeated or secondary detail opens on request (FAQ answers, the full social package table, a video style's sheet).
 - **Text-led hero:** except for Video styles, these pages have no hero photo and no full-bleed image, so the content starts on the first screen.
-- **Jump links:** the chip style from Portfolio, in a bar that stays under the header. The chip for the part on screen is filled Ink. On phones the row swipes sideways.
+- **Section menu (v1.17):** plain text headings in a bar that stays under the header, never pills or anything that looks like a button. Muted text, Ink with a 2px Gold underline for the section on screen. Keep it to four short labels so the row fits a 375px phone without swiping. Pills are only for actions and filters.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
 - **Calculators:** choices on the left, a White summary card on the right (below on phones). The summary always says the result in words as well as numbers.
 - **Video styles page (v1.14):** hero split with the muted home reel (16:9) · "I want to…" goal chips over a gallery of nine 4:5 tiles · How it works · Other guides · Close A.
@@ -587,7 +587,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.16 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.17 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -632,6 +632,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.17** (2026-12-23): The section menu on resource guides is now plain text headings instead of pills, with at most four labels (owner request, section 8b).
 - **v1.16** (2026-12-23): The home prep guide, Working with DHM and FAQs joined the resource guides, at their existing URLs. Agents can put their own logo or name on the home prep guide PDF (section 8b).
 - **v1.15** (2026-12-23): Every resource guide has a PDF, made from the same data. Reels are delivered in 2–3 business days, other video in 3–5 (owner).
 - **v1.14** (2026-12-23): Resource guides simplified at the owner's request. The hub is now photo cards in two groups, without the sub-links. Video styles is now a gallery filtered by goal, with hover previews and a full-screen sheet per style, replacing the price table and long list. The full social package table opens on request (section 8b).
@@ -665,4 +666,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.16 — Strict + Living Document. Use with every AI session.*
+*Version 1.17 — Strict + Living Document. Use with every AI session.*

@@ -1431,7 +1431,8 @@
             "/working-with-drone-home-media#changes"
           ]
         }
-      ]
+      ],
+      "nav": "Changes"
     },
     {
       "id": "media",
@@ -1471,7 +1472,8 @@
             "/resources/video-styles/"
           ]
         }
-      ]
+      ],
+      "nav": "Media"
     }
   ]
 }

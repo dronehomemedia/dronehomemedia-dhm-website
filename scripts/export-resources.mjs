@@ -10,8 +10,8 @@ import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
-const out = join(root, "dist-resources");
-rmSync(out, { recursive: true, force: true });
+const out = process.argv[2] || join(root, "dist-resources");   // or: node scripts/export-resources.mjs <new folder>
+if (!process.argv[2]) rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
 const own = ["resources", "home-preparation", "working-with-drone-home-media", "frequently-asked-questions"];
 for (const p of [...own, "css", "js", "fonts", "assets/logo", "assets/resources", "assets/photos/og-home-2025-1200x630.jpg", "favicon.svg", "favicon-32.png", "favicon-180.png", "favicon-512.png"])

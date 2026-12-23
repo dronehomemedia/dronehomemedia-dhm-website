@@ -43,21 +43,21 @@
     if (input.value) search();   /* browser restored the field on Back */
   }
 
-  /* ---------- Jump links: mark the part on screen ---------- */
+  /* ---------- Section menu: mark the section on screen ---------- */
   var nav = $("[data-guide-nav]");
   if (nav && "IntersectionObserver" in window) {
-    var links = $$('a[href^="#"]', nav), list = $(".chips", nav);
+    var links = $$('a[href^="#"]', nav), list = $(".guide-nav__list", nav), active = -1;
     var parts = links.map(function (a) { return $(a.getAttribute("href")); });
-    var seen = new Set(), active = null;
-    var obs = new IntersectionObserver(function (entries) {
-      entries.forEach(function (en) { if (en.isIntersecting) seen.add(en.target); else seen.delete(en.target); });
-      var i = parts.findIndex(function (p) { return seen.has(p); });
+    var mark = function () {
+      var i = -1;
+      parts.forEach(function (p, j) { if (p.getBoundingClientRect().top < window.innerHeight * 0.4) i = j; });   /* the last one reached */
       if (i === active) return;
       active = i;
       links.forEach(function (a, j) { if (j === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: i >= 0 ? links[i].offsetLeft - 24 : 0 });
-    }, { rootMargin: "-160px 0px -60% 0px" });
-    parts.forEach(function (p) { if (p) obs.observe(p); });
+      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: i > 0 ? links[i].offsetLeft - 24 : 0 });
+    };
+    var obs = new IntersectionObserver(mark, { rootMargin: "0px 0px -60% 0px" });
+    $$(".guide-section").forEach(function (p) { obs.observe(p); });
   }
 
   /* ---------- Video styles: filter by goal ---------- */

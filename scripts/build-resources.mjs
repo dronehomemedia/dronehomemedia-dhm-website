@@ -107,8 +107,8 @@ function guidePage(id, { lead, nav, body, close, lastTone, ld, js }) {
   </div>
   <nav class="guide-nav" aria-label="On this page" data-guide-nav>
     <div class="container">
-      <ul class="chips">
-${nav.map(([t, h]) => `        <li><a class="chip" href="${h}">${esc(t)}</a></li>`).join("\n")}
+      <ul class="guide-nav__list">
+${nav.map(([t, h]) => `        <li><a href="${h}">${esc(t)}</a></li>`).join("\n")}
       </ul>
     </div>
   </nav>
@@ -253,7 +253,7 @@ ${s.images.length ? `      <div class="phones">${s.images.map(([f, alt, cap]) =>
   </section>`;
   return guidePage("app", {
     lead: "Review and download your listing media, and place new orders, from your iPhone or Android phone.",
-    nav: A.steps.map((s) => [s.short, `#${s.id}`]),
+    nav: [["Sign in", "#sign-in"], ["Orders", "#find-orders"], ["Download", "#download-all"], ["Place an order", "#place-order"]],
     body: A.steps.map(step).join(""),
     close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
     lastTone: "stone",
@@ -279,7 +279,7 @@ ${S.extra_video.map(([n, d, p]) => `        <li><div><h3>${esc(n)}</h3><p>${esc(
       </ul>`;
   return guidePage("social-media-packages", {
     lead: "We plan, create and post for your real estate brand each week. You review and approve everything in a private client portal.",
-    nav: [["Packages", "#packages"], ["Extra video", "#extra-video"], ["How it works", "#how"], ["Questions", "#questions"]],
+    nav: [["Packages", "#packages"], ["Add-ons", "#extra-video"], ["How it works", "#how"], ["FAQs", "#questions"]],
     body: section("packages", "stone", "Choose a package", cards)
       + section("extra-video", "white", "Extra video", extra, "Add these to any social media package.")
       + section("how", "stone", "How it works", steps(S.steps))
@@ -322,9 +322,9 @@ ${C.rules.map(([t, d]) => `        <li class="rule"><h3>${esc(t)}</h3><p>${esc(d
       </ul>`;
   return guidePage("video-credits", {
     lead: `Pay monthly, then spend your credits on the videos below. Each credit is worth ${money(C.value)}.`,
-    nav: [["Plans", "#plans"], ["Calculator", "#calculator"], ["How credits work", "#rules"], ["Samples", "/resources/video-styles/"]],
+    nav: [["Plans", "#plans"], ["Calculator", "#calculator"], ["How it works", "#rules"]],
     body: section("plans", "stone", "Choose a plan", cards)
-      + section("calculator", "white", "What do you need this month?", calc, "Add the videos you'd like. We'll show which plan covers them.")
+      + section("calculator", "white", "What do you need this month?", calc, `Add the videos you'd like. We'll show which plan covers them. <a href="/resources/video-styles/">See video samples</a>`)
       + section("rules", "stone", "How credits work", rules),
     close: closing("Want a plan?", "Talk to our team.", bookBtn, callBtn),
     lastTone: "stone",
@@ -396,7 +396,7 @@ ${s.groups.map(([t, items]) => `          <div>${t ? `<h3>${esc(t)}</h3>` : ""}$
       </div>`;
   return guidePage("home-prep", {
     lead: "A checklist your seller can follow before the shoot. Add your logo or name, then send it as your own.",
-    nav: [["Add your brand", "#brand"], ...P.sections.map((s) => [s.title, `#${s.id}`])],
+    nav: [["Your brand", "#brand"], ...P.sections.map((s) => [s.title, `#${s.id}`])],
     body: section("brand", "stone", "Make it yours", tool) + P.sections.map((s, i) => section(s.id, i % 2 ? "stone" : "white", `${s.title} checklist`, list(s), s.intro ? esc(s.intro) : "")).join(""),
     close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
     lastTone: "white", js: ["/js/brand-pdf.js"],
@@ -411,7 +411,7 @@ ${a.map(([t, d, v]) => `        <li><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div
       </ul>`;
   return guidePage("working-with-dhm", {
     lead: "What to expect, from booking to delivery.",
-    nav: [["How it works", "#how"], ["Shoot day", "#shoot-day"], ["Delivery", "#delivery"], ["Changes and weather", "#changes"]],
+    nav: [["How it works", "#how"], ["Shoot day", "#shoot-day"], ["Delivery", "#delivery"], ["Changes", "#changes"]],
     body: section("how", "stone", "How it works", `${steps(W.steps)}
       <p class="guides__more"><a href="${gurl(guide("home-prep"))}">Open the home prep guide</a></p>`)
       + section("shoot-day", "white", "How long a shoot takes", rows(W.shoot))
@@ -427,7 +427,7 @@ function faqs() {
   const all = D.faqs.flatMap((f) => f.items);
   return guidePage("faqs", {
     lead: "Short answers about booking, shoots and your media.",
-    nav: D.faqs.map((f) => [f.title, `#${f.id}`]),
+    nav: D.faqs.map((f) => [f.nav || f.title, `#${f.id}`]),
     body: D.faqs.map((f, i) => section(f.id, i % 2 ? "white" : "stone", f.title, faq(f.items))).join(""),
     close: closing("Still have a question?", "Talk to our team.", bookBtn, callBtn),
     lastTone: "white",

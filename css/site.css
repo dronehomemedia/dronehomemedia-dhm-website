@@ -1221,13 +1221,17 @@ blockquote { hanging-punctuation: first last; }
   .guide-hero--hub { padding-bottom: var(--s-64); }
 }
 
-/* Jump links: stay under the header, so any part of a guide is one tap away */
-.guide-nav { position: sticky; top: var(--header-h); z-index: 30; background: var(--white); border-top: 1px solid var(--silver); border-bottom: 1px solid var(--silver); }
-.guide-nav .chips { margin-bottom: 0; padding-top: var(--s-12); padding-bottom: var(--s-12); position: relative; }
-.guide-nav .chip { text-decoration: none; }
-.chip[aria-current="true"] { background-color: var(--ink); background-image: var(--sheen); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button); }
-@media (min-width: 1024px) { .guide-nav .chips { justify-content: flex-start; } }
-.guide-section { scroll-margin-top: 68px; }   /* the jump-link bar; the header is already in scroll-padding */
+/* Section menu: plain text headings, not buttons. Stays under the header; the section on screen has a gold underline */
+.guide-nav { position: sticky; top: var(--header-h); z-index: 30; background: var(--white); border-bottom: 1px solid var(--silver); }
+.guide-nav__list { list-style: none; margin: 0; padding: 0; display: flex; justify-content: space-between; gap: var(--s-12); overflow-x: auto; scrollbar-width: none; }
+.guide-nav__list::-webkit-scrollbar { display: none; }
+.guide-nav__list li { flex: none; }
+.guide-nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 2px solid transparent; font-size: 14px; font-weight: 600; line-height: 1.4; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
+.guide-nav a:hover { color: var(--ink); }
+.guide-nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--gold); }
+.guide-nav a:focus-visible { outline-offset: -2px; }
+@media (min-width: 640px) { .guide-nav__list { justify-content: flex-start; gap: var(--s-32); } .guide-nav a { font-size: 16px; min-height: 56px; } }
+.guide-section { scroll-margin-top: 48px; }   /* the jump-link bar; the header is already in scroll-padding */
 .guide-section { padding: var(--section-pad) 0; }
 .guide-section__intro { margin-bottom: var(--s-32); }
 .guide-note { margin: var(--s-24) 0 0; }
