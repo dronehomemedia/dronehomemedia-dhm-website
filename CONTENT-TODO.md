@@ -50,7 +50,7 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [x] Shorter section headings and one-line intros approved (owner, v1.19)
 
 ## Pricing guides (from Tom Ludemann's PDFs) → `guides/pricing/services.json`
-- [ ] Starter: Tom's guides list a walkthrough video, the Packages page doesn't (left out)
-- [ ] Premium Reels, $350: two reels (Tom's guides) or one (Video styles page)? (number left out)
+- [x] Starter has no walkthrough video, as on the Packages page (owner)
+- [x] Premium Reels, $350: one 45-second reel or two 20-second reels (owner)
 - [ ] The third pricing guide (two of the files received were identical)
 - [x] Publish both guides link-only, with the repository still public (owner)

@@ -100,7 +100,7 @@
       "id": "premium-reels",
       "name": "Premium Reels",
       "price": "$350",
-      "unit": "per reel",
+      "unit": "for 1 or 2 reels",
       "description": "Everything in our standard Reels, plus a speaking segment where you present the listing on camera.",
       "best_for": [
         "Instagram Reels",
@@ -113,8 +113,7 @@
         "On-camera speaking segment",
         "Custom music and sound design",
         "Branded text overlays and call-to-action",
-        "15–20 second runtime",
-        "1 reel per booking"
+        "Your choice: one 45-second reel or two 20-second reels"
       ],
       "videos": [
         {

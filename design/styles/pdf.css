@@ -42,7 +42,7 @@ ol{padding-left:14pt;margin:0 0 6pt}
 .steps p{margin:0}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt;margin-bottom:12pt}
-.cards--4{grid-template-columns:repeat(4,1fr);margin-bottom:22pt}
+.cards--4{grid-template-columns:repeat(4,1fr);margin-bottom:14pt}
 .card{border:1pt solid var(--silver);border-radius:var(--r-card);padding:12pt;margin:0}
 .card h2{font-size:13pt}
 .cards--4 .price span{display:block}
