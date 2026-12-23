@@ -19,7 +19,7 @@ export default function () {
   const cards = (ids) => `      <ul class="guides">\n${ids.map((id) => card(guide(id))).join("\n")}\n      </ul>`;
   let n = 0;
   const list = [
-    ...hubContent.groups.map((g) => ({ id: g.id, title: g.title, intro: g.intro, body: cards(g.guides) })),
+    ...hubContent.groups.map((g) => ({ id: g.id, title: g.title, intro: g.intro, body: cards(g.guides.filter((id) => !guide(id).hidden)) })),
     { id: "answers", title: "Quick answers", body: `${faq(hubContent.answers).replace(/<li><details>/g, () => `<li id="answer-${++n}"><details>`)}
       <p class="guides__more"><a href="${gurl(guide("faqs"))}">See all FAQs</a></p>` },
   ];
