@@ -43,6 +43,9 @@
 .dark .button--outline, .on-photo .button--outline { background: transparent; box-shadow: none; color: var(--white); border-color: var(--white); }
 .dark .button--outline:hover, .on-photo .button--outline:hover { background: var(--white); color: var(--ink); }
 
+/* A logo or icon before the label; takes the label color */
+.button__icon { width: 20px; height: 20px; flex: none; }
+
 .button-row { display: flex; flex-wrap: wrap; gap: var(--s-16); }
 
 @media (max-width: 639px) {

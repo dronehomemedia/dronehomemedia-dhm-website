@@ -1,9 +1,9 @@
 /* DHM app: numbered steps with screenshots. Words and prices: content.json */
-import { esc, EXT, closing, bookBtn, callBtn, guidePage } from "../../design/components.mjs";
+import { esc, storeButtons, closing, bookBtn, callBtn, guidePage } from "../../design/components.mjs";
 
 export default function (content) {
   const A = content;
-  const stores = `<div class="button-row"><a class="button button--outline" data-app href="${A.ios}" ${EXT}>App Store</a><a class="button button--outline" data-app href="${A.android}" ${EXT}>Google Play</a></div>`;
+  const stores = storeButtons(A.ios, A.android);
   const step = (s) => `      <div class="app-step${s.images.length ? "" : " app-step--text"}">
         <div>
           ${(s.body || []).map((b) => `<p>${b}</p>`).join("")}${s.list ? `<ol class="app-step__list">${s.list.map((l) => `<li>${l}</li>`).join("")}</ol>` : ""}${s.after ? `<p>${esc(s.after)}</p>` : ""}${s.stores ? stores : ""}

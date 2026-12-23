@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.19 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.20 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -215,6 +215,7 @@ On dark backgrounds: `color: #FFFFFF; border-color: #FFFFFF;`
 
 **Link rules**:
 - Same-site links open in the same tab. Never `target="_blank"` internally.
+- **App store buttons (v1.20):** outline buttons with the store's own logo (20px, same color as the label) before "App Store" or "Google Play", from `storeButtons` in `design/components.mjs`. Don't redraw the logos or use their brand colors.
 - External links (booking portal, App Store, social, press articles, reviews): `target="_blank" rel="noopener noreferrer"`.
 - Phone: `href="tel:+16174106689"`. Email: `href="mailto:dronehomemedia@gmail.com"` **[CONFIRM: switch to a domain email?]**
 - Buttons are `<button>` or `<a class="button">`. Never a `<div>` with a click handler.
@@ -591,7 +592,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.19 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.20 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -636,6 +637,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.20** (2026-12-23): Apple and Google Play logos on the app store buttons (owner request, section 6).
 - **v1.19** (2026-12-23): One section header and one section menu on every resource guide, with matching labels and the same spacing and title position (owner request, section 8b). All UI/UX rules and styles now live in `design/`, with every font, color, size and gap in `design/styles/01-tokens.css`; the PDFs and the logo tool read the same file. Each guide has its own folder in `guides/`. This document moved from `docs/` to `design/guidelines.md`.
 - **v1.18** (2026-12-23): On the home prep guide, the checklist now comes first and the branding tool last, with a short strip at the top that jumps to it (owner request, section 8b).
 - **v1.17** (2026-12-23): The section menu on resource guides is now plain text headings instead of pills, with at most four labels (owner request, section 8b).
@@ -672,4 +674,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.19 — Strict + Living Document. Use with every AI session.*
+*Version 1.20 — Strict + Living Document. Use with every AI session.*
