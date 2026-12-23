@@ -98,171 +98,115 @@
 <!-- /@partial -->
 <main id="main">
 
-  <div class="guide-hero">
-    <div class="container">
-      <a class="guide-hero__back" href="/resources/">Resources</a>
-      <h1>Video styles and prices</h1>
-      <p class="lead">Nine styles, from a quick reel to a full property tour. Press play on any sample to watch it here.</p>
-    </div>
-  </div>
-  <nav class="guide-nav" aria-label="On this page" data-guide-nav>
-    <div class="container">
-      <ul class="chips">
-        <li><a class="chip" href="#compare">Compare prices</a></li>
-        <li><a class="chip" href="#listing">Listing videos</a></li>
-        <li><a class="chip" href="#agent">Agent and brand</a></li>
-        <li><a class="chip" href="#community">Community</a></li>
-        <li><a class="chip" href="#how">How it works</a></li>
-      </ul>
-    </div>
-  </nav>
-
-  <section class="section section--stone guide-section" id="compare" aria-labelledby="compare-title">
-    <div class="container">
-      <h2 id="compare-title">Compare prices</h2>
-      <p class="guide-section__intro">Tap a style to see samples and what's included.</p>
-      <div class="compare compare--fit" tabindex="0" role="region" aria-labelledby="compare-title">
-        <table>
-          <thead><tr><th scope="col">Style</th><th scope="col">Price</th><th scope="col">Best for</th></tr></thead>
-          <tbody>
-            <tr><th scope="row"><a href="#reels">Reels</a></th><td><strong>$200</strong> <span class="compare__unit">for 2 reels</span></td><td>Social posts</td></tr>
-            <tr><th scope="row"><a href="#premium-reels">Premium Reels</a></th><td><strong>$350</strong> <span class="compare__unit">per reel</span></td><td>Social posts with you on camera</td></tr>
-            <tr><th scope="row"><a href="#walkthrough">Standard Walkthrough</a></th><td><strong>$350</strong> <span class="compare__unit">per video</span></td><td>MLS and YouTube</td></tr>
-            <tr><th scope="row"><a href="#drone">Standard Drone Video</a></th><td><strong>$350</strong> <span class="compare__unit">per video</span></td><td>Large, waterfront and luxury properties</td></tr>
-            <tr><th scope="row"><a href="#platinum">Platinum Video</a></th><td><strong>$700</strong> <span class="compare__unit">per package</span></td><td>MLS and social from one shoot</td></tr>
-            <tr><th scope="row"><a href="#agent-branding">Agent Branding Videos</a></th><td><strong>$500–$700</strong> <span class="compare__unit">per video</span></td><td>Market updates and testimonials</td></tr>
-            <tr><th scope="row"><a href="#brand-kit">Platinum Brand Kit</a></th><td><strong>$700</strong> <span class="compare__unit">per package</span></td><td>Agent launch or rebrand</td></tr>
-            <tr><th scope="row"><a href="#premium-agent">Premium Agent Video</a></th><td><strong>$1,500+</strong> <span class="compare__unit">per package</span></td><td>Website hero and signature branding</td></tr>
-            <tr><th scope="row"><a href="#town">Town Video</a></th><td><strong>$900+</strong> <span class="compare__unit">per video</span></td><td>Community marketing</td></tr>
-          </tbody>
-        </table>
+  <section class="hero-split hero-split--guide section--white" aria-labelledby="hero-title">
+    <div class="container hero-split__grid">
+      <div>
+        <a class="guide-hero__back" href="/resources/">Resources</a>
+        <h1 id="hero-title">Video styles and prices</h1>
+        <p class="lead">Nine ways to put a listing, or yourself, on film. Pick a goal, then tap a style to watch it.</p>
+      </div>
+      <div class="media ratio-16x9">
+        <picture>
+          <source type="image/avif" sizes="(min-width: 1024px) 58vw, calc(100vw - 48px)" srcset="/assets/photos/hero-home-2025-poster-640.avif 640w, /assets/photos/hero-home-2025-poster-1024.avif 1024w">
+          <source type="image/webp" sizes="(min-width: 1024px) 58vw, calc(100vw - 48px)" srcset="/assets/photos/hero-home-2025-poster-640.webp 640w, /assets/photos/hero-home-2025-poster-1024.webp 1024w">
+          <img src="/assets/photos/hero-home-2025-poster-1024.jpg" width="1024" height="576" fetchpriority="high" alt="Aerial view of a harbor town and its waterfront on the New England coast">
+        </picture>
+        <video id="hero-video" class="hero__video hero__video--split" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-desktop="/assets/photos/hero-home-2025-720.mp4" data-src-mobile="/assets/photos/hero-home-2025-720.mp4"></video>
+        <button class="hero__pause" type="button" data-video-toggle aria-controls="hero-video" aria-label="Pause background video" aria-pressed="false" hidden>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
       </div>
     </div>
   </section>
-  <section class="section section--white guide-section" id="listing" aria-labelledby="listing-title">
+  <section class="section section--stone" id="styles" aria-labelledby="styles-title">
     <div class="container">
-      <h2 id="listing-title">Listing videos</h2>
-      <article class="style" id="reels" aria-labelledby="reels-name">
-        <div class="style__head">
-          <h3 id="reels-name">Reels</h3>
-          <p class="guide-price">$200 <span>for 2 reels</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/APqUv54KQGSYJtkhT6-HH6w/211-condor-st-unit-72.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&amp;st=wu2c8wz5&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/211-condor-st-unit-72.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Reels sample: Reel Style 1</span></a><span class="clip__title">Reel Style 1</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/AKNDYORCH9NFPVdB-B-b_zk/video-1-10-higgins-st-newton-ma-02466.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&amp;st=17crcp3b&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/video-1-10-higgins-st-newton-ma-02466.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Reels sample: Reel Style 2</span></a><span class="clip__title">Reel Style 2</span></li></ul>
-        <div class="style__text">
-          <p>Short vertical videos for Instagram and TikTok. Visual-only reels that show off the property.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Vertical 9:16 format optimized for social</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional color grading and transitions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music and text overlays</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Trending audio integration available</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>15–20 second runtime</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>24–48 hour turnaround</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Instagram Reels, TikTok, Facebook Stories</p>
-        </div>
-      </article>
-      <article class="style" id="premium-reels" aria-labelledby="premium-reels-name">
-        <div class="style__head">
-          <h3 id="premium-reels-name">Premium Reels</h3>
-          <p class="guide-price">$350 <span>per reel</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fi/50c0f1a3cus3842qbhnxt/reel-1.mp4?rlkey=kcz8y65kutglnco2dcb402pxy&amp;st=qkf5va0d&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/reel-1.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Premium Reels sample: Premium Reel Example 1</span></a><span class="clip__title">Premium Reel Example 1</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://videostyles.dronehomemedia.com/videos/premium-reel-example-2.mp4" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/reel-2.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Premium Reels sample: Premium Reel Example 2</span></a><span class="clip__title">Premium Reel Example 2</span></li></ul>
-        <div class="style__text">
-          <p>Everything in our standard Reels, plus a speaking segment where you present the listing on camera.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Vertical 9:16 format optimized for social</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional color grading and transitions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>On-camera speaking segment</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Custom music and sound design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded text overlays and call-to-action</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>15–20 second runtime</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>1 reel per booking</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Instagram Reels, TikTok, Agent Branding</p>
-        </div>
-      </article>
-      <article class="style" id="walkthrough" aria-labelledby="walkthrough-name">
-        <div class="style__head">
-          <h3 id="walkthrough-name">Standard Walkthrough</h3>
-          <p class="guide-price">$350 <span>per video</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/olk57mqo4auz7c8biqxkj/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.mp4?rlkey=nvju4mma32nlzzzj9vn95gk72&amp;st=04o5ngip&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Standard Walkthrough sample: Walkthrough Example 2</span></a><span class="clip__title">Walkthrough Example 2</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fi/zxw4767uqb5oiz2z0j6r3/183-Kings-Grant-Rd.mp4?rlkey=k36thoz3enlm6jgvxu2pwncdf&amp;st=0u72qwg0&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/183-kings-grant-rd.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Standard Walkthrough sample: Walkthrough Example 1</span></a><span class="clip__title">Walkthrough Example 1</span></li></ul>
-        <div class="style__text">
-          <p>An interior walkthrough that guides viewers through every room, with smooth gimbal movement and steady pacing.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>16:9 landscape format</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Gimbal-stabilized smooth movement</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Ground-level footage only — no drone</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Background music and title cards</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>1–2 minute runtime</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded intro and outro</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> MLS Listings, YouTube, Website Embeds</p>
-        </div>
-      </article>
-      <article class="style" id="drone" aria-labelledby="drone-name">
-        <div class="style__head">
-          <h3 id="drone-name">Standard Drone Video</h3>
-          <p class="guide-price">$350 <span>per video</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/00i9qwqxa6oq5r2weyvl0/Video-1-68-Abrams-Hill-Rd-Duxbury-MA-02332.mp4?rlkey=ossr3ocrx69on046z00fyos5l&amp;st=s18bq9ya&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/video-1-68-abrams-hill-rd-duxbury-ma-02332.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Standard Drone Video sample: Drone Example 1</span></a><span class="clip__title">Drone Example 1</span></li><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/8tv1l6xdekhofhan3jzv4/53-folly-point-rd.mp4?rlkey=0965xsac3kufud2eytlh9s82n&amp;st=7y59ta78&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/53-folly-point-rd.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Standard Drone Video sample: Drone Example 2</span></a><span class="clip__title">Drone Example 2</span></li></ul>
-        <div class="style__text">
-          <p>Aerial footage of the property and its neighborhood. Shows lot size, curb appeal and what's nearby.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>4K aerial footage</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>FAA Part 107 certified pilot</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Orbit and reveal shots</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Aerial footage only — no interior video</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Option to edit in interior photography</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional color grading</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music and property details overlay</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>30–60 second runtime</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Large Properties, Waterfront, Luxury Listings</p>
-        </div>
-      </article>
-      <article class="style" id="platinum" aria-labelledby="platinum-name">
-        <div class="style__head">
-          <h3 id="platinum-name">Platinum Video</h3>
-          <p class="guide-price">$700 <span>per package</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/5q7cd52gfufg58yvre245/13-Beech-Hill-Rd-Branded.mp4?rlkey=ltpmacmzlxo0fjcu5cuy0m287&amp;st=bvhpamh4&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/13-beech-hill-rd-branded.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Platinum Video sample: Premium Property Tour</span></a><span class="clip__title">Premium Property Tour</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMsHrJWPrQnluSHsSp8wJXo/Reel%20Options/Vertical%20Reel%202.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=ok69gw51&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/vertical-reel-2.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Platinum Video sample: Reel Style 1</span></a><span class="clip__title">Reel Style 1</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AEAyfUjR4iTqYnib37d6BGM/Reel%20Options/Three%20Stack%20Reel%201.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=r4k5lvij&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/three-stack-reel-1.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Platinum Video sample: Reel Style 2</span></a><span class="clip__title">Reel Style 2</span></li></ul>
-        <div class="style__text">
-          <p>A full cinematic property tour and two Instagram reels, all from a single shoot.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Full cinematic property tour (1–3 min)</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>2 custom Instagram Reels</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Drone and interior footage combined</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Advanced color grading and transitions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded intro, lower thirds, and outro</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Agent on camera at no additional charge</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music licensing included</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Premium Listings, Open Houses, Social + MLS</p>
-        </div>
-      </article>
+      <h2 id="styles-title">I want to…</h2>
+      <ul class="chips goals" aria-label="Filter video styles by goal">
+        <li><button class="chip" type="button" data-goal="all" aria-pressed="true">See everything</button></li>
+        <li><button class="chip" type="button" data-goal="listing" aria-pressed="false">Market a listing</button></li>
+        <li><button class="chip" type="button" data-goal="social" aria-pressed="false">Post on social</button></li>
+        <li><button class="chip" type="button" data-goal="brand" aria-pressed="false">Build my brand</button></li>
+        <li><button class="chip" type="button" data-goal="town" aria-pressed="false">Show off a town</button></li>
+      </ul>
+      <p class="visually-hidden" data-goal-count aria-live="polite"></p>
+      <ul class="reels" data-reels>
+        <li class="reel" data-goals="listing social">
+          <a class="reel__link" href="#platinum" data-open="platinum" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fi/5q7cd52gfufg58yvre245/13-Beech-Hill-Rd-Branded.mp4?rlkey=ltpmacmzlxo0fjcu5cuy0m287&amp;st=bvhpamh4&amp;dl=1"><img src="/assets/resources/video/13-beech-hill-rd-branded.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Platinum Video</span>
+            <span class="reel__line">A full tour plus two reels, from one shoot</span>
+            <span class="reel__price">$700 <span>per package</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="listing social">
+          <a class="reel__link" href="#reels" data-open="reels" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/APqUv54KQGSYJtkhT6-HH6w/211-condor-st-unit-72.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&amp;st=wu2c8wz5&amp;dl=1"><img src="/assets/resources/video/211-condor-st-unit-72.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Reels</span>
+            <span class="reel__line">Quick vertical clips of the property</span>
+            <span class="reel__price">$200 <span>for 2 reels</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="listing social brand">
+          <a class="reel__link" href="#premium-reels" data-open="premium-reels" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://videostyles.dronehomemedia.com/videos/premium-reel-example-2.mp4"><img src="/assets/resources/video/reel-2.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Premium Reels</span>
+            <span class="reel__line">A reel with you presenting the listing</span>
+            <span class="reel__price">$350 <span>per reel</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="listing">
+          <a class="reel__link" href="#walkthrough" data-open="walkthrough" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fi/zxw4767uqb5oiz2z0j6r3/183-Kings-Grant-Rd.mp4?rlkey=k36thoz3enlm6jgvxu2pwncdf&amp;st=0u72qwg0&amp;dl=1"><img src="/assets/resources/video/183-kings-grant-rd.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Standard Walkthrough</span>
+            <span class="reel__line">A room-by-room tour of the interior</span>
+            <span class="reel__price">$350 <span>per video</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="listing">
+          <a class="reel__link" href="#drone" data-open="drone" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fi/8tv1l6xdekhofhan3jzv4/53-folly-point-rd.mp4?rlkey=0965xsac3kufud2eytlh9s82n&amp;st=7y59ta78&amp;dl=1"><img src="/assets/resources/video/53-folly-point-rd.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Standard Drone Video</span>
+            <span class="reel__line">The property and neighborhood from above</span>
+            <span class="reel__price">$350 <span>per video</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="brand">
+          <a class="reel__link" href="#agent-branding" data-open="agent-branding" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fi/wdfhyv9v3n2sckgg8hvkx/RRA-Christmas-2025.mp4?rlkey=oe6xty362fl3i0g3z4563ia9c&amp;st=jsbgr0ry&amp;dl=1"><img src="/assets/resources/video/rra-christmas-2025.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Agent Branding Videos</span>
+            <span class="reel__line">Market updates, intros and testimonials</span>
+            <span class="reel__price">$500–$700 <span>per video</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="brand social">
+          <a class="reel__link" href="#brand-kit" data-open="brand-kit" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMbph9VLdXV77VUBZuLUe-c/Platinum%20Launch%20Package/Just%20Listed.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=q2hpgh2y&amp;dl=1"><img src="/assets/resources/video/just-listed.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Platinum Brand Kit</span>
+            <span class="reel__line">Three videos to launch or refresh your brand</span>
+            <span class="reel__price">$700 <span>per package</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="brand">
+          <a class="reel__link" href="#premium-agent" data-open="premium-agent" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://www.dropbox.com/scl/fi/wy0elkn2g7mmel51c9mjn/Above-and-Beyond.mov?rlkey=mtegqiir8a5a44tgmih9rgx3h&amp;st=cgvufo54&amp;dl=1"><img src="/assets/resources/video/above-and-beyond.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Premium Agent Video</span>
+            <span class="reel__line">Your story, told like a short film</span>
+            <span class="reel__price">$1,500+ <span>per package</span></span>
+          </a>
+        </li>
+        <li class="reel" data-goals="town social">
+          <a class="reel__link" href="#town" data-open="town" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="https://videostyles.dronehomemedia.com/videos/quincy-town-video.mp4"><img src="/assets/resources/video/quincy-town-video.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span></span>
+            <span class="reel__name">Town Video</span>
+            <span class="reel__line">Local shops, parks and places you know</span>
+            <span class="reel__price">$900+ <span>per video</span></span>
+          </a>
+        </li>
+      </ul>
     </div>
   </section>
-  <section class="section section--stone guide-section" id="agent" aria-labelledby="agent-title">
-    <div class="container">
-      <h2 id="agent-title">Agent and brand videos</h2>
-      <article class="style" id="agent-branding" aria-labelledby="agent-branding-name">
-        <div class="style__head">
-          <h3 id="agent-branding-name">Agent Branding Videos</h3>
-          <p class="guide-price">$500–$700 <span>per video</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fi/qr0buw612kkpcb3wm56vn/20.-What-Would-You-Tell-Young-Ricardo.mp4?rlkey=w91sxc3mbfxjz07bwapamv9tb&amp;st=b70who8z&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/20-what-would-you-tell-young-ricardo.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Agent Branding Videos sample: Branding Reel 1</span></a><span class="clip__title">Branding Reel 1</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fi/wdfhyv9v3n2sckgg8hvkx/RRA-Christmas-2025.mp4?rlkey=oe6xty362fl3i0g3z4563ia9c&amp;st=jsbgr0ry&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/rra-christmas-2025.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Agent Branding Videos sample: Branding Reel 2</span></a><span class="clip__title">Branding Reel 2</span></li></ul>
-        <div class="style__text">
-          <p>Videos that build your personal brand: a market update, an “about me” intro or a testimonial highlight.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional on-camera coaching</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Scripted or freestyle options</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded lower thirds and graphics</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Multiple format deliverables (16:9 + 9:16)</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Color grading and audio mixing</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Film in our studio or on location</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Social-ready exports</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Personal Branding, Market Updates, Testimonials</p>
-        </div>
-      </article>
-      <article class="style" id="brand-kit" aria-labelledby="brand-kit-name">
-        <div class="style__head">
-          <h3 id="brand-kit-name">Platinum Brand Kit</h3>
-          <p class="guide-price">$700 <span>per package</span></p>
-        </div>
-        <ul class="clips clips--3"><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AE0k0T-w6qRmXnM63yllncs/Platinum%20Launch%20Package/Coming%20Soon.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=vgv4ngqx&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/coming-soon.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Platinum Brand Kit sample: Coming Soon</span></a><span class="clip__title">Coming Soon</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMbph9VLdXV77VUBZuLUe-c/Platinum%20Launch%20Package/Just%20Listed.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=q2hpgh2y&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/just-listed.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Platinum Brand Kit sample: Just Listed</span></a><span class="clip__title">Just Listed</span></li><li class="clip clip--portrait"><a class="clip__link" href="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AN1duezyl82vpfpYzMCD_y8/Platinum%20Launch%20Package/Sold.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=w0si84eg&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/sold.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Platinum Brand Kit sample: Just Sold</span></a><span class="clip__title">Just Sold</span></li></ul>
-        <div class="style__text">
-          <p>Three produced videos that introduce you and give you a set of content to use on every platform.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>3 custom brand videos</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Mix of landscape and vertical formats</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional scripting and direction</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>On-camera coaching and production</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Advanced color grading and motion graphics</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Full music licensing</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Social-ready exports for all platforms</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Full Rebrand, Agent Launch, Content Library</p>
-        </div>
-      </article>
-      <article class="style" id="premium-agent" aria-labelledby="premium-agent-name">
-        <div class="style__head">
-          <h3 id="premium-agent-name">Premium Agent Video</h3>
-          <p class="guide-price">$1,500+ <span>per package</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/wy0elkn2g7mmel51c9mjn/Above-and-Beyond.mov?rlkey=mtegqiir8a5a44tgmih9rgx3h&amp;st=cgvufo54&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/above-and-beyond.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Premium Agent Video sample: Premium Agent Video 1</span></a><span class="clip__title">Premium Agent Video 1</span></li><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/wt7vud94z8u1hdtfq0g2n/To-Paint-a-House.mov?rlkey=werc4i43tyluypvpif3470vgn&amp;st=l02mg6cy&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/to-paint-a-house.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Premium Agent Video sample: Premium Agent Video 2</span></a><span class="clip__title">Premium Agent Video 2</span></li></ul>
-        <div class="style__text">
-          <p>A cinematic, story-driven video about who you are, what you stand for and why clients trust you.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Full cinematic agent profile video</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional interview-style direction</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Cinematic B-roll and location footage</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Advanced color grading and sound design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music licensing included</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Multiple format deliverables</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Signature Branding, Website Hero, Social Launch</p>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="section section--white guide-section" id="community" aria-labelledby="community-title">
-    <div class="container">
-      <h2 id="community-title">Community videos</h2>
-      <article class="style" id="town" aria-labelledby="town-name">
-        <div class="style__head">
-          <h3 id="town-name">Town Video</h3>
-          <p class="guide-price">$900+ <span>per video</span></p>
-        </div>
-        <ul class="clips clips--2"><li class="clip clip--landscape"><a class="clip__link" href="https://www.dropbox.com/scl/fi/wtine1ejreik8jznro67c/Town-Video-Example.mp4?rlkey=n7txxf4sr1hx48rl3v0rviswl&amp;st=v1r0fdx5&amp;dl=1" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/town-video-example.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Town Video sample: Town Video Example 1</span></a><span class="clip__title">Town Video Example 1</span></li><li class="clip clip--landscape"><a class="clip__link" href="https://videostyles.dronehomemedia.com/videos/quincy-town-video.mp4" target="_blank" rel="noopener noreferrer" data-clip><img src="/assets/resources/video/quincy-town-video.webp" alt="" loading="lazy" decoding="async"><span class="clip__play"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></span><span class="visually-hidden">Play Town Video sample: Town Video Example 2</span></a><span class="clip__title">Town Video Example 2</span></li></ul>
-        <div class="style__text">
-          <p>The community, not just the listing: local shops, parks, restaurants and neighborhoods, with you as the local expert.</p>
-          <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Cinematic community footage</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Local landmark and attraction highlights</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Drone and ground-level shots</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Voiceover or text overlay options</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Your branding throughout</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>1–2 minute runtime</span></li></ul>
-          <p class="style__best"><strong>Best for:</strong> Community Marketing, Area Expertise, Social Media</p>
-        </div>
-      </article>
-    </div>
-  </section>
-  <section class="section section--stone guide-section" id="how" aria-labelledby="how-title">
+  <section class="section section--white guide-section" id="how" aria-labelledby="how-title">
     <div class="container">
       <h2 id="how-title">How it works</h2>
       <ol class="steps steps--4">
@@ -273,15 +217,225 @@
       </ol>
     </div>
   </section>
+  <dialog class="sheet" id="platinum" aria-labelledby="platinum-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Platinum Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--landscape" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Platinum Video samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/5q7cd52gfufg58yvre245/13-Beech-Hill-Rd-Branded.mp4?rlkey=ltpmacmzlxo0fjcu5cuy0m287&amp;st=bvhpamh4&amp;dl=1" data-poster="/assets/resources/video/13-beech-hill-rd-branded.webp" data-shape="landscape" aria-pressed="true"><img src="/assets/resources/video/13-beech-hill-rd-branded.webp" alt="" loading="lazy" decoding="async"><span>Premium Property Tour</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMsHrJWPrQnluSHsSp8wJXo/Reel%20Options/Vertical%20Reel%202.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=ok69gw51&amp;dl=1" data-poster="/assets/resources/video/vertical-reel-2.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/vertical-reel-2.webp" alt="" loading="lazy" decoding="async"><span>Reel Style 1</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AEAyfUjR4iTqYnib37d6BGM/Reel%20Options/Three%20Stack%20Reel%201.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=r4k5lvij&amp;dl=1" data-poster="/assets/resources/video/three-stack-reel-1.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/three-stack-reel-1.webp" alt="" loading="lazy" decoding="async"><span>Reel Style 2</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="platinum-name" tabindex="-1">Platinum Video</h2>
+        <p class="guide-price">$700 <span>per package</span></p>
+        <p>A full cinematic property tour and two Instagram reels, all from a single shoot.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Full cinematic property tour (1–3 min)</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>2 custom Instagram Reels</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Drone and interior footage combined</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Advanced color grading and transitions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded intro, lower thirds, and outro</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Agent on camera at no additional charge</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music licensing included</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="town" aria-label="Previous style: Town Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Town Video</span></button>
+          <button type="button" data-go="reels" aria-label="Next style: Reels"><span>Reels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="reels" aria-labelledby="reels-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--portrait" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Reels samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/APqUv54KQGSYJtkhT6-HH6w/211-condor-st-unit-72.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&amp;st=wu2c8wz5&amp;dl=1" data-poster="/assets/resources/video/211-condor-st-unit-72.webp" data-shape="portrait" aria-pressed="true"><img src="/assets/resources/video/211-condor-st-unit-72.webp" alt="" loading="lazy" decoding="async"><span>Reel Style 1</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/AKNDYORCH9NFPVdB-B-b_zk/video-1-10-higgins-st-newton-ma-02466.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&amp;st=17crcp3b&amp;dl=1" data-poster="/assets/resources/video/video-1-10-higgins-st-newton-ma-02466.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/video-1-10-higgins-st-newton-ma-02466.webp" alt="" loading="lazy" decoding="async"><span>Reel Style 2</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="reels-name" tabindex="-1">Reels</h2>
+        <p class="guide-price">$200 <span>for 2 reels</span></p>
+        <p>Short vertical videos for Instagram and TikTok. Visual-only reels that show off the property.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Vertical 9:16 format optimized for social</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional color grading and transitions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music and text overlays</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Trending audio integration available</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>15–20 second runtime</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>24–48 hour turnaround</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="platinum" aria-label="Previous style: Platinum Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Platinum Video</span></button>
+          <button type="button" data-go="premium-reels" aria-label="Next style: Premium Reels"><span>Premium Reels</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="premium-reels" aria-labelledby="premium-reels-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Premium Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--portrait" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Premium Reels samples">
+          <button class="stage__pick" type="button" data-src="https://videostyles.dronehomemedia.com/videos/premium-reel-example-2.mp4" data-poster="/assets/resources/video/reel-2.webp" data-shape="portrait" aria-pressed="true"><img src="/assets/resources/video/reel-2.webp" alt="" loading="lazy" decoding="async"><span>Premium Reel Example 2</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/50c0f1a3cus3842qbhnxt/reel-1.mp4?rlkey=kcz8y65kutglnco2dcb402pxy&amp;st=qkf5va0d&amp;dl=1" data-poster="/assets/resources/video/reel-1.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/reel-1.webp" alt="" loading="lazy" decoding="async"><span>Premium Reel Example 1</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="premium-reels-name" tabindex="-1">Premium Reels</h2>
+        <p class="guide-price">$350 <span>per reel</span></p>
+        <p>Everything in our standard Reels, plus a speaking segment where you present the listing on camera.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Vertical 9:16 format optimized for social</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional color grading and transitions</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>On-camera speaking segment</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Custom music and sound design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded text overlays and call-to-action</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>15–20 second runtime</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>1 reel per booking</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="reels" aria-label="Previous style: Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Reels</span></button>
+          <button type="button" data-go="walkthrough" aria-label="Next style: Standard Walkthrough"><span>Standard Walkthrough</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="walkthrough" aria-labelledby="walkthrough-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Standard Walkthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--portrait" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Standard Walkthrough samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/zxw4767uqb5oiz2z0j6r3/183-Kings-Grant-Rd.mp4?rlkey=k36thoz3enlm6jgvxu2pwncdf&amp;st=0u72qwg0&amp;dl=1" data-poster="/assets/resources/video/183-kings-grant-rd.webp" data-shape="portrait" aria-pressed="true"><img src="/assets/resources/video/183-kings-grant-rd.webp" alt="" loading="lazy" decoding="async"><span>Walkthrough Example 1</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/olk57mqo4auz7c8biqxkj/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.mp4?rlkey=nvju4mma32nlzzzj9vn95gk72&amp;st=04o5ngip&amp;dl=1" data-poster="/assets/resources/video/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.webp" data-shape="landscape" aria-pressed="false"><img src="/assets/resources/video/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.webp" alt="" loading="lazy" decoding="async"><span>Walkthrough Example 2</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="walkthrough-name" tabindex="-1">Standard Walkthrough</h2>
+        <p class="guide-price">$350 <span>per video</span></p>
+        <p>An interior walkthrough that guides viewers through every room, with smooth gimbal movement and steady pacing.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>16:9 landscape format</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Gimbal-stabilized smooth movement</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Ground-level footage only — no drone</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Background music and title cards</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>1–2 minute runtime</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded intro and outro</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="premium-reels" aria-label="Previous style: Premium Reels"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Premium Reels</span></button>
+          <button type="button" data-go="drone" aria-label="Next style: Standard Drone Video"><span>Standard Drone Video</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="drone" aria-labelledby="drone-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Standard Drone Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--landscape" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Standard Drone Video samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/8tv1l6xdekhofhan3jzv4/53-folly-point-rd.mp4?rlkey=0965xsac3kufud2eytlh9s82n&amp;st=7y59ta78&amp;dl=1" data-poster="/assets/resources/video/53-folly-point-rd.webp" data-shape="landscape" aria-pressed="true"><img src="/assets/resources/video/53-folly-point-rd.webp" alt="" loading="lazy" decoding="async"><span>Drone Example 2</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/00i9qwqxa6oq5r2weyvl0/Video-1-68-Abrams-Hill-Rd-Duxbury-MA-02332.mp4?rlkey=ossr3ocrx69on046z00fyos5l&amp;st=s18bq9ya&amp;dl=1" data-poster="/assets/resources/video/video-1-68-abrams-hill-rd-duxbury-ma-02332.webp" data-shape="landscape" aria-pressed="false"><img src="/assets/resources/video/video-1-68-abrams-hill-rd-duxbury-ma-02332.webp" alt="" loading="lazy" decoding="async"><span>Drone Example 1</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="drone-name" tabindex="-1">Standard Drone Video</h2>
+        <p class="guide-price">$350 <span>per video</span></p>
+        <p>Aerial footage of the property and its neighborhood. Shows lot size, curb appeal and what's nearby.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>4K aerial footage</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>FAA Part 107 certified pilot</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Orbit and reveal shots</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Aerial footage only — no interior video</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Option to edit in interior photography</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional color grading</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music and property details overlay</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>30–60 second runtime</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="walkthrough" aria-label="Previous style: Standard Walkthrough"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Standard Walkthrough</span></button>
+          <button type="button" data-go="agent-branding" aria-label="Next style: Agent Branding Videos"><span>Agent Branding Videos</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="agent-branding" aria-labelledby="agent-branding-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Agent Branding Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--portrait" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Agent Branding Videos samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/wdfhyv9v3n2sckgg8hvkx/RRA-Christmas-2025.mp4?rlkey=oe6xty362fl3i0g3z4563ia9c&amp;st=jsbgr0ry&amp;dl=1" data-poster="/assets/resources/video/rra-christmas-2025.webp" data-shape="portrait" aria-pressed="true"><img src="/assets/resources/video/rra-christmas-2025.webp" alt="" loading="lazy" decoding="async"><span>Branding Reel 2</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/qr0buw612kkpcb3wm56vn/20.-What-Would-You-Tell-Young-Ricardo.mp4?rlkey=w91sxc3mbfxjz07bwapamv9tb&amp;st=b70who8z&amp;dl=1" data-poster="/assets/resources/video/20-what-would-you-tell-young-ricardo.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/20-what-would-you-tell-young-ricardo.webp" alt="" loading="lazy" decoding="async"><span>Branding Reel 1</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="agent-branding-name" tabindex="-1">Agent Branding Videos</h2>
+        <p class="guide-price">$500–$700 <span>per video</span></p>
+        <p>Videos that build your personal brand: a market update, an “about me” intro or a testimonial highlight.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional on-camera coaching</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Scripted or freestyle options</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Branded lower thirds and graphics</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Multiple format deliverables (16:9 + 9:16)</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Color grading and audio mixing</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Film in our studio or on location</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Social-ready exports</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="drone" aria-label="Previous style: Standard Drone Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Standard Drone Video</span></button>
+          <button type="button" data-go="brand-kit" aria-label="Next style: Platinum Brand Kit"><span>Platinum Brand Kit</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="brand-kit" aria-labelledby="brand-kit-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Platinum Brand Kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--portrait" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Platinum Brand Kit samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMbph9VLdXV77VUBZuLUe-c/Platinum%20Launch%20Package/Just%20Listed.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=q2hpgh2y&amp;dl=1" data-poster="/assets/resources/video/just-listed.webp" data-shape="portrait" aria-pressed="true"><img src="/assets/resources/video/just-listed.webp" alt="" loading="lazy" decoding="async"><span>Just Listed</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AE0k0T-w6qRmXnM63yllncs/Platinum%20Launch%20Package/Coming%20Soon.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=vgv4ngqx&amp;dl=1" data-poster="/assets/resources/video/coming-soon.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/coming-soon.webp" alt="" loading="lazy" decoding="async"><span>Coming Soon</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AN1duezyl82vpfpYzMCD_y8/Platinum%20Launch%20Package/Sold.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&amp;st=w0si84eg&amp;dl=1" data-poster="/assets/resources/video/sold.webp" data-shape="portrait" aria-pressed="false"><img src="/assets/resources/video/sold.webp" alt="" loading="lazy" decoding="async"><span>Just Sold</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="brand-kit-name" tabindex="-1">Platinum Brand Kit</h2>
+        <p class="guide-price">$700 <span>per package</span></p>
+        <p>Three produced videos that introduce you and give you a set of content to use on every platform.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>3 custom brand videos</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Mix of landscape and vertical formats</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional scripting and direction</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>On-camera coaching and production</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Advanced color grading and motion graphics</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Full music licensing</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Social-ready exports for all platforms</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="agent-branding" aria-label="Previous style: Agent Branding Videos"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Agent Branding Videos</span></button>
+          <button type="button" data-go="premium-agent" aria-label="Next style: Premium Agent Video"><span>Premium Agent Video</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="premium-agent" aria-labelledby="premium-agent-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Premium Agent Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--landscape" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Premium Agent Video samples">
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/wy0elkn2g7mmel51c9mjn/Above-and-Beyond.mov?rlkey=mtegqiir8a5a44tgmih9rgx3h&amp;st=cgvufo54&amp;dl=1" data-poster="/assets/resources/video/above-and-beyond.webp" data-shape="landscape" aria-pressed="true"><img src="/assets/resources/video/above-and-beyond.webp" alt="" loading="lazy" decoding="async"><span>Premium Agent Video 1</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/wt7vud94z8u1hdtfq0g2n/To-Paint-a-House.mov?rlkey=werc4i43tyluypvpif3470vgn&amp;st=l02mg6cy&amp;dl=1" data-poster="/assets/resources/video/to-paint-a-house.webp" data-shape="landscape" aria-pressed="false"><img src="/assets/resources/video/to-paint-a-house.webp" alt="" loading="lazy" decoding="async"><span>Premium Agent Video 2</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="premium-agent-name" tabindex="-1">Premium Agent Video</h2>
+        <p class="guide-price">$1,500+ <span>per package</span></p>
+        <p>A cinematic, story-driven video about who you are, what you stand for and why clients trust you.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Full cinematic agent profile video</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Professional interview-style direction</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Cinematic B-roll and location footage</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Advanced color grading and sound design</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Music licensing included</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Multiple format deliverables</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="brand-kit" aria-label="Previous style: Platinum Brand Kit"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Platinum Brand Kit</span></button>
+          <button type="button" data-go="town" aria-label="Next style: Town Video"><span>Town Video</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <dialog class="sheet" id="town" aria-labelledby="town-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close Town Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+      <div class="sheet__media">
+        <div class="stage stage--landscape" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="Town Video samples">
+          <button class="stage__pick" type="button" data-src="https://videostyles.dronehomemedia.com/videos/quincy-town-video.mp4" data-poster="/assets/resources/video/quincy-town-video.webp" data-shape="landscape" aria-pressed="true"><img src="/assets/resources/video/quincy-town-video.webp" alt="" loading="lazy" decoding="async"><span>Town Video Example 2</span></button>
+          <button class="stage__pick" type="button" data-src="https://www.dropbox.com/scl/fi/wtine1ejreik8jznro67c/Town-Video-Example.mp4?rlkey=n7txxf4sr1hx48rl3v0rviswl&amp;st=v1r0fdx5&amp;dl=1" data-poster="/assets/resources/video/town-video-example.webp" data-shape="landscape" aria-pressed="false"><img src="/assets/resources/video/town-video-example.webp" alt="" loading="lazy" decoding="async"><span>Town Video Example 1</span></button>
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="town-name" tabindex="-1">Town Video</h2>
+        <p class="guide-price">$900+ <span>per video</span></p>
+        <p>The community, not just the listing: local shops, parks, restaurants and neighborhoods, with you as the local expert.</p>
+        <ul class="package__list"><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Cinematic community footage</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Local landmark and attraction highlights</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Drone and ground-level shots</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Voiceover or text overlay options</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Your branding throughout</span></li><li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>1–2 minute runtime</span></li></ul>
+        <div class="button-row"><a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a></div>
+        <div class="sheet__nav">
+          <button type="button" data-go="premium-agent" aria-label="Previous style: Premium Agent Video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Premium Agent Video</span></button>
+          <button type="button" data-go="platinum" aria-label="Next style: Platinum Video"><span>Platinum Video</span><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+  <noscript><style>.sheet { display: block; position: static; }</style></noscript>
 
-  <section class="section section--white guide-section" id="other-guides" aria-labelledby="other-guides-title">
+  <section class="section section--stone guide-section" id="other-guides" aria-labelledby="other-guides-title">
     <div class="container">
       <h2 id="other-guides-title">Other guides</h2>
       <ul class="areas">
         <li><a href="/resources/app/">DHM app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/social-media-packages/">Social media packages <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/video-credits/">Video credit plans <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
-        <li><a href="/resources/listing-concierge/">Listing Concierge guide <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+        <li><a href="/resources/listing-concierge/">Listing Concierge <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/">All resources <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
       </ul>
     </div>

@@ -60,33 +60,115 @@
     parts.forEach(function (p) { if (p) obs.observe(p); });
   }
 
-  /* ---------- Video samples: load only when played, one at a time ---------- */
-  $$("[data-clip]").forEach(function (a) {
-    a.addEventListener("click", function (e) {
-      if (e.metaKey || e.ctrlKey || e.shiftKey) return;
-      e.preventDefault();
-      $$("video").forEach(function (v) { v.pause(); });
-      var v = document.createElement("video");
-      v.controls = true; v.playsInline = true;
-      v.poster = $("img", a).src; v.src = a.href;
-      v.setAttribute("aria-label", $(".visually-hidden", a).textContent.replace(/^Play /, ""));
-      v.addEventListener("error", function () {
-        if (!v.isConnected) return;
-        v.replaceWith(a);
-        if (!$(".clip__error", a.parentNode)) {
-          var p = document.createElement("p");
-          p.className = "clip__error"; p.setAttribute("role", "alert");
-          p.textContent = "This sample didn't load. Check your connection and try again.";
-          a.parentNode.appendChild(p);
-        }
+  /* ---------- Video styles: filter by goal ---------- */
+  var reels = $("[data-reels]");
+  if (reels) {
+    var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var goals = $$("[data-goal]"), tiles = $$(".reel", reels);
+    goals.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var goal = b.getAttribute("data-goal"), n = 0;
+        goals.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        tiles.forEach(function (t) {
+          t.hidden = goal !== "all" && t.getAttribute("data-goals").split(" ").indexOf(goal) === -1;
+          t.classList.remove("is-entering");
+          if (!t.hidden) { t.style.setProperty("--i", n++); void t.offsetWidth; t.classList.add("is-entering"); }
+        });
+        $("[data-goal-count]").textContent = n + (n === 1 ? " style" : " styles");
+        track("video_goal", { goal: goal });
       });
-      var old = $(".clip__error", a.parentNode); if (old) old.remove();
-      a.replaceWith(v);
-      v.focus();
-      var p = v.play(); if (p && p.catch) p.catch(function () {});
-      track("video_sample_play", { video: v.getAttribute("aria-label") });
     });
-  });
+
+    /* Hover preview: muted, mouse only, and only after a short pause, so nothing loads by accident */
+    var saver = navigator.connection && navigator.connection.saveData;
+    if (!calm && !saver && window.matchMedia("(hover: hover) and (pointer: fine)").matches) {
+      tiles.forEach(function (t) {
+        var frame = $("[data-preview]", t), wait, v;
+        t.addEventListener("mouseenter", function () {
+          wait = setTimeout(function () {
+            v = document.createElement("video");
+            v.muted = true; v.loop = true; v.playsInline = true; v.setAttribute("aria-hidden", "true"); v.tabIndex = -1;
+            v.addEventListener("playing", function () { v.classList.add("is-playing"); });
+            v.src = frame.getAttribute("data-preview");
+            frame.appendChild(v);
+            var p = v.play(); if (p && p.catch) p.catch(function () {});
+          }, 250);
+        });
+        t.addEventListener("mouseleave", function () {
+          clearTimeout(wait);
+          if (v) { v.pause(); v.removeAttribute("src"); v.load(); v.remove(); v = null; }
+        });
+      });
+    }
+
+    /* Sheets: tapping a tile opens the style and plays its first sample. Each style has its own
+       address (#reels), so it can be shared, and the phone's Back button closes it. */
+    var sheets = $$(".sheet"), opener = null, pushed = false;
+    var stop = function (d) { var st = $("[data-stage]", d), v = $("video", st); if (v) { v.pause(); v.removeAttribute("src"); v.load(); } st.textContent = ""; };
+    var load = function (d, pick, play) {
+      stop(d);
+      var st = $("[data-stage]", d), v = document.createElement("video"), err = $(".stage__error", d);
+      if (err) err.remove();
+      $$(".stage__pick", d).forEach(function (x) { x.setAttribute("aria-pressed", String(x === pick)); });
+      st.className = "stage stage--" + pick.getAttribute("data-shape");
+      v.controls = true; v.playsInline = true; v.preload = play ? "auto" : "none";
+      v.poster = pick.getAttribute("data-poster");
+      v.setAttribute("aria-label", pick.textContent.trim());
+      v.addEventListener("error", function () {
+        if (!v.isConnected || !v.getAttribute("src") || $(".stage__error", d)) return;
+        var p = document.createElement("p");
+        p.className = "stage__error"; p.setAttribute("role", "alert");
+        p.textContent = "This sample didn't load. Check your connection and try again.";
+        st.after(p);
+      });
+      v.src = pick.getAttribute("data-src");
+      st.appendChild(v);
+      if (play) { var p = v.play(); if (p && p.catch) p.catch(function () {}); track("video_sample_play", { video: d.id + ": " + pick.textContent.trim() }); }
+    };
+    var current = function () { return sheets.find(function (d) { return d.open; }); };
+    var openSheet = function (id, play) {
+      var d = document.getElementById(id), was = current();
+      if (was === d) return;
+      if (was) { stop(was); was.close(); }
+      d.showModal(); d.scrollTop = 0;
+      document.documentElement.style.overflow = "hidden";
+      load(d, $(".stage__pick", d), play);
+      $("h2", d).focus({ preventScroll: true });
+    };
+    var hideSheet = function () {
+      var d = current(); if (!d) return;
+      stop(d); d.close(); pushed = false;
+      document.documentElement.style.overflow = "";
+      if (opener) opener.focus({ preventScroll: true });
+    };
+    var dismiss = function () {
+      if (pushed) history.back();   /* popstate closes it */
+      else { history.replaceState(null, "", location.pathname); hideSheet(); }
+    };
+    var fromHash = function () {
+      var id = location.hash.slice(1), hit = sheets.some(function (d) { return d.id === id; });
+      if (hit) openSheet(id, false); else hideSheet();
+    };
+    reels.addEventListener("click", function (e) {
+      var a = e.target.closest("[data-open]");
+      if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+      e.preventDefault();
+      opener = a;
+      history.pushState(null, "", a.getAttribute("href")); pushed = true;
+      openSheet(a.getAttribute("data-open"), true);
+    });
+    sheets.forEach(function (d) {
+      d.addEventListener("cancel", function (e) { e.preventDefault(); dismiss(); });
+      d.addEventListener("click", function (e) {
+        var b = e.target.closest("button"); if (!b) return;
+        if (b.hasAttribute("data-close")) dismiss();
+        else if (b.hasAttribute("data-go")) { var id = b.getAttribute("data-go"); history.replaceState(null, "", "#" + id); opener = $('[data-open="' + id + '"]'); openSheet(id, true); }
+        else if (b.classList.contains("stage__pick")) load(d, b, true);
+      });
+    });
+    window.addEventListener("popstate", fromHash);
+    fromHash();
+  }
 
   /* ---------- Video credit calculator ---------- */
   var calc = $("[data-calc]");

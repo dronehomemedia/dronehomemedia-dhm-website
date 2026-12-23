@@ -146,42 +146,92 @@ ${body}
         </li>`;
 const inclusions = (list) => `<ul class="package__list">${list.map((i) => `<li>${CHECK}<span>${esc(i)}</span></li>`).join("")}</ul>`;
 
-/* ---------- Video styles ---------- */
+/* ---------- Video styles ----------
+   A gallery of tiles filtered by goal. Each tile opens that style's <dialog>: video, price and details together. */
+const GRIP = { prev: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg>', next: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg>', close: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>' };
 function videoStyles() {
-  const V = D.video_styles;
-  const table = `      <div class="compare compare--fit" tabindex="0" role="region" aria-labelledby="compare-title">
-        <table>
-          <thead><tr><th scope="col">Style</th><th scope="col">Price</th><th scope="col">Best for</th></tr></thead>
-          <tbody>
-${V.styles.map((s) => `            <tr><th scope="row"><a href="#${s.id}">${esc(s.name)}</a></th><td><strong>${esc(s.price)}</strong> <span class="compare__unit">${esc(s.unit)}</span></td><td>${esc(s.best_for_short)}</td></tr>`).join("\n")}
-          </tbody>
-        </table>
-      </div>`;
-  const video = (s, v) => `<li class="clip clip--${v.shape}"><a class="clip__link" href="${esc(v.src)}" ${EXT} data-clip><img src="/assets/resources/video/${v.poster}.webp" alt="" loading="lazy" decoding="async"><span class="clip__play">${PLAY}</span><span class="visually-hidden">Play ${esc(s.name)} sample: ${esc(v.title)}</span></a><span class="clip__title">${esc(v.title)}</span></li>`;
-  const style = (s) => {
-    const vids = [...s.videos].sort((a, b) => a.shape.localeCompare(b.shape));
-    const p = vids.filter((v) => v.shape === "portrait").length;
-    return `      <article class="style" id="${s.id}" aria-labelledby="${s.id}-name">
-        <div class="style__head">
-          <h3 id="${s.id}-name">${esc(s.name)}</h3>
-          <p class="guide-price">${esc(s.price)} <span>${esc(s.unit)}</span></p>
-        </div>
-        <ul class="clips clips--${Math.max(p, 2)}">${vids.map((v) => video(s, v)).join("")}</ul>
-        <div class="style__text">
-          <p>${esc(s.description)}</p>
-          ${inclusions(s.inclusions)}
-          <p class="style__best"><strong>Best for:</strong> ${esc(s.best_for.join(", "))}</p>
-        </div>
-      </article>`;
+  const V = D.video_styles, g = guide("video-styles");
+  const poster = (p) => `/assets/resources/video/${p}.webp`;
+  const HP = "/assets/photos/hero-home-2025-";
+  const set = (ext) => [640, 1024].map((w) => `${HP}poster-${w}.${ext} ${w}w`).join(", ");
+  const tile = (s) => {
+    const v = s.videos.find((x) => x.poster === s.cover);
+    return `        <li class="reel" data-goals="${s.goals.join(" ")}">
+          <a class="reel__link" href="#${s.id}" data-open="${s.id}" aria-haspopup="dialog">
+            <span class="reel__frame" data-preview="${esc(v.src)}"><img src="${poster(s.cover)}" alt="" loading="lazy" decoding="async"><span class="clip__play">${PLAY}</span></span>
+            <span class="reel__name">${esc(s.name)}</span>
+            <span class="reel__line">${esc(s.line)}</span>
+            <span class="reel__price">${esc(s.price)} <span>${esc(s.unit)}</span></span>
+          </a>
+        </li>`;
   };
-  const cats = V.categories.map(([c, label], i) => section(c, i % 2 ? "stone" : "white", label, V.styles.filter((s) => s.category === c).map(style).join("\n"))).join("");
-  return guidePage("video-styles", {
-    lead: "Nine styles, from a quick reel to a full property tour. Press play on any sample to watch it here.",
-    nav: [["Compare prices", "#compare"], ["Listing videos", "#listing"], ["Agent and brand", "#agent"], ["Community", "#community"], ["How it works", "#how"]],
-    body: section("compare", "stone", "Compare prices", table, "Tap a style to see samples and what's included.") + cats + section("how", "stone", "How it works", steps(V.steps)),
-    lastTone: "stone",
-    close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
-  });
+  const sheet = (s, i) => {
+    const n = V.styles.length, prev = V.styles[(i + n - 1) % n], next = V.styles[(i + 1) % n];
+    const vids = [...s.videos].sort((a, b) => (b.poster === s.cover) - (a.poster === s.cover)), v = vids[0];
+    return `  <dialog class="sheet" id="${s.id}" aria-labelledby="${s.id}-name">
+    <div class="sheet__inner">
+      <button class="viewer__btn sheet__close" type="button" data-close aria-label="Close ${esc(s.name)}">${GRIP.close}</button>
+      <div class="sheet__media">
+        <div class="stage stage--${v.shape}" data-stage></div>
+        <div class="stage__picks" role="group" aria-label="${esc(s.name)} samples">
+${vids.map((x, j) => `          <button class="stage__pick" type="button" data-src="${esc(x.src)}" data-poster="${poster(x.poster)}" data-shape="${x.shape}" aria-pressed="${j === 0}"><img src="${poster(x.poster)}" alt="" loading="lazy" decoding="async"><span>${esc(x.title)}</span></button>`).join("\n")}
+        </div>
+      </div>
+      <div class="sheet__text">
+        <h2 id="${s.id}-name" tabindex="-1">${esc(s.name)}</h2>
+        <p class="guide-price">${esc(s.price)} <span>${esc(s.unit)}</span></p>
+        <p>${esc(s.description)}</p>
+        ${inclusions(s.inclusions)}
+        <div class="button-row">${bookBtn}</div>
+        <div class="sheet__nav">
+          <button type="button" data-go="${prev.id}" aria-label="Previous style: ${esc(prev.name)}">${GRIP.prev}<span>${esc(prev.name)}</span></button>
+          <button type="button" data-go="${next.id}" aria-label="Next style: ${esc(next.name)}"><span>${esc(next.name)}</span>${GRIP.next}</button>
+        </div>
+      </div>
+    </div>
+  </dialog>`;
+  };
+  const main = `
+  <section class="hero-split hero-split--guide section--white" aria-labelledby="hero-title">
+    <div class="container hero-split__grid">
+      <div>
+        <a class="guide-hero__back" href="/resources/">Resources</a>
+        <h1 id="hero-title">${esc(g.h1)}</h1>
+        <p class="lead">Nine ways to put a listing, or yourself, on film. Pick a goal, then tap a style to watch it.</p>
+      </div>
+      <div class="media ratio-16x9">
+        <picture>
+          <source type="image/avif" sizes="(min-width: 1024px) 58vw, calc(100vw - 48px)" srcset="${set("avif")}">
+          <source type="image/webp" sizes="(min-width: 1024px) 58vw, calc(100vw - 48px)" srcset="${set("webp")}">
+          <img src="${HP}poster-1024.jpg" width="1024" height="576" fetchpriority="high" alt="Aerial view of a harbor town and its waterfront on the New England coast">
+        </picture>
+        <video id="hero-video" class="hero__video hero__video--split" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src-desktop="${HP}720.mp4" data-src-mobile="${HP}720.mp4"></video>
+        <button class="hero__pause" type="button" data-video-toggle aria-controls="hero-video" aria-label="Pause background video" aria-pressed="false" hidden>
+          <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
+          <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
+        </button>
+      </div>
+    </div>
+  </section>
+  <section class="section section--stone" id="styles" aria-labelledby="styles-title">
+    <div class="container">
+      <h2 id="styles-title">I want to…</h2>
+      <ul class="chips goals" aria-label="Filter video styles by goal">
+${V.goals.map(([id, t]) => `        <li><button class="chip" type="button" data-goal="${id}" aria-pressed="${id === "all"}">${esc(t)}</button></li>`).join("\n")}
+      </ul>
+      <p class="visually-hidden" data-goal-count aria-live="polite"></p>
+      <ul class="reels" data-reels>
+${V.styles.map((s) => tile(s)).join("\n")}
+      </ul>
+    </div>
+  </section>
+  ${section("how", "white", "How it works", steps(V.steps)).trim()}
+${V.styles.map(sheet).join("\n")}
+  <noscript><style>.sheet { display: block; position: static; }</style></noscript>
+${others("video-styles", "stone")}
+${closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn)}
+`;
+  return page({ path: "/resources/video-styles", title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, "/resources/video-styles"]], main });
 }
 
 /* ---------- App ---------- */
@@ -218,20 +268,22 @@ ${S.packages.map((p) => pickCard(p, "social-pick", `            <p class="packag
             ${inclusions(p.inclusions)}
             <a class="button ${p.popular ? "button--gold" : "button--outline"} package__cta" data-pkg="${p.id}" href="${S.consult_url}" ${EXT} aria-label="Get started with ${esc(p.name)}">Get started</a>`)).join("\n")}
       </ul>
-      <p class="guide-note">Every package has a one-time ${S.onboarding_fee} onboarding fee. It covers your brand audit, account setup and portal setup.</p>`;
+      <p class="guide-note">Every package has a one-time ${S.onboarding_fee} onboarding fee. It covers your brand audit, account setup and portal setup.</p>
+      <details class="more-detail"><summary><span id="compare-title">Compare every feature</span>${CHEV}</summary>
+${compare("compare", S.packages, S.comparison, "accelerate")}
+      </details>`;
   const extra = `      <ul class="price-list">
 ${S.extra_video.map(([n, d, p]) => `        <li><div><h3>${esc(n)}</h3><p>${esc(d)}</p></div><strong>${esc(p)}</strong></li>`).join("\n")}
       </ul>`;
   return guidePage("social-media-packages", {
     lead: "We plan, create and post for your real estate brand each week. You review and approve everything in a private client portal.",
-    nav: [["Packages", "#packages"], ["Compare", "#compare"], ["Extra video", "#extra-video"], ["How it works", "#how"], ["Questions", "#questions"]],
+    nav: [["Packages", "#packages"], ["Extra video", "#extra-video"], ["How it works", "#how"], ["Questions", "#questions"]],
     body: section("packages", "stone", "Choose a package", cards)
-      + section("compare", "white", "Compare packages", compare("compare", S.packages, S.comparison, "accelerate"))
-      + section("extra-video", "stone", "Extra video", extra, "Add these to any social media package.")
-      + section("how", "white", "How it works", steps(S.steps))
-      + section("questions", "stone", "Common questions", faq(S.faqs.map(([q, a]) => ({ q, a })))),
+      + section("extra-video", "white", "Extra video", extra, "Add these to any social media package.")
+      + section("how", "stone", "How it works", steps(S.steps))
+      + section("questions", "white", "Common questions", faq(S.faqs.map(([q, a]) => ({ q, a })))),
     close: closing("Not sure which one fits?", "Talk it through with us.", consultBtn, `<a class="button button--outline" href="${S.onboarding_url}" ${EXT}>Start onboarding</a>`),
-    lastTone: "stone",
+    lastTone: "white",
   });
 }
 
@@ -316,7 +368,7 @@ function searchIndex() {
   let [n, p] = G("video-styles");
   D.guides.forEach((g) => add("Guide", g.title, g.summary, `/resources/${g.id}/`, g.h1));
   D.answers.forEach((a, i) => add("Quick answer", a.q, a.a, a.link ? a.link[1] : `#answer-${i + 1}`, "delivery turnaround how long"));
-  D.video_styles.styles.forEach((s) => add(n, s.name, `${s.price} ${s.unit}. ${s.best_for_short}.`, `${p}#${s.id}`, `video price cost ${s.best_for.join(" ")} ${s.inclusions.join(" ")}`));
+  D.video_styles.styles.forEach((s) => add(n, s.name, `${s.price} ${s.unit}. ${s.line}.`, `${p}#${s.id}`, `video price cost ${s.best_for.join(" ")} ${s.inclusions.join(" ")}`));
   [n, p] = G("app");
   D.app.steps.forEach((s) => add(n, s.title, [...(s.body || []), ...(s.list || [])].join(" ").replace(/<[^>]+>/g, ""), `${p}#${s.id}`, `app phone iphone android mobile ${s.id === "sign-in" ? "login log in" : ""} ${s.short}`));
   [n, p] = G("social-media-packages");
@@ -333,6 +385,11 @@ function searchIndex() {
 }
 function hub() {
   const thumb = (g) => g.photo ? `<!-- @photo ${g.photo} ratio-3x2 -->\n<!-- /@photo -->` : `<div class="media ratio-3x2"><img src="${g.photo_src}" width="1200" height="652" alt="${esc(g.photo_alt)}" loading="lazy" decoding="async"></div>`;
+  const card = (g) => `        <li class="guide-card">
+          <div class="guide-card__media">${thumb(g)}</div>
+          <h3><a href="/resources/${g.id}/">${esc(g.title)}</a></h3>
+          <p>${esc(g.summary)}</p>
+        </li>`;
   const main = `
   <div class="guide-hero guide-hero--hub">
     <div class="container">
@@ -357,33 +414,29 @@ ${searchIndex().map((r) => `        <li hidden data-t="${esc(r.t.toLowerCase())}
   <div data-hub>
   <section class="section section--stone" id="guides" aria-labelledby="guides-title">
     <div class="container">
-      <h2 id="guides-title">Guides</h2>
+      <h2 id="guides-title">Services and prices</h2>
       <ul class="guides">
-${D.guides.map((g) => `        <li class="guide-row">
-          <div class="guide-row__media">${thumb(g)}</div>
-          <div class="guide-row__text">
-            <h3><a href="/resources/${g.id}/">${esc(g.title)}</a></h3>
-            <p>${esc(g.summary)}</p>
-          </div>
-          <ul class="guide-row__links" aria-label="Go straight to a part of ${esc(g.title)}">
-${g.links.map(([t, h]) => `            <li><a href="/resources/${g.id}/${h}">${esc(t)}</a></li>`).join("\n")}
-          </ul>
-        </li>`).join("\n")}
+${D.guides.filter((g) => g.id !== "app").map(card).join("\n")}
       </ul>
     </div>
   </section>
-  <section class="section section--white" id="answers" aria-labelledby="answers-title">
+  <section class="section section--white" id="working" aria-labelledby="working-title">
+    <div class="container">
+      <h2 id="working-title">Working with us</h2>
+      <div class="hub-split">
+        <ul class="guides guides--one">
+${card(guide("app"))}
+        </ul>
+        <ul class="areas areas--stack">
+${D.more.map(([t, h]) => `          <li><a href="${h}">${esc(t)} ${ARROW}</a></li>`).join("\n")}
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section section--stone" id="answers" aria-labelledby="answers-title">
     <div class="container">
       <h2 id="answers-title">Quick answers</h2>
 ${faq(D.answers).replace(/<li><details>/g, (() => { let i = 0; return () => `<li id="answer-${++i}"><details>`; })())}
-    </div>
-  </section>
-  <section class="section section--stone" aria-labelledby="more-title">
-    <div class="container">
-      <h2 id="more-title">More from DHM</h2>
-      <ul class="areas">
-${D.more.map(([t, h]) => `        <li><a href="${h}">${esc(t)} ${ARROW}</a></li>`).join("\n")}
-      </ul>
     </div>
   </section>
   </div>

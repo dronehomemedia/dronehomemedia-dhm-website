@@ -7,30 +7,8 @@
       "h1": "Video styles and prices",
       "photo": "coastline-aerial",
       "pdf": null,
-      "summary": "Watch samples of all nine styles, with prices and what each one includes.",
-      "meta": "Watch samples of nine real estate video styles, from reels to full property tours. Prices, inclusions and what each is best for.",
-      "links": [
-        [
-          "Compare prices",
-          "#compare"
-        ],
-        [
-          "Reels",
-          "#reels"
-        ],
-        [
-          "Walkthrough",
-          "#walkthrough"
-        ],
-        [
-          "Drone",
-          "#drone"
-        ],
-        [
-          "Platinum",
-          "#platinum"
-        ]
-      ]
+      "summary": "Watch samples and see prices for all nine.",
+      "meta": "Watch samples of nine real estate video styles, from reels to full property tours. Prices, inclusions and what each is best for."
     },
     {
       "id": "app",
@@ -39,26 +17,8 @@
       "photo_src": "/assets/resources/app/app-store.webp",
       "photo_alt": "Hands holding a phone with the Drone Home Media app in the App Store",
       "pdf": null,
-      "summary": "Get your listing media on your phone, and place orders from anywhere.",
-      "meta": "Sign in to the Drone Home Media app, find your orders, download photos and video to your phone, and place a new order.",
-      "links": [
-        [
-          "Sign in",
-          "#sign-in"
-        ],
-        [
-          "Download everything",
-          "#download-all"
-        ],
-        [
-          "Download a few photos",
-          "#download-some"
-        ],
-        [
-          "Place an order",
-          "#place-order"
-        ]
-      ]
+      "summary": "Download your media and place orders from your phone.",
+      "meta": "Sign in to the Drone Home Media app, find your orders, download photos and video to your phone, and place a new order."
     },
     {
       "id": "social-media-packages",
@@ -66,26 +26,8 @@
       "h1": "Social media packages",
       "photo": "brand-team-meeting",
       "pdf": null,
-      "summary": "Three monthly plans where we plan, create and post for you.",
-      "meta": "Compare Build, Accelerate and Accelerate Plus: monthly social media management for real estate agents, with prices and add-on video.",
-      "links": [
-        [
-          "Packages",
-          "#packages"
-        ],
-        [
-          "Compare",
-          "#compare"
-        ],
-        [
-          "Extra video",
-          "#extra-video"
-        ],
-        [
-          "Questions",
-          "#questions"
-        ]
-      ]
+      "summary": "We plan, create and post for you every month.",
+      "meta": "Compare Build, Accelerate and Accelerate Plus: monthly social media management for real estate agents, with prices and add-on video."
     },
     {
       "id": "video-credits",
@@ -93,41 +35,17 @@
       "h1": "Monthly video credit plans",
       "photo": "brand-interview-set",
       "pdf": null,
-      "summary": "Monthly credits for agents who book video often, with a calculator.",
-      "meta": "Compare monthly video credit plans, see what each video costs in credits, and work out which plan covers what you need.",
-      "links": [
-        [
-          "Plans",
-          "#plans"
-        ],
-        [
-          "Credit calculator",
-          "#calculator"
-        ],
-        [
-          "How credits work",
-          "#rules"
-        ]
-      ]
+      "summary": "Book video often? Compare monthly plans.",
+      "meta": "Compare monthly video credit plans, see what each video costs in credits, and work out which plan covers what you need."
     },
     {
       "id": "listing-concierge",
-      "title": "Listing Concierge guide",
+      "title": "Listing Concierge",
       "h1": "Listing Concierge and DHM",
       "photo": "colonial-twilight",
       "pdf": null,
-      "summary": "For Coldwell Banker agents: find the right package and see your total cost.",
-      "meta": "For Coldwell Banker agents: compare Listing Concierge packages with DHM photography and video, and see your out-of-pocket total.",
-      "links": [
-        [
-          "Find your package",
-          "#match"
-        ],
-        [
-          "Compare all five",
-          "#compare"
-        ]
-      ]
+      "summary": "For Coldwell Banker agents: see your total cost.",
+      "meta": "For Coldwell Banker agents: compare Listing Concierge packages with DHM photography and video, and see your out-of-pocket total."
     }
   ],
   "answers": [
@@ -164,16 +82,8 @@
       "q": "Which video should I choose for a listing?",
       "a": "Reels are made for social. The Standard Walkthrough suits the MLS. Platinum Video covers both from one shoot.",
       "link": [
-        "Compare video styles",
-        "/resources/video-styles/#compare"
-      ]
-    },
-    {
-      "q": "What is a video credit worth?",
-      "a": "Each credit is worth $175 of video. Credits come off your balance when you schedule the shoot.",
-      "link": [
-        "Open the credit calculator",
-        "/resources/video-credits/#calculator"
+        "See video styles",
+        "/resources/video-styles/"
       ]
     }
   ],
@@ -192,176 +102,13 @@
     ]
   ],
   "video_styles": {
-    "categories": [
-      [
-        "listing",
-        "Listing videos"
-      ],
-      [
-        "agent",
-        "Agent and brand videos"
-      ],
-      [
-        "community",
-        "Community videos"
-      ]
-    ],
     "styles": [
       {
-        "id": "reels",
-        "category": "listing",
-        "name": "Reels",
-        "price": "$200",
-        "unit": "for 2 reels",
-        "description": "Short vertical videos for Instagram and TikTok. Visual-only reels that show off the property.",
-        "best_for_short": "Social posts",
-        "best_for": [
-          "Instagram Reels",
-          "TikTok",
-          "Facebook Stories"
-        ],
-        "inclusions": [
-          "Vertical 9:16 format optimized for social",
-          "Professional color grading and transitions",
-          "Music and text overlays",
-          "Trending audio integration available",
-          "15–20 second runtime",
-          "24–48 hour turnaround"
-        ],
-        "videos": [
-          {
-            "title": "Reel Style 1",
-            "src": "https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/APqUv54KQGSYJtkhT6-HH6w/211-condor-st-unit-72.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&st=wu2c8wz5&dl=1",
-            "poster": "211-condor-st-unit-72",
-            "shape": "portrait"
-          },
-          {
-            "title": "Reel Style 2",
-            "src": "https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/AKNDYORCH9NFPVdB-B-b_zk/video-1-10-higgins-st-newton-ma-02466.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&st=17crcp3b&dl=1",
-            "poster": "video-1-10-higgins-st-newton-ma-02466",
-            "shape": "portrait"
-          }
-        ]
-      },
-      {
-        "id": "premium-reels",
-        "category": "listing",
-        "name": "Premium Reels",
-        "price": "$350",
-        "unit": "per reel",
-        "description": "Everything in our standard Reels, plus a speaking segment where you present the listing on camera.",
-        "best_for_short": "Social posts with you on camera",
-        "best_for": [
-          "Instagram Reels",
-          "TikTok",
-          "Agent Branding"
-        ],
-        "inclusions": [
-          "Vertical 9:16 format optimized for social",
-          "Professional color grading and transitions",
-          "On-camera speaking segment",
-          "Custom music and sound design",
-          "Branded text overlays and call-to-action",
-          "15–20 second runtime",
-          "1 reel per booking"
-        ],
-        "videos": [
-          {
-            "title": "Premium Reel Example 1",
-            "src": "https://www.dropbox.com/scl/fi/50c0f1a3cus3842qbhnxt/reel-1.mp4?rlkey=kcz8y65kutglnco2dcb402pxy&st=qkf5va0d&dl=1",
-            "poster": "reel-1",
-            "shape": "portrait"
-          },
-          {
-            "title": "Premium Reel Example 2",
-            "src": "https://videostyles.dronehomemedia.com/videos/premium-reel-example-2.mp4",
-            "poster": "reel-2",
-            "shape": "portrait"
-          }
-        ]
-      },
-      {
-        "id": "walkthrough",
-        "category": "listing",
-        "name": "Standard Walkthrough",
-        "price": "$350",
-        "unit": "per video",
-        "description": "An interior walkthrough that guides viewers through every room, with smooth gimbal movement and steady pacing.",
-        "best_for_short": "MLS and YouTube",
-        "best_for": [
-          "MLS Listings",
-          "YouTube",
-          "Website Embeds"
-        ],
-        "inclusions": [
-          "16:9 landscape format",
-          "Gimbal-stabilized smooth movement",
-          "Ground-level footage only — no drone",
-          "Background music and title cards",
-          "1–2 minute runtime",
-          "Branded intro and outro"
-        ],
-        "videos": [
-          {
-            "title": "Walkthrough Example 1",
-            "src": "https://www.dropbox.com/scl/fi/zxw4767uqb5oiz2z0j6r3/183-Kings-Grant-Rd.mp4?rlkey=k36thoz3enlm6jgvxu2pwncdf&st=0u72qwg0&dl=1",
-            "poster": "183-kings-grant-rd",
-            "shape": "portrait"
-          },
-          {
-            "title": "Walkthrough Example 2",
-            "src": "https://www.dropbox.com/scl/fi/olk57mqo4auz7c8biqxkj/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.mp4?rlkey=nvju4mma32nlzzzj9vn95gk72&st=04o5ngip&dl=1",
-            "poster": "video-1-7-wainwright-rd-unit-72-winchester-ma-01890",
-            "shape": "landscape"
-          }
-        ]
-      },
-      {
-        "id": "drone",
-        "category": "listing",
-        "name": "Standard Drone Video",
-        "price": "$350",
-        "unit": "per video",
-        "description": "Aerial footage of the property and its neighborhood. Shows lot size, curb appeal and what's nearby.",
-        "best_for_short": "Large, waterfront and luxury properties",
-        "best_for": [
-          "Large Properties",
-          "Waterfront",
-          "Luxury Listings"
-        ],
-        "inclusions": [
-          "4K aerial footage",
-          "FAA Part 107 certified pilot",
-          "Orbit and reveal shots",
-          "Aerial footage only — no interior video",
-          "Option to edit in interior photography",
-          "Professional color grading",
-          "Music and property details overlay",
-          "30–60 second runtime"
-        ],
-        "videos": [
-          {
-            "title": "Drone Example 1",
-            "src": "https://www.dropbox.com/scl/fi/00i9qwqxa6oq5r2weyvl0/Video-1-68-Abrams-Hill-Rd-Duxbury-MA-02332.mp4?rlkey=ossr3ocrx69on046z00fyos5l&st=s18bq9ya&dl=1",
-            "poster": "video-1-68-abrams-hill-rd-duxbury-ma-02332",
-            "shape": "landscape"
-          },
-          {
-            "title": "Drone Example 2",
-            "src": "https://www.dropbox.com/scl/fi/8tv1l6xdekhofhan3jzv4/53-folly-point-rd.mp4?rlkey=0965xsac3kufud2eytlh9s82n&st=7y59ta78&dl=1",
-            "poster": "53-folly-point-rd",
-            "shape": "landscape"
-          }
-        ]
-      },
-      {
         "id": "platinum",
-        "category": "listing",
         "name": "Platinum Video",
         "price": "$700",
         "unit": "per package",
         "description": "A full cinematic property tour and two Instagram reels, all from a single shoot.",
-        "best_for_short": "MLS and social from one shoot",
         "best_for": [
           "Premium Listings",
           "Open Houses",
@@ -395,16 +142,182 @@
             "poster": "three-stack-reel-1",
             "shape": "portrait"
           }
-        ]
+        ],
+        "goals": [
+          "listing",
+          "social"
+        ],
+        "line": "A full tour plus two reels, from one shoot",
+        "cover": "13-beech-hill-rd-branded"
+      },
+      {
+        "id": "reels",
+        "name": "Reels",
+        "price": "$200",
+        "unit": "for 2 reels",
+        "description": "Short vertical videos for Instagram and TikTok. Visual-only reels that show off the property.",
+        "best_for": [
+          "Instagram Reels",
+          "TikTok",
+          "Facebook Stories"
+        ],
+        "inclusions": [
+          "Vertical 9:16 format optimized for social",
+          "Professional color grading and transitions",
+          "Music and text overlays",
+          "Trending audio integration available",
+          "15–20 second runtime",
+          "24–48 hour turnaround"
+        ],
+        "videos": [
+          {
+            "title": "Reel Style 1",
+            "src": "https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/APqUv54KQGSYJtkhT6-HH6w/211-condor-st-unit-72.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&st=wu2c8wz5&dl=1",
+            "poster": "211-condor-st-unit-72",
+            "shape": "portrait"
+          },
+          {
+            "title": "Reel Style 2",
+            "src": "https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/AKNDYORCH9NFPVdB-B-b_zk/video-1-10-higgins-st-newton-ma-02466.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&st=17crcp3b&dl=1",
+            "poster": "video-1-10-higgins-st-newton-ma-02466",
+            "shape": "portrait"
+          }
+        ],
+        "goals": [
+          "listing",
+          "social"
+        ],
+        "line": "Quick vertical clips of the property",
+        "cover": "211-condor-st-unit-72"
+      },
+      {
+        "id": "premium-reels",
+        "name": "Premium Reels",
+        "price": "$350",
+        "unit": "per reel",
+        "description": "Everything in our standard Reels, plus a speaking segment where you present the listing on camera.",
+        "best_for": [
+          "Instagram Reels",
+          "TikTok",
+          "Agent Branding"
+        ],
+        "inclusions": [
+          "Vertical 9:16 format optimized for social",
+          "Professional color grading and transitions",
+          "On-camera speaking segment",
+          "Custom music and sound design",
+          "Branded text overlays and call-to-action",
+          "15–20 second runtime",
+          "1 reel per booking"
+        ],
+        "videos": [
+          {
+            "title": "Premium Reel Example 1",
+            "src": "https://www.dropbox.com/scl/fi/50c0f1a3cus3842qbhnxt/reel-1.mp4?rlkey=kcz8y65kutglnco2dcb402pxy&st=qkf5va0d&dl=1",
+            "poster": "reel-1",
+            "shape": "portrait"
+          },
+          {
+            "title": "Premium Reel Example 2",
+            "src": "https://videostyles.dronehomemedia.com/videos/premium-reel-example-2.mp4",
+            "poster": "reel-2",
+            "shape": "portrait"
+          }
+        ],
+        "goals": [
+          "listing",
+          "social",
+          "brand"
+        ],
+        "line": "A reel with you presenting the listing",
+        "cover": "reel-2"
+      },
+      {
+        "id": "walkthrough",
+        "name": "Standard Walkthrough",
+        "price": "$350",
+        "unit": "per video",
+        "description": "An interior walkthrough that guides viewers through every room, with smooth gimbal movement and steady pacing.",
+        "best_for": [
+          "MLS Listings",
+          "YouTube",
+          "Website Embeds"
+        ],
+        "inclusions": [
+          "16:9 landscape format",
+          "Gimbal-stabilized smooth movement",
+          "Ground-level footage only — no drone",
+          "Background music and title cards",
+          "1–2 minute runtime",
+          "Branded intro and outro"
+        ],
+        "videos": [
+          {
+            "title": "Walkthrough Example 1",
+            "src": "https://www.dropbox.com/scl/fi/zxw4767uqb5oiz2z0j6r3/183-Kings-Grant-Rd.mp4?rlkey=k36thoz3enlm6jgvxu2pwncdf&st=0u72qwg0&dl=1",
+            "poster": "183-kings-grant-rd",
+            "shape": "portrait"
+          },
+          {
+            "title": "Walkthrough Example 2",
+            "src": "https://www.dropbox.com/scl/fi/olk57mqo4auz7c8biqxkj/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.mp4?rlkey=nvju4mma32nlzzzj9vn95gk72&st=04o5ngip&dl=1",
+            "poster": "video-1-7-wainwright-rd-unit-72-winchester-ma-01890",
+            "shape": "landscape"
+          }
+        ],
+        "goals": [
+          "listing"
+        ],
+        "line": "A room-by-room tour of the interior",
+        "cover": "183-kings-grant-rd"
+      },
+      {
+        "id": "drone",
+        "name": "Standard Drone Video",
+        "price": "$350",
+        "unit": "per video",
+        "description": "Aerial footage of the property and its neighborhood. Shows lot size, curb appeal and what's nearby.",
+        "best_for": [
+          "Large Properties",
+          "Waterfront",
+          "Luxury Listings"
+        ],
+        "inclusions": [
+          "4K aerial footage",
+          "FAA Part 107 certified pilot",
+          "Orbit and reveal shots",
+          "Aerial footage only — no interior video",
+          "Option to edit in interior photography",
+          "Professional color grading",
+          "Music and property details overlay",
+          "30–60 second runtime"
+        ],
+        "videos": [
+          {
+            "title": "Drone Example 1",
+            "src": "https://www.dropbox.com/scl/fi/00i9qwqxa6oq5r2weyvl0/Video-1-68-Abrams-Hill-Rd-Duxbury-MA-02332.mp4?rlkey=ossr3ocrx69on046z00fyos5l&st=s18bq9ya&dl=1",
+            "poster": "video-1-68-abrams-hill-rd-duxbury-ma-02332",
+            "shape": "landscape"
+          },
+          {
+            "title": "Drone Example 2",
+            "src": "https://www.dropbox.com/scl/fi/8tv1l6xdekhofhan3jzv4/53-folly-point-rd.mp4?rlkey=0965xsac3kufud2eytlh9s82n&st=7y59ta78&dl=1",
+            "poster": "53-folly-point-rd",
+            "shape": "landscape"
+          }
+        ],
+        "goals": [
+          "listing"
+        ],
+        "line": "The property and neighborhood from above",
+        "cover": "53-folly-point-rd"
       },
       {
         "id": "agent-branding",
-        "category": "agent",
         "name": "Agent Branding Videos",
         "price": "$500–$700",
         "unit": "per video",
         "description": "Videos that build your personal brand: a market update, an “about me” intro or a testimonial highlight.",
-        "best_for_short": "Market updates and testimonials",
         "best_for": [
           "Personal Branding",
           "Market Updates",
@@ -432,16 +345,19 @@
             "poster": "rra-christmas-2025",
             "shape": "portrait"
           }
-        ]
+        ],
+        "goals": [
+          "brand"
+        ],
+        "line": "Market updates, intros and testimonials",
+        "cover": "rra-christmas-2025"
       },
       {
         "id": "brand-kit",
-        "category": "agent",
         "name": "Platinum Brand Kit",
         "price": "$700",
         "unit": "per package",
         "description": "Three produced videos that introduce you and give you a set of content to use on every platform.",
-        "best_for_short": "Agent launch or rebrand",
         "best_for": [
           "Full Rebrand",
           "Agent Launch",
@@ -475,16 +391,20 @@
             "poster": "sold",
             "shape": "portrait"
           }
-        ]
+        ],
+        "goals": [
+          "brand",
+          "social"
+        ],
+        "line": "Three videos to launch or refresh your brand",
+        "cover": "just-listed"
       },
       {
         "id": "premium-agent",
-        "category": "agent",
         "name": "Premium Agent Video",
         "price": "$1,500+",
         "unit": "per package",
         "description": "A cinematic, story-driven video about who you are, what you stand for and why clients trust you.",
-        "best_for_short": "Website hero and signature branding",
         "best_for": [
           "Signature Branding",
           "Website Hero",
@@ -511,16 +431,19 @@
             "poster": "to-paint-a-house",
             "shape": "landscape"
           }
-        ]
+        ],
+        "goals": [
+          "brand"
+        ],
+        "line": "Your story, told like a short film",
+        "cover": "above-and-beyond"
       },
       {
         "id": "town",
-        "category": "community",
         "name": "Town Video",
         "price": "$900+",
         "unit": "per video",
         "description": "The community, not just the listing: local shops, parks, restaurants and neighborhoods, with you as the local expert.",
-        "best_for_short": "Community marketing",
         "best_for": [
           "Community Marketing",
           "Area Expertise",
@@ -547,7 +470,13 @@
             "poster": "quincy-town-video",
             "shape": "landscape"
           }
-        ]
+        ],
+        "goals": [
+          "town",
+          "social"
+        ],
+        "line": "Local shops, parks and places you know",
+        "cover": "quincy-town-video"
       }
     ],
     "steps": [
@@ -566,6 +495,28 @@
       [
         "Get your video",
         "Your finished, branded files arrive ready to post."
+      ]
+    ],
+    "goals": [
+      [
+        "all",
+        "See everything"
+      ],
+      [
+        "listing",
+        "Market a listing"
+      ],
+      [
+        "social",
+        "Post on social"
+      ],
+      [
+        "brand",
+        "Build my brand"
+      ],
+      [
+        "town",
+        "Show off a town"
       ]
     ]
   },
