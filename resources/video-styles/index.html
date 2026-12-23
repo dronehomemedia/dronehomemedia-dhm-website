@@ -98,13 +98,13 @@
 <!-- /@partial -->
 <main id="main">
 
-  <section class="hero-split hero-split--guide section--white" aria-labelledby="hero-title">
-    <div class="container hero-split__grid">
+  <div class="guide-hero guide-hero--media">
+    <div class="container">
       <div>
         <a class="guide-hero__back" href="/resources/">Resources</a>
-        <h1 id="hero-title">Video styles and prices</h1>
-        <p class="lead">Nine ways to put a listing, or yourself, on film. Pick a goal, then tap a style to watch it.</p>
-      <a class="button button--outline guide-hero__pdf" href="/assets/resources/pdf/dhm-video-styles.pdf" download>Download PDF</a>
+        <h1>Video styles and prices</h1>
+        <p class="lead">Nine ways to put a listing, or yourself, on film.</p>
+        <a class="button button--outline guide-hero__pdf" href="/assets/resources/pdf/dhm-video-styles.pdf" download>Download PDF</a>
       </div>
       <div class="media ratio-16x9">
         <picture>
@@ -119,10 +119,21 @@
         </button>
       </div>
     </div>
-  </section>
-  <section class="section section--stone" id="styles" aria-labelledby="styles-title">
+  </div>
+  <nav class="guide-nav" aria-label="On this page" data-guide-nav>
     <div class="container">
-      <h2 id="styles-title">I want to…</h2>
+      <ul class="guide-nav__list">
+        <li><a href="#styles">Styles</a></li>
+        <li><a href="#how">How it works</a></li>
+      </ul>
+    </div>
+  </nav>
+  <section class="section section--stone guide-section" id="styles" aria-labelledby="styles-title">
+    <div class="container">
+      <div class="section-head">
+        <h2 id="styles-title">Styles</h2>
+        <p>Pick a goal, then tap a style to watch it.</p>
+      </div>
       <ul class="chips goals" aria-label="Filter video styles by goal">
         <li><button class="chip" type="button" data-goal="all" aria-pressed="true">See everything</button></li>
         <li><button class="chip" type="button" data-goal="listing" aria-pressed="false">Market a listing</button></li>
@@ -209,7 +220,9 @@
   </section>
   <section class="section section--white guide-section" id="how" aria-labelledby="how-title">
     <div class="container">
-      <h2 id="how-title">How it works</h2>
+      <div class="section-head">
+        <h2 id="how-title">How it works</h2>
+      </div>
       <ol class="steps steps--4">
         <li><h3>Choose your style</h3><p>Pick what fits the listing and your marketing.</p></li>
         <li><h3>Book your shoot</h3><p>Choose a date and send us the property details.</p></li>
@@ -428,16 +441,17 @@
     </div>
   </dialog>
   <noscript><style>.sheet { display: block; position: static; }</style></noscript>
-
   <section class="section section--stone guide-section" id="other-guides" aria-labelledby="other-guides-title">
     <div class="container">
-      <h2 id="other-guides-title">Other guides</h2>
+      <div class="section-head">
+        <h2 id="other-guides-title">Other guides</h2>
+      </div>
       <ul class="areas">
-        <li><a href="/resources/app/">DHM app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/social-media-packages/">Social media packages <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/video-credits/">Video credit plans <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/listing-concierge/">Listing Concierge <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/home-preparation">Home prep guide <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
+        <li><a href="/resources/app/">DHM app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/working-with-drone-home-media">Working with DHM <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/frequently-asked-questions">FAQs <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>
         <li><a href="/resources/">All resources <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a></li>

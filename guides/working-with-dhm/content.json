@@ -1,0 +1,91 @@
+{
+  "guide": {
+    "id": "working-with-dhm",
+    "path": "/working-with-drone-home-media",
+    "title": "Working with DHM",
+    "h1": "Working with DHM",
+    "photo": "brand-team-kitchen",
+    "pdf": "/assets/resources/pdf/dhm-working-with-dhm.pdf",
+    "summary": "Booking, shoot day, delivery times and fees.",
+    "meta": "What to expect when you work with Drone Home Media: how to book, how long a shoot takes, when your media arrives, and our cancellation and weather policy."
+  },
+  "steps": [
+    [
+      "Book",
+      "Order online, in the DHM app or through your client portal. We confirm every order by email."
+    ],
+    [
+      "Prepare the home",
+      "Send your seller the home prep guide, so the home is ready when we arrive."
+    ],
+    [
+      "Shoot day",
+      "We photograph, film and measure the home in one visit."
+    ],
+    [
+      "Get your media",
+      "Photos, floor plans and Matterport arrive the next business day."
+    ]
+  ],
+  "shoot": [
+    [
+      "Photos and floor plans",
+      "One crew member. Photo-ready homes under 4,000 square feet",
+      "1.5 hours"
+    ],
+    [
+      "With Matterport or video",
+      "Two crew members, sometimes three for larger homes",
+      "2 hours"
+    ],
+    [
+      "Homes over 4,000 square feet",
+      "For photos and floor plans",
+      "2 hours"
+    ]
+  ],
+  "delivery": [
+    [
+      "Photos, floor plans and Matterport",
+      "Your property website too",
+      "Next business day"
+    ],
+    [
+      "Reels",
+      "Visual and premium reels",
+      "2–3 business days"
+    ],
+    [
+      "Other video",
+      "Complex edits and busy weeks can take longer",
+      "3–5 business days"
+    ]
+  ],
+  "fees": [
+    [
+      "Cancel or reschedule 24 hours ahead or more",
+      "No fee",
+      "Free"
+    ],
+    [
+      "Reschedule for bad weather",
+      "We can often shoot the interior that day and come back for the exterior",
+      "Free"
+    ],
+    [
+      "Reschedule within 24 hours",
+      "Charged to the agent",
+      "$50"
+    ],
+    [
+      "Cancel within 24 hours",
+      "Charged to the agent",
+      "$75"
+    ],
+    [
+      "We can't get in, or it's canceled once we arrive",
+      "Charged to the agent",
+      "50% of the shoot"
+    ]
+  ]
+}

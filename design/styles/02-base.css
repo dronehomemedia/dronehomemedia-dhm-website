@@ -1,0 +1,111 @@
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+
+html {
+  -webkit-text-size-adjust: 100%;
+  scroll-padding-top: var(--header-h);
+}
+
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--body);
+  font-family: var(--font-sans);
+  font-size: var(--fs-body);
+  font-weight: 400;
+  line-height: 1.6;
+  overflow-wrap: break-word;   /* rule 12: fix overflow at the source; never hide it on body */
+}
+h1, h2, h3, h4, p, li, figcaption, address, blockquote, dd { overflow-wrap: anywhere; }
+
+img, svg, video { display: block; max-width: 100%; }
+
+h1, h2, h3 {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 var(--s-16);
+}
+h1 { font-size: var(--fs-h1); }
+h2 { font-size: var(--fs-h2); }
+h3 { font-size: var(--fs-h3); }
+h4 {
+  font-family: var(--font-sans);
+  font-weight: 600;
+  font-size: var(--fs-h4);
+  line-height: 1.15;
+  color: var(--ink);
+  margin: 0 0 var(--s-8);
+}
+p { margin: 0 0 var(--s-16); max-width: 68ch; }
+ul, ol { margin: 0 0 var(--s-16); padding-left: var(--s-24); }
+.accent { font-style: italic; } /* one accent word per page, max */
+
+.lead { font-size: var(--fs-lead); line-height: 1.6; }
+.small, small { font-size: var(--fs-small); line-height: 1.4; }
+.eyebrow {
+  display: block;
+  font-family: var(--font-sans);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  line-height: 1.4;
+  color: var(--deep-gold);              /* Deep Gold on White/Stone */
+  margin: 0 0 var(--s-12);
+}
+
+/* Links */
+a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  text-decoration-thickness: 1px;
+}
+a:hover { text-decoration-thickness: 2px; }
+
+:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.skip-link {
+  position: absolute;
+  left: var(--s-16);
+  top: -100px;
+  z-index: 100;
+  background: var(--ink);
+  color: var(--white);
+  padding: var(--s-12) var(--s-16);
+  border-radius: var(--r-control);
+}
+.skip-link:focus { top: var(--s-16); outline-color: var(--white); }
+
+.visually-hidden {
+  position: absolute !important;
+  width: 1px; height: 1px;
+  padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0 0 0 0);
+  white-space: nowrap; border: 0;
+}
+
+/* ---------- Dark surfaces ---------- */
+.dark {
+  background: var(--charcoal);
+  color: var(--silver);
+}
+.dark--ink { background: var(--ink); }
+.dark h1, .dark h2, .dark h3, .dark h4 { color: var(--white); }
+.dark a { color: var(--white); }
+.dark :focus-visible { outline-color: var(--white); }
+.dark .eyebrow { color: var(--gold); }        /* Gold on solid Ink/Charcoal */
+.on-photo .eyebrow { color: var(--white); }   /* White over photos and video: gold cannot hold 4.5:1 over moving footage */
+
+/* Mist sections: Deep Gold is forbidden on Mist, so eyebrows use Body Text */
+.section--mist { background: var(--mist); }
+.section--mist .eyebrow { color: var(--body); }
+.section--white { background: var(--white); }
+.section--stone { background: var(--stone); }   /* off-white: the secondary surface (v1.7) */
+

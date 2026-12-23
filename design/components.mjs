@@ -1,0 +1,168 @@
+/*
+ * Drone Home Media — the building blocks every resource guide is made from.
+ * Change a block here and it changes on every guide. How the blocks look is set in design/styles/.
+ */
+import { readFileSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+
+export const root = join(dirname(fileURLToPath(import.meta.url)), "..");
+export const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
+export const hubContent = read("guides/hub/content.json");
+const order = hubContent.groups.flatMap((g) => g.guides);   // guides appear in this order everywhere
+export const contentOf = Object.fromEntries(order.map((id) => [id, read(`guides/${id}/content.json`)]));
+export const guides = order.map((id) => contentOf[id].guide);
+const booking = read("data/packages.json").booking_url;
+const SITE = "https://www.dronehomemedia.com";
+
+export const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+export const money = (n) => "$" + Number(n).toLocaleString("en-US");
+export const plural = (n, w) => `${n} ${w}${n === 1 ? "" : "s"}`;
+export const EXT = 'target="_blank" rel="noopener noreferrer"';
+export const CHECK = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg>';
+export const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg>';
+export const CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>';
+export const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
+export const gurl = (g) => g.path || `/resources/${g.id}/`;   // three guides keep the URLs they have on the current site
+export const guide = (id) => guides.find((g) => g.id === id);
+export const partial = (n) => `<!-- @partial ${n} -->\n<!-- /@partial -->`;
+
+/* ---------- Shared pieces ---------- */
+export function page({ path, title, meta, crumbs, main, ld: more = [], js = [] }) {
+  const url = `${SITE}${path}`;
+  const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) };
+  return `<!DOCTYPE html>
+<html lang="en">
+<head>
+${partial("head")}
+<script src="/js/resources.js" defer></script>${js.map((f) => `\n<script src="${f}" defer></script>`).join("")}
+<title>${esc(title)}</title>
+<meta name="description" content="${esc(meta)}">
+<link rel="canonical" href="${url}">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Drone Home Media">
+<meta property="og:title" content="${esc(title)}">
+<meta property="og:description" content="${esc(meta)}">
+<meta property="og:url" content="${url}">
+<meta property="og:image" content="${SITE}/assets/photos/og-home-2025-1200x630.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Aerial view of a harbor town and its waterfront on the New England coast">
+<meta name="twitter:card" content="summary_large_image">
+<script type="application/ld+json">
+${JSON.stringify(ld)}
+</script>${more.map((x) => `\n<script type="application/ld+json">\n${JSON.stringify(x)}\n</script>`).join("")}
+</head>
+<body>
+${partial("header")}
+<main id="main">
+${main}
+</main>
+${partial("footer")}
+${partial("booking-bar")}
+</body>
+</html>
+`;
+}
+/* The one section header: a heading, then an optional line under it. Every section of every guide uses it. */
+export const sectionHead = (id, title, intro = "") => `<div class="section-head">
+        <h2 id="${id}-title">${esc(title)}</h2>${intro ? `\n        <p>${intro}</p>` : ""}
+      </div>`;
+export const section = ({ id, title, intro, body }, tone) => `
+  <section class="section section--${tone} guide-section" id="${id}" aria-labelledby="${id}-title">
+    <div class="container">
+      ${sectionHead(id, title, intro)}
+${body}
+    </div>
+  </section>`;
+/* Sections in order, with White and Stone taking turns */
+const flip = (tone) => (tone === "stone" ? "white" : "stone");
+export const sections = (list, tone = "stone") => list.map((s, i) => section(s, i % 2 ? flip(tone) : tone)).join("");
+
+/* The section menu builds itself from the section titles. menu: a shorter label (it must use the title's own words),
+   or false to leave a section out. Four labels fit a phone without swiping. */
+export function sectionMenu(list) {
+  const items = list.filter((s) => s.menu !== false).map((s) => [s.id, s.menu || s.title, s.title]);
+  if (items.length > 4) throw new Error(`section menu: ${items.length} labels, four is the most (${items.map((x) => x[1]).join(", ")})`);
+  for (const [, label, title] of items) if (!title.toLowerCase().includes(label.toLowerCase())) throw new Error(`section menu: "${label}" is not part of the heading "${title}"`);
+  return `
+  <nav class="guide-nav" aria-label="On this page" data-guide-nav>
+    <div class="container">
+      <ul class="guide-nav__list">
+${items.map(([id, label]) => `        <li><a href="#${id}">${esc(label)}</a></li>`).join("\n")}
+      </ul>
+    </div>
+  </nav>`;
+}
+
+export const closing = (eyebrow, heading, primary, secondary) => `
+  <section class="closing" aria-labelledby="close-title">
+    <div class="container">
+      <div class="section__intro section__intro--center">
+        <span class="eyebrow">${esc(eyebrow)}</span>
+        <h2 id="close-title">${esc(heading)}</h2>
+      </div>
+      <div class="button-row">
+        ${primary}
+        ${secondary}
+      </div>
+    </div>
+  </section>`;
+export const bookBtn = `<a class="button button--gold" data-book href="${booking}" ${EXT}>Book a shoot</a>`;
+export const callBtn = `<a class="button button--outline" data-phone href="tel:+16174106689">Call 617-410-6689</a>`;
+
+export const others = (id, tone) => section({ id: "other-guides", title: "Other guides", body: `      <ul class="areas">
+${guides.filter((g) => g.id !== id).map((g) => `        <li><a href="${gurl(g)}">${esc(g.title)} ${ARROW}</a></li>`).join("\n")}
+        <li><a href="/resources/">All resources ${ARROW}</a></li>
+      </ul>` }, tone);
+
+export const pdfBtn = (g) => g.pdf ? `\n        <a class="button button--outline guide-hero__pdf" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
+/* A whole guide: hero, section menu, sections, other guides, closing.
+   list: [{ id, title, intro, menu, body }]   tone: background of the first section   media: picture or video beside the title
+   top: a strip between the menu and the first section   after: anything that isn't a section (dialogs) */
+export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js }) {
+  const g = guide(id), path = g.path || `/resources/${id}`;
+  const main = `
+  <div class="guide-hero${media ? " guide-hero--media" : ""}">
+    <div class="container">
+      <div>
+        <a class="guide-hero__back" href="/resources/">Resources</a>
+        <h1>${esc(g.h1)}</h1>
+        <p class="lead">${lead}</p>${pdfBtn(g)}
+      </div>${media ? `\n${media}` : ""}
+    </div>
+  </div>${sectionMenu(list)}${top}${sections(list, tone)}
+${after}${others(id, list.length % 2 ? flip(tone) : tone)}
+${close}
+`;
+  return page({ path, title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js });
+}
+
+export const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`
+  : v === true ? `<td${attrs}><span class="compare__check">${CHECK}<span class="visually-hidden">Included</span></span></td>` : `<td${attrs}>${esc(v)}</td>`;
+export function compare(id, cols, rows, selected, first = "What you get") {
+  const a = (i) => ` data-pkg="${cols[i].id}"${cols[i].id === selected ? ' class="is-selected"' : ""}`;
+  return `      <div class="compare${cols.length > 3 ? " compare--wide" : ""}" tabindex="0" role="region" aria-labelledby="${id}-title">
+        <table>
+          <thead><tr><th scope="col">${first}</th>${cols.map((c, i) => `<th scope="col"${a(i)}>${esc(c.name)}</th>`).join("")}</tr></thead>
+          <tbody>
+${rows.map(([h, ...v]) => `            <tr><th scope="row">${esc(h)}</th>${v.map((x, i) => cell(x, a(i))).join("")}</tr>`).join("\n")}
+          </tbody>
+        </table>
+      </div>`;
+}
+export const steps = (items) => `      <ol class="steps steps--4">
+${items.map(([t, d]) => `        <li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("\n")}
+      </ol>`;
+export const faq = (items) => `      <ul class="faq">
+${items.map((f) => `        <li><details><summary><h3>${esc(f.q)}</h3>${CHEV}</summary><p>${esc(f.a)}${f.link ? ` <a href="${f.link[1]}">${esc(f.link[0])}</a>` : ""}</p></details></li>`).join("\n")}
+      </ul>`;
+export const pickCard = (p, name, body) => `        <li class="package${p.popular ? " is-selected" : ""}" data-pkg="${p.id}">
+          <input class="package__select visually-hidden" type="radio" name="${name}" id="pick-${p.id}" value="${p.id}" aria-labelledby="pkg-name-${p.id}"${p.popular ? " checked" : ""}>
+          <div class="package__body">
+            <div class="package__marker">${p.popular ? '<span class="eyebrow">Most popular</span>' : ""}</div>
+            <h3 id="pkg-name-${p.id}">${esc(p.name)}</h3>
+${body}
+          </div>
+        </li>`;
+export const inclusions = (list) => `<ul class="package__list">${list.map((i) => `<li>${CHECK}<span>${esc(i)}</span></li>`).join("")}</ul>`;

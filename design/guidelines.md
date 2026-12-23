@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.18 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.19 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -307,22 +307,24 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 
 Reference pages for agents. They inform first and sell second, so the answer comes before anything decorative.
 
-- **Hub** (`/resources`): H1, one line and a search field · Services and prices (one photo card per guide: name and one line, the whole card is the link) · Working with us (home prep guide, app, Working with DHM and FAQs, same cards) · Quick answers (FAQ pattern) · Close A · Footer.
-- **Guide** (`/resources/<guide>`): link back to Resources · H1 and one line · jump links · the content · Other guides · Close A · Footer.
+- **Hub** (`/resources`): H1, one line and a search field · section menu · Services (one photo card per guide: name and one line, the whole card is the link) · Working with us (home prep guide, app, Working with DHM and FAQs, same cards) · Quick answers (FAQ pattern) · Close A · Footer.
+- **Guide** (`/resources/<guide>`): link back to Resources · H1 and one line · section menu · the content · Other guides · Close A · Footer.
 - **Few clicks:** each guide is one page with everything on it. No step-by-step pagers. Prices sit in the first section. Only repeated or secondary detail opens on request (FAQ answers, the full social package table, a video style's sheet).
 - **Text-led hero:** except for Video styles, these pages have no hero photo and no full-bleed image, so the content starts on the first screen.
-- **Section menu (v1.17):** plain text headings in a bar that stays under the header, never pills or anything that looks like a button. Muted text, Ink with a 2px Gold underline for the section on screen. Keep it to four short labels so the row fits a 375px phone without swiping. Pills are only for actions and filters.
+- **Section header (v1.19):** every section on every guide uses the same one: H2, left aligned, one to three plain words, then an optional one-line intro, then the same 32px gap (`--head-gap`) to the content. No eyebrow, no other size, no per-page spacing. Details belong in the intro, not the heading ("Shoot day" / "How long we'll be at the property."). The closing section keeps its centered pattern from 7A.
+- **Section menu (v1.17, v1.19):** on every guide and the hub, in the same place under the hero. It builds itself from the section headings, so labels and headings always match; a label may shorten a heading ("Orders" for "Find your orders") but not reword it. Plain text headings in a bar that stays under the header, never pills or anything that looks like a button. Muted text, Ink with a 2px Gold underline for the section on screen. Four labels at most, so the row fits a 375px phone without swiping. Pills are only for actions and filters.
+- **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
 - **Calculators:** choices on the left, a White summary card on the right (below on phones). The summary always says the result in words as well as numbers.
-- **Video styles page (v1.14):** hero split with the muted home reel (16:9) · "I want to…" goal chips over a gallery of nine 4:5 tiles · How it works · Other guides · Close A.
+- **Video styles page (v1.14):** hero with the muted home reel (16:9) beside the title · Styles: goal chips over a gallery of nine 4:5 tiles · How it works · Other guides · Close A.
   - **Tiles** show a still, name, one line and price. With a mouse, resting on a tile plays a muted preview. Choosing a goal fades the matching tiles in, as on Portfolio.
   - **Sheet:** a tile opens a full-screen White `<dialog>` with the playing video, a sample switcher, price, inclusions, "Book a shoot" and previous/next style. It opens only on request, has its own address (`/resources/video-styles#reels`), and closes with the button, Escape or the browser's Back.
   - Videos play whole, never cropped. Nothing loads until it is asked for.
 - **Existing URLs (v1.16):** the home prep guide, Working with DHM and FAQs are resource guides too, but stay at `/home-preparation`, `/working-with-drone-home-media` and `/frequently-asked-questions`.
-- **Home prep guide branding tool (v1.16, moved v1.18):** the last section, after the checklists. A short Stone strip under the hero ("Make it yours", outline button "Add your logo") jumps down to it. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
+- **Home prep guide branding tool (v1.16, moved v1.18):** the last section, after the checklists. A short Stone strip under the hero ("Make this guide yours.", outline button "Add your logo") jumps down to it. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
   - The agent's PDF and the unbranded one never mention DHM, including in the file details. Say "the photographer", not "our team", in that checklist.
   - The logo is handled in the browser and never uploaded (`js/brand-pdf.js`, with pdf-lib, loaded only when the form is used). Pale logos get an Ink block behind them.
-- **Data:** everything comes from `data/resources.json`, rendered by `scripts/build-resources.mjs`. Each guide has an outline "Download PDF" button in its hero. `scripts/build-pdfs.mjs` makes the PDFs from the same data (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
+- **Data:** each guide has its own folder, `guides/<guide>/`, with its words and prices, its page and its PDF, built from the shared blocks in `design/components.mjs` by `scripts/build-all.mjs` (v1.19). Each guide has an outline "Download PDF" button in its hero. `scripts/build-pdfs.mjs` makes the PDFs from the same content (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
 - **GA4 events:** `resource_search`, `video_goal`, `video_sample_play`, `prep_guide_download`, `package_select`.
 - **Until launch:** `scripts/export-resources.mjs` makes a standalone copy for its own Netlify site, hidden from search engines. Paths are the same on both, so nothing changes when it merges.
 
@@ -545,6 +547,8 @@ Every page and component is checked against these twenty laws. "On the site" say
 
 This document is a living guide.
 
+**One place for styles (v1.19):** fonts, colors, text sizes, button sizes, corners and spacing are set only in `design/styles/01-tokens.css`. Pages, PDFs and scripts read them from there; never write one of these values anywhere else.
+
 **Hard rule for the AI**:
 - If the user requests a design, spacing, color, typography, component or functional change for any reason, the AI must:
   1. Make the change on the site.
@@ -587,7 +591,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.18 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.19 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -632,6 +636,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.19** (2026-12-23): One section header and one section menu on every resource guide, with matching labels and the same spacing and title position (owner request, section 8b). All UI/UX rules and styles now live in `design/`, with every font, color, size and gap in `design/styles/01-tokens.css`; the PDFs and the logo tool read the same file. Each guide has its own folder in `guides/`. This document moved from `docs/` to `design/guidelines.md`.
 - **v1.18** (2026-12-23): On the home prep guide, the checklist now comes first and the branding tool last, with a short strip at the top that jumps to it (owner request, section 8b).
 - **v1.17** (2026-12-23): The section menu on resource guides is now plain text headings instead of pills, with at most four labels (owner request, section 8b).
 - **v1.16** (2026-12-23): The home prep guide, Working with DHM and FAQs joined the resource guides, at their existing URLs. Agents can put their own logo or name on the home prep guide PDF (section 8b).
@@ -667,4 +672,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.18 — Strict + Living Document. Use with every AI session.*
+*Version 1.19 — Strict + Living Document. Use with every AI session.*

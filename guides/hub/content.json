@@ -1,0 +1,65 @@
+{
+  "groups": [
+    {
+      "id": "guides",
+      "title": "Services",
+      "intro": "What we offer, with samples and prices.",
+      "guides": [
+        "video-styles",
+        "social-media-packages",
+        "video-credits",
+        "listing-concierge"
+      ]
+    },
+    {
+      "id": "working",
+      "title": "Working with us",
+      "intro": "How to prepare, order and get your media.",
+      "guides": [
+        "home-prep",
+        "app",
+        "working-with-dhm",
+        "faqs"
+      ]
+    }
+  ],
+  "answers": [
+    {
+      "q": "When will I get my media?",
+      "a": "Photos, floor plans and your property website arrive the next business day. Reels take 2–3 business days, and other video takes 3–5.",
+      "link": null
+    },
+    {
+      "q": "How do I get my photos onto my phone?",
+      "a": "Open the order in the DHM app and tap Download Media. Check off what you want, then tap Download Selected.",
+      "link": [
+        "See the steps",
+        "/resources/app/#download-all"
+      ]
+    },
+    {
+      "q": "Which email do I use to sign in to the app?",
+      "a": "The same email address DHM delivers your media to.",
+      "link": [
+        "See how to sign in",
+        "/resources/app/#sign-in"
+      ]
+    },
+    {
+      "q": "Is my shoot confirmed once I place an order?",
+      "a": "Not yet. Our scheduling team confirms every order placed in the app or portal, and emails you to confirm it.",
+      "link": [
+        "See how to place an order",
+        "/resources/app/#place-order"
+      ]
+    },
+    {
+      "q": "Which video should I choose for a listing?",
+      "a": "Reels are made for social. The Standard Walkthrough suits the MLS. Platinum Video covers both from one shoot.",
+      "link": [
+        "See video styles",
+        "/resources/video-styles/"
+      ]
+    }
+  ]
+}

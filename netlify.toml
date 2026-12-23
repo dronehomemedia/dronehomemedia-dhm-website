@@ -1,6 +1,6 @@
 [build]
   publish = "."
-  command = "node scripts/build-resources.mjs && node scripts/build.mjs"
+  command = "node scripts/build-all.mjs"
 
 [[headers]]
   for = "/assets/*"

@@ -1,0 +1,34 @@
+/* ---------- Forms (section 7) ---------- */
+.field { display: grid; gap: var(--s-8); margin-bottom: var(--s-24); }
+.field label, .label {
+  font-size: var(--fs-small);
+  font-weight: 600;
+  color: var(--ink);
+  line-height: 1.4;
+}
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select, textarea {
+  width: 100%;
+  min-height: var(--field-h);
+  padding: 0 var(--s-12);
+  background: var(--white);
+  color: var(--ink);
+  border: 1px solid var(--silver);
+  border-radius: var(--r-control);
+  font: 400 var(--fs-ui)/1.4 var(--font-sans);
+}
+input[type="text"], input[type="email"], input[type="tel"], input[type="date"], select { padding: 0 var(--s-24); }
+textarea { padding: var(--s-16) var(--s-24); min-height: 128px; resize: vertical; border-radius: var(--r-textarea); }
+/* Rule 11: keep the focus ring. The border darkens too, at the same 1px width so nothing shifts. */
+input:focus-visible, select:focus-visible, textarea:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 2px;
+  border-color: var(--ink);
+}
+.field--error input, .field--error select, .field--error textarea { border-color: var(--error); }
+.field__error { color: var(--error); font-size: var(--fs-small); line-height: 1.4; }
+.form-success { color: var(--success); display: flex; gap: var(--s-8); align-items: flex-start; }
+.honeypot { display: none; }
+@media (max-width: 639px) {
+  form .button { width: 100%; }
+}
+

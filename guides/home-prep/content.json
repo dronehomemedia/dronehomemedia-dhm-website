@@ -1,0 +1,97 @@
+{
+  "guide": {
+    "id": "home-prep",
+    "path": "/home-preparation",
+    "title": "Home prep guide",
+    "h1": "Home prep guide",
+    "photo": "living-room-leather-sofa",
+    "pdf": null,
+    "summary": "Add your logo or name and share it with sellers.",
+    "meta": "A room-by-room checklist to get a listing ready for photos, video or a twilight shoot. Add your logo or name and download it for your clients."
+  },
+  "intro": "Work through this list before the photographer arrives. A home that's staged and cleared photographs better and can help it sell faster.",
+  "sections": [
+    {
+      "id": "exterior",
+      "title": "Exterior",
+      "photo": "modern-farmhouse-pool",
+      "groups": [
+        [
+          "",
+          [
+            "Park vehicles away from the front of the house",
+            "Make sure no contractors are scheduled during the shoot",
+            "Mow the grass and clear debris from sidewalks and driveways",
+            "Power wash sidewalks and driveways if needed",
+            "Put garbage and recycling cans in the garage",
+            "Take down seasonal decorations",
+            "Clean up pet waste",
+            "Hide children's toys and pet items",
+            "Remove and store the pool cleaner, nets and chemical bottles",
+            "Make sure sprinklers won't run before or during the shoot",
+            "Roll up or store hoses",
+            "Arrange patio furniture neatly",
+            "Cover or clean the grill"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "interior",
+      "title": "Interior",
+      "photo": "living-room-leather-sofa",
+      "groups": [
+        [
+          "Every room",
+          [
+            "Check that all light bulbs work, and turn them on",
+            "Turn off all fans",
+            "Open blinds and pull back curtains",
+            "Hide pet items: bowls, kennels, beds and toys",
+            "Put pets in a separate room or the garage",
+            "Take down seasonal decorations"
+          ]
+        ],
+        [
+          "Kitchen",
+          [
+            "Take magnets and photos off the refrigerator",
+            "Hide garbage cans in the pantry or garage",
+            "Empty the sink and put away dish soap and cleaning supplies",
+            "Turn on lights above the sink and stove, and under and above cabinets",
+            "Clear the counters. Less is more"
+          ]
+        ],
+        [
+          "Bathrooms",
+          [
+            "Hide toiletries: shampoo, toothbrushes and soap",
+            "Hide robes, laundry, hampers, garbage cans and scales",
+            "Remove all rugs in the main bathroom",
+            "Clean the mirror"
+          ]
+        ]
+      ]
+    },
+    {
+      "id": "twilight",
+      "title": "Twilight",
+      "photo": "backyard-firepit-twilight",
+      "intro": "Only if a twilight shoot is booked.",
+      "groups": [
+        [
+          "",
+          [
+            "Park vehicles down the street or in the garage",
+            "Turn on all lights inside and out, including the pool and spa, but no flood lights",
+            "Lower the blinds and open them, and pull back curtains",
+            "Turn off all fans, inside and out",
+            "Put garbage and recycling cans in the garage",
+            "Turn on spa and water features",
+            "Light outdoor gas fire areas"
+          ]
+        ]
+      ]
+    }
+  ]
+}

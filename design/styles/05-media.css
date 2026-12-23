@@ -1,0 +1,48 @@
+/* ---------- TODO markers (concept phase only) ---------- */
+.todo {
+  display: inline;
+  font-family: var(--font-sans);
+  font-size: var(--fs-small);
+  font-weight: 600;
+  font-style: normal;
+  letter-spacing: 0;
+  text-transform: none;
+  line-height: 1.4;
+  color: var(--error);
+  background: var(--white);
+  border: 1px dashed var(--error);
+  border-radius: var(--r-card);
+  padding: 0 var(--s-4);
+}
+h1 .todo, h2 .todo, h3 .todo { font-size: inherit; font-family: var(--font-serif); font-weight: 400; }
+
+/* ---------- Media: fixed ratio boxes ---------- */
+.media {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--r-card);
+  background: var(--mist);
+}
+.media > img, .media > video, .media > picture img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+}
+.media > picture { display: block; width: 100%; height: 100%; }
+.ratio-3x2 { aspect-ratio: 3 / 2; }
+.ratio-16x9 { aspect-ratio: 16 / 9; }
+.ratio-4x5 { aspect-ratio: 4 / 5; }
+.ratio-1x1 { aspect-ratio: 1 / 1; }
+
+/* Placeholder until DHM photography arrives */
+.media--placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--mist);
+  border: 1px solid var(--silver);
+}
+.media--placeholder .todo { position: relative; z-index: 1; }
+.dark .media--placeholder { background: var(--graphite); border-color: var(--graphite); }
+
+.media--featured { outline: 2px solid var(--gold); outline-offset: 4px; } /* one per section */
+

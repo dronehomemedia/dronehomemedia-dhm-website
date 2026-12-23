@@ -1,0 +1,113 @@
+{
+  "guide": {
+    "id": "video-credits",
+    "title": "Video credit plans",
+    "h1": "Monthly video credit plans",
+    "photo": "brand-interview-set",
+    "pdf": "/assets/resources/pdf/dhm-video-credits.pdf",
+    "summary": "Book video often? Compare monthly plans.",
+    "meta": "Compare monthly video credit plans, see what each video costs in credits, and work out which plan covers what you need."
+  },
+  "value": 175,
+  "plans": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "price": 700,
+      "base": 4,
+      "bonus": 0
+    },
+    {
+      "id": "growth",
+      "name": "Growth",
+      "price": 1400,
+      "base": 8,
+      "bonus": 0.5,
+      "popular": true
+    },
+    {
+      "id": "pro",
+      "name": "Pro",
+      "price": 2100,
+      "base": 12,
+      "bonus": 1
+    },
+    {
+      "id": "elite",
+      "name": "Elite",
+      "price": 3500,
+      "base": 20,
+      "bonus": 2
+    }
+  ],
+  "services": [
+    [
+      "reels",
+      "Reels",
+      "2 visual reels",
+      1
+    ],
+    [
+      "premium-reel",
+      "Premium reel",
+      "1 reel with you speaking on camera",
+      2
+    ],
+    [
+      "walkthrough",
+      "Interior walkthrough",
+      "Full property interior",
+      2
+    ],
+    [
+      "drone",
+      "Drone video",
+      "Aerial property footage",
+      2
+    ],
+    [
+      "platinum-tour",
+      "Platinum property tour",
+      "Cinematic, full production",
+      4
+    ],
+    [
+      "branding",
+      "Personal branding shoot",
+      "Agent branding content",
+      3
+    ],
+    [
+      "brand-kit",
+      "Platinum brand kit",
+      "Coming Soon, Just Listed and Just Sold reels",
+      4
+    ],
+    [
+      "premium",
+      "Premium branding",
+      "Interview reels and a highlight video",
+      10
+    ],
+    [
+      "events",
+      "Events",
+      "Event coverage and highlight reels",
+      3.5
+    ]
+  ],
+  "rules": [
+    [
+      "Used when you book",
+      "Credits come off your balance when you schedule a video."
+    ],
+    [
+      "Tied to your account",
+      "Credits can't be shared with or transferred to someone else."
+    ],
+    [
+      "Beyond your plan",
+      "Extra video is billed at standard retail prices. You can also buy more credits for $175 each."
+    ]
+  ]
+}

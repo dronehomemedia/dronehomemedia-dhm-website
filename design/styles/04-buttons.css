@@ -1,0 +1,65 @@
+/* ---------- Buttons (section 6) ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s-8);
+  min-height: var(--btn-h);
+  padding: 0 var(--btn-pad);
+  border-radius: var(--r-control);
+  border: 1px solid transparent;
+  font-family: var(--font-sans);
+  font-size: var(--fs-button);
+  font-weight: 600;
+  line-height: 1.15;
+  text-decoration: none;
+  text-align: center;
+  white-space: nowrap;          /* rule 5: a button label never wraps */
+  cursor: pointer;
+  box-shadow: var(--light-top-white), var(--shadow-button);
+  transition: background-color var(--dur) var(--ease), color var(--dur) var(--ease), border-color var(--dur) var(--ease),
+              box-shadow var(--dur) var(--ease), transform var(--dur) var(--ease);
+}
+.button:hover { text-decoration: none; box-shadow: var(--light-top-white), var(--shadow-button-hover); transform: translateY(-1px); }
+.button:active { box-shadow: var(--light-top-white), var(--shadow-button); transform: none; }
+.button--lg { min-height: var(--btn-h-lg); }
+
+/* Primary — gold, ONE per screen, always the booking action, ink text */
+.button--gold { background-color: var(--gold); background-image: var(--sheen); color: var(--ink); box-shadow: var(--light-top-gold), var(--shadow-gold); }
+.button--gold:hover { background-color: var(--ink); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
+.button--gold:active { box-shadow: var(--light-top-gold), var(--shadow-gold); }
+.dark .button--gold, .on-photo .button--gold { color: var(--ink); }
+.dark .button--gold:hover, .on-photo .button--gold:hover { background: var(--white); color: var(--ink); }
+
+/* Secondary — ink */
+.button--ink { background-color: var(--ink); background-image: var(--sheen); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button); }
+.button--ink:hover { background-color: var(--graphite); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
+.dark .button--ink, .on-photo .button--ink { background: var(--white); color: var(--ink); }
+.dark .button--ink:hover, .on-photo .button--ink:hover { background: var(--mist); }
+
+/* Tertiary — outline */
+.button--outline { background: var(--white);   /* solid White so the lift reads on Stone */ color: var(--ink); border-color: var(--ink); }
+.button--outline:hover { background-color: var(--ink); background-image: var(--sheen); color: var(--white); box-shadow: var(--light-top-ink), var(--shadow-button-hover); }
+.dark .button--outline, .on-photo .button--outline { background: transparent; box-shadow: none; color: var(--white); border-color: var(--white); }
+.dark .button--outline:hover, .on-photo .button--outline:hover { background: var(--white); color: var(--ink); }
+
+.button-row { display: flex; flex-wrap: wrap; gap: var(--s-16); }
+
+@media (max-width: 639px) {
+  .button-row .button { width: 100%; }
+}
+
+/* Arrow link */
+.arrow-link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-8);
+  min-height: var(--tap);
+  font-weight: 600;
+  font-size: var(--fs-ui);
+  color: var(--ink);
+  text-decoration: none;
+}
+.arrow-link svg { width: 16px; height: 16px; }
+.arrow-link:hover, .arrow-link:focus-visible { text-decoration: underline; }
+

@@ -1,0 +1,87 @@
+/* Print styles for the guide PDFs. Fonts and colors come from 01-tokens.css; sizes here are in print points.
+   Not part of the website's stylesheet: scripts/build-pdfs.mjs loads this file. */
+*{box-sizing:border-box}
+body{margin:0;font:400 9.5pt/1.5 var(--font-sans);color:var(--body)}
+
+h1,h2{font-family:var(--font-serif);font-weight:400;line-height:1.2;color:var(--ink);margin:0 0 6pt}
+h1{font-size:25pt}
+h2{font-size:15pt}
+
+h3{font-size:10pt;font-weight:600;color:var(--ink);margin:0}
+p{margin:0 0 6pt}
+strong{font-weight:600;color:var(--ink)}
+a{color:var(--ink)}
+
+header{padding-bottom:14pt;margin-bottom:16pt;border-bottom:1pt solid var(--silver)}
+header img{height:27pt;display:block;margin-bottom:20pt}
+header p{font-size:11pt;margin:0;max-width:430pt}
+
+section{margin-bottom:20pt}
+.keep,.item,.card,tr,.prices li{break-inside:avoid}
+h2,h3{break-after:avoid}
+
+.price{font-size:15pt;font-weight:600;color:var(--ink);line-height:1.2}
+.price span{font-size:8.5pt;font-weight:400;color:var(--muted)}
+
+.eyebrow{font-size:8pt;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--deep-gold);margin-bottom:2pt}
+
+.ticks{margin:0;padding-left:12pt;font-size:8.5pt}
+ol{padding-left:14pt;margin:0 0 6pt}
+
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18pt 22pt;margin-bottom:22pt}
+.cols section{margin:0}
+
+.style{display:grid;grid-template-columns:66pt 1fr;column-gap:12pt;align-items:center;align-content:start}
+.style img{width:66pt;height:66pt;object-fit:cover;border-radius:var(--r-card);margin-bottom:8pt}
+.style h2{font-size:13pt;margin-bottom:3pt}
+.style .price{margin-bottom:8pt}
+.style>p,.style>ul{grid-column:1/-1}
+
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10pt 22pt}
+.steps li{border-top:1pt solid var(--silver);padding-top:6pt}
+.steps p{margin:0}
+
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt;margin-bottom:12pt}
+.cards--4{grid-template-columns:repeat(4,1fr);margin-bottom:22pt}
+.card{border:1pt solid var(--silver);border-radius:var(--r-card);padding:12pt;margin:0}
+.card h2{font-size:13pt}
+.cards--4 .price span{display:block}
+
+.prices{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:1fr 1fr;column-gap:22pt}
+.prices li{display:flex;justify-content:space-between;gap:10pt;align-items:center;border-top:1pt solid var(--silver);padding:6pt 0}
+.prices p{margin:0;font-size:8.5pt}
+.prices strong{white-space:nowrap}
+
+table{width:100%;border-collapse:collapse;font-size:8.5pt;margin-bottom:8pt}
+th,td{text-align:left;padding:5pt 6pt 5pt 0;border-bottom:1pt solid var(--silver);vertical-align:top}
+th{font-weight:600;color:var(--ink)}
+th span{display:block;font-weight:400;color:var(--body)}
+
+.note{background:var(--stone);border-radius:var(--r-card);padding:8pt 10pt}
+main>.note{margin-bottom:16pt}
+.faq{margin-bottom:10pt}
+
+.app{display:grid;grid-template-columns:1fr 244pt;gap:22pt;align-items:center;border-bottom:1pt solid var(--silver);padding-bottom:16pt;margin-bottom:16pt}
+.app:last-of-type{border:0}
+.phones{display:flex;gap:12pt;justify-content:flex-end}
+figure{margin:0;width:116pt}
+figure img{width:100%;display:block}
+figcaption{font-size:8pt;color:var(--muted);text-align:center;margin-top:4pt}
+
+.one{grid-template-columns:1fr}
+
+.prep header{border:0;padding:0;margin-bottom:12pt}
+.prep header img{height:36pt;margin:0 0 20pt}
+.slot{height:54pt;margin-bottom:20pt}
+.prep header p{max-width:none}
+
+.band{display:block;width:100%;height:168pt;object-fit:cover;object-position:50% 60%;border-radius:var(--r-card);margin-bottom:16pt}
+
+.boxes{list-style:none;margin:0;padding:0;font-size:9.5pt;line-height:1.4}
+.boxes li{position:relative;padding:0 0 7pt 17pt;break-inside:avoid}
+.boxes li::before{content:"";position:absolute;left:0;top:1.5pt;width:8.5pt;height:8.5pt;border:.8pt solid var(--ink);border-radius:1.5pt}
+
+.g1 .boxes{columns:2;column-gap:22pt}
+.g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18pt}
+.g3 h3{margin-bottom:6pt}
+.prep-interior{break-before:page}

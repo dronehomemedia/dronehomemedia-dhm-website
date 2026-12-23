@@ -2,7 +2,7 @@
    Everything happens in the browser: the logo is never uploaded or stored.
    One canvas is drawn for the header and one for the footer. The preview shows them and the PDF
    gets the same pixels, so what the agent sees is what downloads. Sizes are in PDF points and
-   must match the space left at the top of the unbranded template (scripts/build-pdfs.mjs). */
+   must match the space left at the top of the unbranded template (.slot in design/styles/pdf.css). */
 (function () {
   "use strict";
   var root = document.querySelector("[data-brander]");
@@ -49,7 +49,11 @@
     while (text.length > 1 && x.measureText(text + "\u2026").width > max) text = text.slice(0, -1);
     return text.trim() + "\u2026";
   };
-  var SERIF = '400 $px "Libre Baskerville", Georgia, serif', SANS = "400 $px Poppins, sans-serif", BOLD = "600 $px Poppins, sans-serif";
+  /* Fonts and colors come from the site's stylesheet (design/styles/01-tokens.css) */
+  var styles = getComputedStyle(document.documentElement);
+  var token = function (n) { return styles.getPropertyValue(n).trim(); };
+  var SERIF = "400 $px " + token("--font-serif"), SANS = "400 $px " + token("--font-sans"), BOLD = "600 $px " + token("--font-sans");
+  var INK = token("--ink"), BODY = token("--body"), MUTED = token("--muted");
 
   var draw = function () {
     var name = nameEl.value.trim(), contact = contactEl.value.trim();
@@ -58,20 +62,20 @@
     if (logo) {
       var pad = logo.pale ? 8 : 0, k = Math.min((250 - pad * 2) / logo.width, (HEAD.h - pad * 2) / logo.height);
       var lw = logo.width * k, lh = logo.height * k, ly = (HEAD.h - lh) / 2;
-      if (logo.pale) { x.fillStyle = "#151411"; x.fillRect(0, ly - pad, lw + pad * 2, lh + pad * 2); }
+      if (logo.pale) { x.fillStyle = INK; x.fillRect(0, ly - pad, lw + pad * 2, lh + pad * 2); }
       x.drawImage(logo, pad, ly, lw, lh);
       x.textAlign = "right"; x.textBaseline = "middle";
       var room = W - lw - pad * 2 - 24;
-      if (name) { x.fillStyle = "#151411"; x.fillText(fit(x, name, BOLD, 11, 8, room), W, contact ? HEAD.h / 2 - 8 : HEAD.h / 2); }
-      if (contact) { x.fillStyle = "#42403A"; x.fillText(fit(x, contact, SANS, 9.5, 7.5, room), W, name ? HEAD.h / 2 + 8 : HEAD.h / 2); }
+      if (name) { x.fillStyle = INK; x.fillText(fit(x, name, BOLD, 11, 8, room), W, contact ? HEAD.h / 2 - 8 : HEAD.h / 2); }
+      if (contact) { x.fillStyle = BODY; x.fillText(fit(x, contact, SANS, 9.5, 7.5, room), W, name ? HEAD.h / 2 + 8 : HEAD.h / 2); }
     } else {
       x.textBaseline = "middle"; x.textAlign = "left";
-      if (name) { x.fillStyle = "#151411"; x.fillText(fit(x, name, SERIF, 24, 13, W), 0, contact ? 18 : HEAD.h / 2); }
-      if (contact) { x.fillStyle = "#42403A"; x.fillText(fit(x, contact, SANS, 10.5, 8, W), 0, name ? 43 : HEAD.h / 2); }
+      if (name) { x.fillStyle = INK; x.fillText(fit(x, name, SERIF, 24, 13, W), 0, contact ? 18 : HEAD.h / 2); }
+      if (contact) { x.fillStyle = BODY; x.fillText(fit(x, contact, SANS, 10.5, 8, W), 0, name ? 43 : HEAD.h / 2); }
     }
     var f = foot.getContext("2d");
     foot.width = FOOT.w * SCALE; foot.height = FOOT.h * SCALE; f.scale(SCALE, SCALE);
-    f.textBaseline = "middle"; f.fillStyle = "#6B6860";
+    f.textBaseline = "middle"; f.fillStyle = MUTED;
     var line = [name, contact].filter(Boolean).join(" \u00b7 ");
     if (line) f.fillText(fit(f, line, SANS, 7.5, 6.5, FOOT.w), 0, FOOT.h / 2);
     root.classList.toggle("is-branded", !!(logo || name || contact));

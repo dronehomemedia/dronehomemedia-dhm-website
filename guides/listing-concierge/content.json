@@ -1,0 +1,225 @@
+{
+  "guide": {
+    "id": "listing-concierge",
+    "title": "Listing Concierge",
+    "h1": "Listing Concierge and DHM",
+    "photo": "colonial-twilight",
+    "pdf": "/assets/resources/pdf/dhm-listing-concierge.pdf",
+    "summary": "For Coldwell Banker agents: see your total cost.",
+    "meta": "For Coldwell Banker agents: compare Listing Concierge packages with DHM photography and video, and see your out-of-pocket total."
+  },
+  "state": "Connecticut",
+  "options": [
+    {
+      "id": "solo",
+      "name": "No Listing Concierge",
+      "short": "None",
+      "cb": 0,
+      "dhm": 275,
+      "why": "Photography with a property website, without Listing Concierge.",
+      "note": "DHM invoices you directly for photography."
+    },
+    {
+      "id": "build",
+      "name": "Build",
+      "cb": 29,
+      "dhm": 275,
+      "why": "For a video slideshow, social media post or digital flyer.",
+      "note": "DHM invoices you separately for photography after booking."
+    },
+    {
+      "id": "launch",
+      "name": "Launch",
+      "cb": 309,
+      "dhm": 0,
+      "why": "Digital marketing with professional photography included.",
+      "note": "No separate DHM invoice for the included photography."
+    },
+    {
+      "id": "reach",
+      "name": "Reach",
+      "cb": 439,
+      "dhm": 0,
+      "why": "For listings that need print marketing, with photography included.",
+      "note": "No separate DHM invoice for the included photography."
+    },
+    {
+      "id": "luxe",
+      "name": "Luxe",
+      "cb": 819,
+      "dhm": 0,
+      "why": "For listings that need a cinematic tour video, with photography included.",
+      "note": "No separate DHM invoice for the included photography and video."
+    }
+  ],
+  "needs": [
+    [
+      "photo",
+      "Professional photography"
+    ],
+    [
+      "website",
+      "Property website"
+    ],
+    [
+      "slideshow",
+      "Video slideshow"
+    ],
+    [
+      "social",
+      "Social post or digital flyer"
+    ],
+    [
+      "print",
+      "Print mailers or brochures"
+    ],
+    [
+      "cinematic",
+      "Cinematic tour video"
+    ]
+  ],
+  "covers": {
+    "solo": [
+      "photo",
+      "website"
+    ],
+    "build": [
+      "photo",
+      "website",
+      "slideshow",
+      "social"
+    ],
+    "launch": [
+      "photo",
+      "website",
+      "slideshow",
+      "social"
+    ],
+    "reach": [
+      "photo",
+      "website",
+      "slideshow",
+      "print"
+    ],
+    "luxe": [
+      "photo",
+      "website",
+      "print",
+      "cinematic"
+    ]
+  },
+  "comparison": [
+    [
+      "Professional photography, up to 42 images",
+      "Invoiced by DHM",
+      "Invoiced by DHM",
+      true,
+      true,
+      true
+    ],
+    [
+      "Property website",
+      true,
+      true,
+      true,
+      true,
+      true
+    ],
+    [
+      "Video slideshow",
+      null,
+      true,
+      true,
+      true,
+      null
+    ],
+    [
+      "Social media post",
+      null,
+      true,
+      true,
+      null,
+      null
+    ],
+    [
+      "Flyer",
+      null,
+      true,
+      true,
+      null,
+      null
+    ],
+    [
+      "Brochure",
+      "Just-listed brochures",
+      null,
+      null,
+      true,
+      true
+    ],
+    [
+      "Just-sold postcard",
+      null,
+      null,
+      null,
+      true,
+      true
+    ],
+    [
+      "Silver envelope mailer",
+      null,
+      null,
+      null,
+      true,
+      true
+    ],
+    [
+      "60–90 second cinematic tour video",
+      null,
+      null,
+      null,
+      null,
+      true
+    ],
+    [
+      "The Update",
+      null,
+      true,
+      true,
+      null,
+      null
+    ],
+    [
+      "Client report",
+      null,
+      null,
+      true,
+      null,
+      null
+    ],
+    [
+      "YouTube advertising",
+      null,
+      null,
+      true,
+      null,
+      null
+    ],
+    [
+      "Email flyers",
+      null,
+      null,
+      true,
+      null,
+      null
+    ],
+    [
+      "Boost Just Listed, 7 days",
+      null,
+      null,
+      true,
+      null,
+      null
+    ]
+  ]
+}

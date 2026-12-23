@@ -1,0 +1,225 @@
+{
+  "guide": {
+    "id": "social-media-packages",
+    "title": "Social media packages",
+    "h1": "Social media packages",
+    "photo": "brand-team-meeting",
+    "pdf": "/assets/resources/pdf/dhm-social-media-packages.pdf",
+    "summary": "We plan, create and post for you every month.",
+    "meta": "Compare Build, Accelerate and Accelerate Plus: monthly social media management for real estate agents, with prices and add-on video."
+  },
+  "consult_url": "https://calendly.com/luke-dronehomemedia/30min",
+  "onboarding_url": "https://intakeform.dronehomemedia.com/",
+  "onboarding_fee": "$150",
+  "packages": [
+    {
+      "id": "build",
+      "name": "Build",
+      "price": 799,
+      "best_for": "Up to 3 posts a week, with a custom plan for your brand.",
+      "inclusions": [
+        "Up to 3 posts a week on Meta and LinkedIn",
+        "Brand audit before we start posting",
+        "Custom images and video of your listings, services and personality",
+        "SEO-optimized copy and trend research",
+        "Content calendar for your approval",
+        "Analytics reporting",
+        "Private client portal"
+      ]
+    },
+    {
+      "id": "accelerate",
+      "name": "Accelerate",
+      "price": 1449,
+      "popular": true,
+      "best_for": "Up to 4 posts a week on all platforms, plus a monthly video shoot.",
+      "inclusions": [
+        "Everything in Build",
+        "Up to 4 posts a week on all platforms",
+        "Monthly video shoot: 1 hour, 1 location"
+      ]
+    },
+    {
+      "id": "accelerate-plus",
+      "name": "Accelerate Plus",
+      "price": 1849,
+      "best_for": "Full-service management, with 2 hours of video each month.",
+      "inclusions": [
+        "Everything in Accelerate",
+        "Full-service management across all platforms",
+        "Monthly video shoot: 2 hours",
+        "Priority onboarding",
+        "Priority content delivery"
+      ]
+    }
+  ],
+  "comparison": [
+    [
+      "Monthly price",
+      "$799",
+      "$1,449",
+      "$1,849"
+    ],
+    [
+      "One-time onboarding fee",
+      "$150",
+      "$150",
+      "$150"
+    ],
+    [
+      "Platforms",
+      "Meta and LinkedIn",
+      "All platforms",
+      "All platforms"
+    ],
+    [
+      "Posts per week",
+      "Up to 3",
+      "Up to 4",
+      "Up to 4"
+    ],
+    [
+      "Brand audit",
+      true,
+      true,
+      true
+    ],
+    [
+      "Custom content",
+      true,
+      true,
+      true
+    ],
+    [
+      "SEO-optimized copy",
+      true,
+      true,
+      true
+    ],
+    [
+      "Trend research",
+      true,
+      true,
+      true
+    ],
+    [
+      "Content calendar",
+      true,
+      true,
+      true
+    ],
+    [
+      "Analytics reporting",
+      true,
+      true,
+      true
+    ],
+    [
+      "Client portal",
+      true,
+      true,
+      true
+    ],
+    [
+      "Monthly video shoot",
+      null,
+      "1 hour, 1 location",
+      "2 hours"
+    ],
+    [
+      "Priority onboarding",
+      null,
+      null,
+      true
+    ],
+    [
+      "Priority content delivery",
+      null,
+      null,
+      true
+    ]
+  ],
+  "extra_video": [
+    [
+      "Reels",
+      "2 visual reels",
+      "$200"
+    ],
+    [
+      "Premium reel",
+      "1 reel with you speaking on camera",
+      "$350"
+    ],
+    [
+      "Interior walkthrough",
+      "A full property interior",
+      "$350"
+    ],
+    [
+      "Drone video",
+      "Aerial property footage",
+      "$350"
+    ],
+    [
+      "Platinum property tour",
+      "A cinematic, full-production tour",
+      "$700"
+    ],
+    [
+      "Platinum brand kit",
+      "Coming Soon, Just Listed and Just Sold reels",
+      "$700"
+    ],
+    [
+      "Personal branding shoot",
+      "Professional agent branding content",
+      "$525"
+    ],
+    [
+      "Premium branding",
+      "Interview reels and a highlight video",
+      "$1,750"
+    ],
+    [
+      "Events",
+      "Full event coverage and highlight reels",
+      "$615"
+    ]
+  ],
+  "steps": [
+    [
+      "Consultation",
+      "We talk through your brand, goals and the right package."
+    ],
+    [
+      "Onboarding",
+      "You share brand files and account access. We run a brand audit and fix issues before posting."
+    ],
+    [
+      "Create and post",
+      "We build your calendar, write and design the posts, and shoot video on Accelerate plans."
+    ],
+    [
+      "Stay in the loop",
+      "Approve posts in your portal, send listing updates and review monthly results."
+    ]
+  ],
+  "faqs": [
+    [
+      "What's included in the monthly video shoot?",
+      "Accelerate includes a one-hour shoot at one location each month. Accelerate Plus includes 2 hours of video each month. It can be listing video, personal branding or a mix. We handle the filming and the edit."
+    ],
+    [
+      "What is the client portal?",
+      "A private page we set up for you. Review the content calendar, approve posts, suggest a new date, leave notes, send listing updates, and check 30- and 90-day results. It works on your phone and on a computer."
+    ],
+    [
+      "Do you need access to my social accounts?",
+      "Yes. After you choose a package, we'll ask you to share login access so we can post, engage and pull analytics for you. We keep that access private and only use it to run your accounts."
+    ],
+    [
+      "How do I get started?",
+      "Schedule a consultation and we'll walk through the right package. Then you fill out a short onboarding form and we take it from there."
+    ]
+  ]
+}

@@ -1,0 +1,121 @@
+{
+  "guide": {
+    "id": "faqs",
+    "path": "/frequently-asked-questions",
+    "title": "FAQs",
+    "h1": "Frequently asked questions",
+    "photo": "home-office",
+    "pdf": "/assets/resources/pdf/dhm-faqs.pdf",
+    "summary": "Short answers about booking, shoots and media.",
+    "meta": "Answers to common questions about Drone Home Media: booking, shoot length, crew size, turnaround, cancellations, rain and photo editing."
+  },
+  "groups": [
+    {
+      "id": "booking",
+      "title": "Booking",
+      "items": [
+        {
+          "q": "How do I book a shoot?",
+          "a": "Order online, in the DHM app or through your client portal. If you use Listing Concierge, you can request us in the Listing Concierge portal. Questions? Email dronehomemedia@gmail.com or call 617-410-6689.",
+          "link": null
+        },
+        {
+          "q": "How far ahead should I book?",
+          "a": "About a week ahead is best, since some times of year fill up faster. We can sometimes fit you in the same week, or even the next day if another shoot moves.",
+          "link": null
+        },
+        {
+          "q": "Is my shoot confirmed once I place an order?",
+          "a": "Not yet. Our scheduling team confirms every order placed in the app or portal, and emails you to confirm it.",
+          "link": [
+            "See how to place an order",
+            "/resources/app/#place-order"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "shoot-day",
+      "title": "Shoot day",
+      "items": [
+        {
+          "q": "How do I get the home ready?",
+          "a": "Put away everything nonessential and follow our checklist. You can add your logo to it and send it to your seller.",
+          "link": [
+            "Open the home prep guide",
+            "/home-preparation"
+          ]
+        },
+        {
+          "q": "How long does a shoot take?",
+          "a": "About an hour and a half for photos and floor plans, if the home is photo-ready and under 4,000 square feet. Allow two hours if you add Matterport or video, or if the home is larger.",
+          "link": null
+        },
+        {
+          "q": "How many people will come?",
+          "a": "One crew member for photos and a floor plan. Matterport or video adds a second, and sometimes a third for larger homes.",
+          "link": null
+        },
+        {
+          "q": "What if it rains?",
+          "a": "We can still photograph the interior. In light rain we can shoot the exterior too, then edit in a blue sky and green grass. In heavy rain, and for video, we move to a nicer day and try for the next one. There's no fee to reschedule for weather.",
+          "link": null
+        }
+      ]
+    },
+    {
+      "id": "changes",
+      "title": "Changes",
+      "items": [
+        {
+          "q": "What does it cost to cancel or reschedule?",
+          "a": "Nothing, if you tell us at least 24 hours ahead. Within 24 hours, it's $50 to reschedule or $75 to cancel. If we arrive and can't get in, or the shoot is canceled at that point, the fee is 50% of the shoot. Fees are charged to the agent.",
+          "link": [
+            "See all fees",
+            "/working-with-drone-home-media#changes"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "media",
+      "title": "Media",
+      "items": [
+        {
+          "q": "When will I get my media?",
+          "a": "Photos, floor plans, Matterport and your property website arrive the next business day. Reels take 2–3 business days, and other video takes 3–5. Complex edits and busy weeks can take longer, so call us if it's urgent.",
+          "link": null
+        },
+        {
+          "q": "Can you edit out furniture, or fix the grass and sky?",
+          "a": "Yes. We can remove furniture and stray cords, green up the grass and turn a gray sky blue. Virtual staging can furnish an empty room or replace dated furniture.",
+          "link": null
+        },
+        {
+          "q": "How do I get my photos onto my phone?",
+          "a": "Open the order in the DHM app and tap Download Media. Check off what you want, then tap Download Selected.",
+          "link": [
+            "See the steps",
+            "/resources/app/#download-all"
+          ]
+        },
+        {
+          "q": "Which email do I use to sign in to the app?",
+          "a": "The same email address DHM delivers your media to.",
+          "link": [
+            "See how to sign in",
+            "/resources/app/#sign-in"
+          ]
+        },
+        {
+          "q": "Which video should I choose for a listing?",
+          "a": "Reels are made for social. The Standard Walkthrough suits the MLS. Platinum Video covers both from one shoot.",
+          "link": [
+            "See video styles",
+            "/resources/video-styles/"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -7,3 +7,5 @@
 /CONTENT-TODO.md   /404.html  404!
 /partials/*        /404.html  404!
 /scripts/*         /404.html  404!
+/design/*          /404.html  404!
+/guides/*          /404.html  404!

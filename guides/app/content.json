@@ -1,0 +1,139 @@
+{
+  "guide": {
+    "id": "app",
+    "title": "DHM app",
+    "h1": "How to use the DHM app",
+    "photo_src": "/assets/resources/app/app-store.webp",
+    "photo_alt": "Hands holding a phone with the Drone Home Media app in the App Store",
+    "pdf": "/assets/resources/pdf/dhm-app.pdf",
+    "summary": "Download your media and place orders from your phone.",
+    "meta": "Sign in to the Drone Home Media app, find your orders, download photos and video to your phone, and place a new order."
+  },
+  "ios": "https://apps.apple.com/us/app/drone-home-media/id6450371630",
+  "android": "https://play.google.com/store/apps/details?id=com.aryeo.dronehomemedia2",
+  "steps": [
+    {
+      "id": "get-app",
+      "title": "Get the app",
+      "menu": false,
+      "search": "Get the app",
+      "body": [
+        "Search for <strong>“Drone Home Media”</strong> in the App Store or Google Play."
+      ],
+      "stores": true,
+      "images": []
+    },
+    {
+      "id": "sign-in",
+      "title": "Sign in",
+      "search": "Sign in",
+      "body": [
+        "Open the app and sign in with your email address, or sign up."
+      ],
+      "note": [
+        "Important",
+        "Use the same email address DHM delivers your media to."
+      ],
+      "images": [
+        [
+          "sign-in",
+          "DHM app welcome screen with Sign In, Sign Up and Browse Services",
+          "Sign in or sign up"
+        ]
+      ]
+    },
+    {
+      "id": "find-orders",
+      "title": "Find your orders",
+      "menu": "Orders",
+      "search": "Find orders",
+      "list": [
+        "Tap <strong>Orders</strong> in the menu at the bottom to see all your past and future orders.",
+        "Tap the listing address you want to view."
+      ],
+      "after": "The same menu has Place Order, Contact and Settings.",
+      "images": [
+        [
+          "orders",
+          "Orders list with the bottom menu outlined: Orders, Place Order, Contact and Settings",
+          "The menu and your orders"
+        ],
+        [
+          "order-detail",
+          "Order detail for a listing, showing Images, Websites and Videos",
+          "An order and its media"
+        ]
+      ]
+    },
+    {
+      "id": "download-all",
+      "title": "Download all your media",
+      "menu": "Download",
+      "search": "Download all",
+      "list": [
+        "Open the order and tap the gold <strong>Download Media</strong> button.",
+        "Check off the media you want.",
+        "Tap <strong>Download Selected</strong>. Your download begins."
+      ],
+      "images": [
+        [
+          "download-media",
+          "Order detail with the Download Media button outlined",
+          "Tap Download Media"
+        ],
+        [
+          "download-selected",
+          "Download Media sheet with Images and Videos checked",
+          "Choose, then Download Selected"
+        ]
+      ]
+    },
+    {
+      "id": "download-some",
+      "title": "Download only some photos",
+      "menu": false,
+      "search": "Download some",
+      "list": [
+        "Open the order and tap <strong>Images</strong>.",
+        "Tap <strong>Select</strong> and choose the photos you want.",
+        "Tap the download icon at the top right."
+      ],
+      "after": "Your other media works the same way.",
+      "note": [
+        "Tip",
+        "Use this when we add edits, virtual staging or reshoot photos and you only need the new ones."
+      ],
+      "images": [
+        [
+          "tap-images",
+          "Order detail with the Images tile outlined",
+          "Tap Images"
+        ],
+        [
+          "select-images",
+          "Image grid with Select and the download icon outlined",
+          "Select, then download"
+        ]
+      ]
+    },
+    {
+      "id": "place-order",
+      "title": "Place an order",
+      "search": "Place an order",
+      "body": [
+        "Tap <strong>Place Order</strong> in the menu to open our order form."
+      ],
+      "note": [
+        "Important",
+        "Our scheduling team confirms every order placed in the app or portal. We'll email you to confirm yours."
+      ],
+      "images": [
+        [
+          "order-form",
+          "DHM order form in the app, starting with the listing address",
+          "The order form"
+        ]
+      ]
+    }
+  ]
+}

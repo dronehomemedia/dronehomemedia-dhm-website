@@ -17,13 +17,14 @@
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
+import { regular } from "../design/tokens.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "data/packages.json"), "utf8"));
 const folio = JSON.parse(readFileSync(join(root, "data/portfolio.json"), "utf8"));
 const clients = JSON.parse(readFileSync(join(root, "data/clients.json"), "utf8"));
 const photoById = Object.fromEntries(folio.items.map((p) => [p.id, p]));
-const SKIP = new Set(["node_modules", "partials", "docs", "scripts", ".git", "assets", "fonts", "css", "js", "data", ".netlify", "dist-resources"]);
+const SKIP = new Set(["node_modules", "partials", "docs", "scripts", ".git", "assets", "fonts", "css", "js", "data", ".netlify", "dist-resources", "design", "guides"]);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const money = (n) => "$" + Number(n).toLocaleString("en-US");
@@ -158,6 +159,9 @@ const partials = {};
 for (const f of readdirSync(join(root, "partials"))) {
   partials[f.replace(/\.html$/, "")] = readFileSync(join(root, "partials", f), "utf8").trim();
 }
+
+// The preloaded font files follow design/styles/01-tokens.css
+partials.head = partials.head.replace("{{font-preloads}}", regular.map((f) => `<link rel="preload" href="${f.file}" as="font" type="font/woff2" crossorigin>`).join("\n"));
 
 /* Home: Featured work mosaic, from the items marked "featured" (1 = large) */
 function renderFeatured() {
