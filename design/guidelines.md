@@ -28,7 +28,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 - 20,000+ homes photographed
 - 2,000+ agents served
 - Since 2015
-- 30+ team members **[CONFIRM: 30+ vs 25 full-time; use one number site-wide]**
+- 30+ team members (confirmed by the owner, 2026-12-23; use this number site-wide)
 - 5.0★ on Google (30 reviews, December 2026). Pull the live count at build time; never hard-code a number higher than Google shows.
 - Photos, floor plans and property website next business day; reels 2–3 business days; other video 3–5 business days
 - As featured in: NBC Boston, CBS News Boston, The Boston Globe, Boston Herald, Mansion Global, Boston Magazine, Boston.com, New York Post

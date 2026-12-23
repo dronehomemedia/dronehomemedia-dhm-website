@@ -33,7 +33,7 @@ The homepage leads with the work, proves it with numbers, then makes booking a p
 | --- | --- |
 | 20,000+ | projects completed |
 | Since 2015 | 11 years in business |
-| 30+ | team members \[TODO: confirm 30+ or 25 full-time\] |
+| 30+ | team members |
 | 5.0 | 30 Google reviews |
 
 - **EYEBROW:** As featured in
@@ -241,7 +241,7 @@ Eleven gaps remain; the pages can be built now and show a TODO marker until each
 - [ ] Starter price, and the Starter and Essentials prices for Connecticut and Western MA
 - [ ] Starter and Essentials both show "Save $151" on the current site: confirm Starter's savings figure
 - [ ] Add-on prices: twilight, virtual staging, Matterport
-- [ ] Team size: 30+ or 25 full-time
+- [x] Team size: 30+ (owner, 2026-12-23)
 - [ ] Tagline: approve "Listings, elevated."
 - [ ] Four Google reviews to feature (one for Home, three for Packages), with agent name and brokerage
 - [ ] Does price depend on home size?

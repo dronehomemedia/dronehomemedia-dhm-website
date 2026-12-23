@@ -11,7 +11,7 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Hero still image: confirm the town shown in the opening harbor aerial, for its alt text → `index.html`
 - [ ] Four Google reviews to feature (one for Home, three for Packages), with agent name and brokerage
 - [ ] Business hours for the footer and LocalBusiness schema
-- [ ] Team size: use "30+" or "25 full-time" everywhere
+- [x] Team size: "30+" everywhere (owner, 2026-12-23)
 - [ ] Social profile URLs (Instagram, Facebook, LinkedIn, YouTube)
 - [ ] What `/redfin` is for, and whether `/blog` or `/case-studies` is the real blog
 - [ ] Tagline: approve "Listings, elevated." (shown on Home as the hero eyebrow, per the copy deck)
@@ -58,4 +58,4 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 ## Working with DHM welcome page (2026-12-23)
 - [ ] Approve the wording → `guides/working-with-dhm/content.json`
 - [ ] Two or three Google reviews to add under "Why DHM", with agent name and brokerage
-- [ ] Optional: sign the letter with a name and photo instead of "The Drone Home Media team"
+- [x] Letter stays signed "The Drone Home Media team" (owner, 2026-12-23)
