@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.14 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.15 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -30,7 +30,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
 - Since 2015
 - 30+ team members **[CONFIRM: 30+ vs 25 full-time; use one number site-wide]**
 - 5.0★ on Google (30 reviews, December 2026). Pull the live count at build time; never hard-code a number higher than Google shows.
-- Photos, floor plans and property website next business day; video 3–5 business days
+- Photos, floor plans and property website next business day; reels 2–3 business days; other video 3–5 business days
 - As featured in: NBC Boston, CBS News Boston, The Boston Globe, Boston Herald, Mansion Global, Boston Magazine, Boston.com, New York Post
 
 ---
@@ -318,7 +318,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - **Tiles** show a still, name, one line and price. With a mouse, resting on a tile plays a muted preview. Choosing a goal fades the matching tiles in, as on Portfolio.
   - **Sheet:** a tile opens a full-screen White `<dialog>` with the playing video, a sample switcher, price, inclusions, "Book a shoot" and previous/next style. It opens only on request, has its own address (`/resources/video-styles#reels`), and closes with the button, Escape or the browser's Back.
   - Videos play whole, never cropped. Nothing loads until it is asked for.
-- **Data:** everything comes from `data/resources.json`, rendered by `scripts/build-resources.mjs`. Setting a guide's `pdf` shows a "Download PDF" button.
+- **Data:** everything comes from `data/resources.json`, rendered by `scripts/build-resources.mjs`. Each guide has an outline "Download PDF" button in its hero. `scripts/build-pdfs.mjs` makes the PDFs from the same data (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
 - **GA4 events:** `resource_search`, `video_goal`, `video_sample_play`, `package_select`.
 - **Until launch:** `scripts/export-resources.mjs` makes a standalone copy for its own Netlify site, hidden from search engines. Paths are the same on both, so nothing changes when it merges.
 
@@ -583,7 +583,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.14 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.15 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -628,6 +628,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.15** (2026-12-23): Every resource guide has a PDF, made from the same data. Reels are delivered in 2–3 business days, other video in 3–5 (owner).
 - **v1.14** (2026-12-23): Resource guides simplified at the owner's request. The hub is now photo cards in two groups, without the sub-links. Video styles is now a gallery filtered by goal, with hover previews and a full-screen sheet per style, replacing the price table and long list. The full social package table opens on request (section 8b).
 - **v1.13** (2026-12-23): Added the resource guides (section 8b): a searchable hub and five guides. "Resources" added to the About menu and the footer. 9:16 boxes allowed for vertical video samples on these pages only (dropped in v1.14).
 - **v1.12** (2026-12-15): At the owner's request, the "Listings, elevated." eyebrow is removed from the Home hero. A Mission and vision band (pattern 2B) now sits after the proof strip, using the owner's wording. Home sections after it swap White and Stone so they still alternate. The proof strip gains a "Trusted by agents at" row of eight brokerage logos, recolored to Muted and sized to equal visual area: one row on desktop, a 2-column grid on phones and 4 columns on tablets. Portfolio is now data-driven (`data/portfolio.json`) with filter chips, a masonry grid and a full-screen viewer (section 8a). The owner's new photography is used for Home's Recent work, the package cards, the photography and video splits, and the Packages hero and request photo.
@@ -659,4 +660,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.14 — Strict + Living Document. Use with every AI session.*
+*Version 1.15 — Strict + Living Document. Use with every AI session.*

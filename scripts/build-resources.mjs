@@ -93,6 +93,7 @@ ${D.guides.filter((g) => g.id !== id).map((g) => `        <li><a href="/resource
         <li><a href="/resources/">All resources ${ARROW}</a></li>
       </ul>`);
 
+const pdfBtn = (g) => g.pdf ? `\n      <a class="button button--outline guide-hero__pdf" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
 function guidePage(id, { lead, nav, body, close, lastTone }) {
   const g = guide(id);
   const main = `
@@ -100,7 +101,7 @@ function guidePage(id, { lead, nav, body, close, lastTone }) {
     <div class="container">
       <a class="guide-hero__back" href="/resources/">Resources</a>
       <h1>${esc(g.h1)}</h1>
-      <p class="lead">${lead}</p>${g.pdf ? `\n      <a class="button button--outline" href="${esc(g.pdf)}" ${EXT}>Download PDF</a>` : ""}
+      <p class="lead">${lead}</p>${pdfBtn(g)}
     </div>
   </div>
   <nav class="guide-nav" aria-label="On this page" data-guide-nav>
@@ -197,7 +198,7 @@ ${vids.map((x, j) => `          <button class="stage__pick" type="button" data-s
       <div>
         <a class="guide-hero__back" href="/resources/">Resources</a>
         <h1 id="hero-title">${esc(g.h1)}</h1>
-        <p class="lead">Nine ways to put a listing, or yourself, on film. Pick a goal, then tap a style to watch it.</p>
+        <p class="lead">Nine ways to put a listing, or yourself, on film. Pick a goal, then tap a style to watch it.</p>${pdfBtn(g)}
       </div>
       <div class="media ratio-16x9">
         <picture>
@@ -354,7 +355,7 @@ ${L.needs.map(([id, t]) => `          <label><input type="checkbox" value="${id}
   return guidePage("listing-concierge", {
     lead: "For Coldwell Banker agents. See which package fits your listing and what you'll pay in total.",
     nav: [["Find your package", "#match"], ["Compare all five", "#compare"]],
-    body: section("match", "stone", "What does this listing need?", match, `DHM prices here are for ${L.state} listings.`)
+    body: section("match", "stone", "What does this listing need?", match, `DHM prices here are for ${L.state} listings only. For other states, call <a data-phone href="tel:+16174106689">617-410-6689</a>.`)
       + section("compare", "white", "Compare all five options", compare("compare", L.options, [...costRows, ...L.comparison], null), "Coldwell Banker is paid at booking. DHM is paid by invoice."),
     close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
   });

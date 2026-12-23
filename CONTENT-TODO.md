@@ -33,8 +33,11 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 
 ## Added 2026-12-23 (v1.13, resource guides) → `data/resources.json`
 - [ ] Approve the resource guide copy (adapted from the live guide sites)
-- [ ] Platinum Brand Kit price: $700 on the video styles site, $1,050 on the social packages site, 6 credits ($1,050) in the credit plans
-- [ ] Two visual reels: $200 on the video styles site, $175 on the social packages site and in the credit plans
-- [ ] Reel turnaround: "24–48 hour" on the video styles site, "3–5 business days" in these guidelines
-- [ ] Listing Concierge: DHM's $275 is labeled Connecticut pricing. What is the rate for other states?
-- [ ] PDF versions of the guides → set each guide's `pdf`
+- [x] Platinum Brand Kit price: $700 (owner)
+- [ ] Platinum Brand Kit in the credit plans: still 6 credits ($1,050 of credits) against a $700 price. Should it be 4?
+- [x] Two visual reels: $200 (owner)
+- [x] Reel turnaround: 2–3 business days (owner)
+- [x] Listing Concierge: $275 is for Connecticut only (owner)
+- [ ] Listing Concierge: DHM photo price for other states (page says to call)
+- [x] PDF versions of the guides (made from `data/resources.json`)
+- [ ] Compare the PDFs with the owner's Google Docs for anything missing

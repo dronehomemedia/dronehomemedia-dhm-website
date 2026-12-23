@@ -1,12 +1,12 @@
 {
-  "_note": "Content for /resources, taken from DHM's live guide sites on 2026-12-23. Edit here, then run: node scripts/build-resources.mjs && node scripts/build.mjs. Set a guide's 'pdf' to a file path (e.g. /assets/resources/pdf/app-guide.pdf) to show a Download PDF button.",
+  "_note": "Content for /resources, taken from DHM's live guide sites on 2026-12-23. Edit here, then run: node scripts/build-resources.mjs && node scripts/build.mjs. Then run node scripts/build-pdfs.mjs to refresh the PDFs.",
   "guides": [
     {
       "id": "video-styles",
       "title": "Video styles",
       "h1": "Video styles and prices",
       "photo": "coastline-aerial",
-      "pdf": null,
+      "pdf": "/assets/resources/pdf/dhm-video-styles.pdf",
       "summary": "Watch samples and see prices for all nine.",
       "meta": "Watch samples of nine real estate video styles, from reels to full property tours. Prices, inclusions and what each is best for."
     },
@@ -16,7 +16,7 @@
       "h1": "How to use the DHM app",
       "photo_src": "/assets/resources/app/app-store.webp",
       "photo_alt": "Hands holding a phone with the Drone Home Media app in the App Store",
-      "pdf": null,
+      "pdf": "/assets/resources/pdf/dhm-app.pdf",
       "summary": "Download your media and place orders from your phone.",
       "meta": "Sign in to the Drone Home Media app, find your orders, download photos and video to your phone, and place a new order."
     },
@@ -25,7 +25,7 @@
       "title": "Social media packages",
       "h1": "Social media packages",
       "photo": "brand-team-meeting",
-      "pdf": null,
+      "pdf": "/assets/resources/pdf/dhm-social-media-packages.pdf",
       "summary": "We plan, create and post for you every month.",
       "meta": "Compare Build, Accelerate and Accelerate Plus: monthly social media management for real estate agents, with prices and add-on video."
     },
@@ -34,7 +34,7 @@
       "title": "Video credit plans",
       "h1": "Monthly video credit plans",
       "photo": "brand-interview-set",
-      "pdf": null,
+      "pdf": "/assets/resources/pdf/dhm-video-credits.pdf",
       "summary": "Book video often? Compare monthly plans.",
       "meta": "Compare monthly video credit plans, see what each video costs in credits, and work out which plan covers what you need."
     },
@@ -43,7 +43,7 @@
       "title": "Listing Concierge",
       "h1": "Listing Concierge and DHM",
       "photo": "colonial-twilight",
-      "pdf": null,
+      "pdf": "/assets/resources/pdf/dhm-listing-concierge.pdf",
       "summary": "For Coldwell Banker agents: see your total cost.",
       "meta": "For Coldwell Banker agents: compare Listing Concierge packages with DHM photography and video, and see your out-of-pocket total."
     }
@@ -51,7 +51,7 @@
   "answers": [
     {
       "q": "When will I get my media?",
-      "a": "Photos, floor plans and your property website arrive the next business day. Video takes 3–5 business days.",
+      "a": "Photos, floor plans and your property website arrive the next business day. Reels take 2–3 business days, and other video takes 3–5.",
       "link": null
     },
     {
@@ -167,7 +167,7 @@
           "Music and text overlays",
           "Trending audio integration available",
           "15–20 second runtime",
-          "24–48 hour turnaround"
+          "Delivered in 2–3 business days"
         ],
         "videos": [
           {
@@ -781,7 +781,7 @@
       [
         "Reels",
         "2 visual reels, or 1 speaking reel",
-        "$175"
+        "$200"
       ],
       [
         "Interior walkthrough",
@@ -801,7 +801,7 @@
       [
         "Platinum brand kit",
         "Coming Soon, Just Listed and Just Sold reels",
-        "$1,050"
+        "$700"
       ],
       [
         "Personal branding shoot",
