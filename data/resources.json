@@ -780,8 +780,13 @@
     "extra_video": [
       [
         "Reels",
-        "2 visual reels, or 1 speaking reel",
+        "2 visual reels",
         "$200"
+      ],
+      [
+        "Premium reel",
+        "1 reel with you speaking on camera",
+        "$350"
       ],
       [
         "Interior walkthrough",
@@ -893,8 +898,14 @@
       [
         "reels",
         "Reels",
-        "2 visual, or 1 speaking",
+        "2 visual reels",
         1
+      ],
+      [
+        "premium-reel",
+        "Premium reel",
+        "1 reel with you speaking on camera",
+        2
       ],
       [
         "walkthrough",
@@ -924,7 +935,7 @@
         "brand-kit",
         "Platinum brand kit",
         "Coming Soon, Just Listed and Just Sold reels",
-        6
+        4
       ],
       [
         "premium",

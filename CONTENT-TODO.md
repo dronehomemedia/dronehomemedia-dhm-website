@@ -34,7 +34,8 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 ## Added 2026-12-23 (v1.13, resource guides) → `data/resources.json`
 - [ ] Approve the resource guide copy (adapted from the live guide sites)
 - [x] Platinum Brand Kit price: $700 (owner)
-- [ ] Platinum Brand Kit in the credit plans: still 6 credits ($1,050 of credits) against a $700 price. Should it be 4?
+- [x] Platinum Brand Kit is 4 credits, to match $700 (owner)
+- [x] Only the Premium reel ($350, 2 credits) has the agent speaking on camera (owner)
 - [x] Two visual reels: $200 (owner)
 - [x] Reel turnaround: 2–3 business days (owner)
 - [x] Listing Concierge: $275 is for Connecticut only (owner)
