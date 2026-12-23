@@ -30,3 +30,11 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Home portal feature photo: still a placeholder (no app/portal photo in the uploads)
 - [x] Mission and vision statements (owner, `docs/copy/home-mission.md`)
 - [x] Remove "Listings, elevated." from the Home hero (owner)
+
+## Added 2026-12-23 (v1.13, resource guides) → `data/resources.json`
+- [ ] Approve the resource guide copy (adapted from the live guide sites)
+- [ ] Platinum Brand Kit price: $700 on the video styles site, $1,050 on the social packages site, 6 credits ($1,050) in the credit plans
+- [ ] Two visual reels: $200 on the video styles site, $175 on the social packages site and in the credit plans
+- [ ] Reel turnaround: "24–48 hour" on the video styles site, "3–5 business days" in these guidelines
+- [ ] Listing Concierge: DHM's $275 is labeled Connecticut pricing. What is the rate for other states?
+- [ ] PDF versions of the guides → set each guide's `pdf`

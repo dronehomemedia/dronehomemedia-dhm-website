@@ -23,7 +23,7 @@ const data = JSON.parse(readFileSync(join(root, "data/packages.json"), "utf8"));
 const folio = JSON.parse(readFileSync(join(root, "data/portfolio.json"), "utf8"));
 const clients = JSON.parse(readFileSync(join(root, "data/clients.json"), "utf8"));
 const photoById = Object.fromEntries(folio.items.map((p) => [p.id, p]));
-const SKIP = new Set(["node_modules", "partials", "docs", "scripts", ".git", "assets", "fonts", "css", "js", "data", ".netlify"]);
+const SKIP = new Set(["node_modules", "partials", "docs", "scripts", ".git", "assets", "fonts", "css", "js", "data", ".netlify", "dist-resources"]);
 
 const esc = (s) => String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 const money = (n) => "$" + Number(n).toLocaleString("en-US");
