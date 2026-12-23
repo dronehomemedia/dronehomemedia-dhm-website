@@ -32,6 +32,22 @@
     "pdf": "/assets/resources/pdf/dhm-listing-concierge.pdf"
   },
   {
+    "id": "pricing",
+    "title": "Pricing guide",
+    "summary": "Every service and price for Eastern MA, RI and NH.",
+    "access": "link-only",
+    "url": "/resources/pricing-7567276ecb30",
+    "pdf": "/assets/resources/pdf/dhm-pricing-7567276ecb30.pdf"
+  },
+  {
+    "id": "pricing-ct-western-ma",
+    "title": "CT and Western MA pricing",
+    "summary": "Every service and price for Connecticut and Western MA.",
+    "access": "link-only",
+    "url": "/resources/pricing-ct-western-ma-1d6e67cc53b6",
+    "pdf": "/assets/resources/pdf/dhm-pricing-ct-western-ma-1d6e67cc53b6.pdf"
+  },
+  {
     "id": "home-prep",
     "title": "Home prep guide",
     "summary": "Add your logo or name and share it with sellers.",

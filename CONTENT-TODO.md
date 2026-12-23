@@ -48,3 +48,9 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [x] Fees and policies confirmed (owner): $50 to reschedule and $75 to cancel within 24 hours, 50% if we can't get in, no weather fee
 - [ ] Packages FAQ still has an open weather-policy question; the answer is now in the FAQs
 - [x] Shorter section headings and one-line intros approved (owner, v1.19)
+
+## Pricing guides (from Tom Ludemann's PDFs) → `guides/pricing/services.json`
+- [ ] Starter: Tom's guides list a walkthrough video, the Packages page doesn't (left out)
+- [ ] Premium Reels, $350: two reels (Tom's guides) or one (Video styles page)? (number left out)
+- [ ] The third pricing guide (two of the files received were identical)
+- [ ] Make the code repository private, then push and publish both guides

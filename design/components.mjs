@@ -178,7 +178,7 @@ ${items.map((f) => `        <li><details><summary><h3>${esc(f.q)}</h3>${CHEV}</s
 export const pickCard = (p, name, body) => `        <li class="package${p.popular ? " is-selected" : ""}" data-pkg="${p.id}">
           <input class="package__select visually-hidden" type="radio" name="${name}" id="pick-${p.id}" value="${p.id}" aria-labelledby="pkg-name-${p.id}"${p.popular ? " checked" : ""}>
           <div class="package__body">
-            <div class="package__marker">${p.popular ? '<span class="eyebrow">Most popular</span>' : ""}</div>
+            <div class="package__marker">${p.popular ? `<span class="eyebrow">${esc(p.label || "Most popular")}</span>` : ""}</div>
             <h3 id="pkg-name-${p.id}">${esc(p.name)}</h3>
 ${body}
           </div>

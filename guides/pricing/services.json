@@ -1,0 +1,169 @@
+{
+  "_note": "One price list for every regional pricing guide. A price is the same everywhere unless it has an 'eastern' and a 'ct' value. From Tom Ludemann's guides, August 2026.",
+  "packages": [
+    {
+      "id": "starter",
+      "name": "Starter",
+      "price": {
+        "eastern": 499,
+        "ct": 425
+      },
+      "best_for": "The media every listing should have.",
+      "inclusions": [
+        "Up to 42 edited interior and exterior photos",
+        "Up to 10 edited drone photos",
+        "Detailed floor plans",
+        "Branded and unbranded property website"
+      ]
+    },
+    {
+      "id": "essentials",
+      "name": "Essentials",
+      "price": {
+        "eastern": 799,
+        "ct": 725
+      },
+      "best_for": "For everyday listings that need video.",
+      "inclusions": [
+        "Everything in Starter",
+        "Walkthrough video, about 45–90 seconds"
+      ]
+    },
+    {
+      "id": "signature",
+      "name": "Signature",
+      "price": {
+        "eastern": 1149,
+        "ct": 999
+      },
+      "best_for": "For exceptional properties and your personal brand.",
+      "popular": true,
+      "label": "Most booked",
+      "inclusions": [
+        "Everything in Starter",
+        "Platinum Video, about 1–2 minutes, with drone footage",
+        "You on camera, a voice-over, or both",
+        "Two vertical social media reels"
+      ]
+    }
+  ],
+  "photos": [
+    [
+      "Listing photos",
+      "Up to 42 edited interior and exterior photos, delivered the next business day. Friday shoots arrive Monday.",
+      {
+        "eastern": "$350",
+        "ct": "$275"
+      }
+    ],
+    [
+      "Exterior photos",
+      "Ground-level photos of the front and back, delivered the next business day.",
+      "$75"
+    ],
+    [
+      "Drone photos",
+      "The property and its surroundings from above. $200 when booked on their own.",
+      "$100 add-on"
+    ],
+    [
+      "Twilight photos",
+      "Shot at sunset, outside regular hours. First come, first served, so book early.",
+      "$250"
+    ],
+    [
+      "Floor plan",
+      "2D plan with approximate room sizes and total square footage. Under 1,500 sq ft: $100. 1,500 to 4,999: $150. 5,000 to 9,999: $200. 10,000 and up: $0.04 per sq ft. Based on the size we measure on site.",
+      "From $100"
+    ],
+    [
+      "Matterport 3D tour",
+      "Buyers can walk through the home from any device. Based on the size we measure on site.",
+      "From $250"
+    ],
+    [
+      "Zillow floor plan and 3D tour",
+      "Made for Zillow Showcase listings, which require it.",
+      "$250"
+    ]
+  ],
+  "video": [
+    [
+      "Platinum Video",
+      "A cinematic tour of about 1–2 minutes with drone footage, you on camera or a voice-over, and two vertical reels.",
+      "$700"
+    ],
+    [
+      "Platinum Video Plus",
+      "The Platinum Video plus footage of the town: its center, restaurants and shops.",
+      "$1,000+"
+    ],
+    [
+      "Walkthrough video",
+      "A simple tour of the interior and ground-level exterior, filmed on a stabilized iPhone. Horizontal or vertical.",
+      "$350"
+    ],
+    [
+      "Drone video",
+      "The property, its land and nearby landmarks from above.",
+      "$350"
+    ],
+    [
+      "Drone video with interior slideshow",
+      "45 seconds of exterior drone footage combined with your interior photos.",
+      "$350"
+    ],
+    [
+      "Reel",
+      "A vertical video of 15–20 seconds with the exterior and up to three rooms you choose. Two reels are $200.",
+      "$125"
+    ],
+    [
+      "Premium Reels",
+      "15–20 seconds each, with the exterior, 3–4 rooms and a short introduction from you on camera.",
+      "$350"
+    ]
+  ],
+  "editing": [
+    [
+      "Virtual twilight",
+      "Turns an exterior photo into a twilight scene.",
+      "$25 per image"
+    ],
+    [
+      "Virtual staging",
+      "Styled by our design team to match the furniture you prefer. Another angle of the same room is $35. Replacing furniture adds $15 per image.",
+      "$50 per image"
+    ],
+    [
+      "AI virtual staging",
+      "Instant or same-day designs. Good for quick turnarounds and testing styles.",
+      "$15 per image"
+    ],
+    [
+      "Furniture removal",
+      "Clears a room in the photo.",
+      "$30 per image"
+    ],
+    [
+      "Grass replacement",
+      "Up to 5 images.",
+      "Free"
+    ],
+    [
+      "Winter to summer edit",
+      "Changes the season in an exterior photo.",
+      "$15"
+    ],
+    [
+      "Advanced photo editing",
+      "The price depends on the edit.",
+      "$15+"
+    ],
+    [
+      "AI video edits",
+      "Priced by camera angle.",
+      "From $30 per angle"
+    ]
+  ]
+}

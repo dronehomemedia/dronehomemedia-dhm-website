@@ -238,3 +238,4 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
   .reel.is-entering, .sheet[open] .sheet__inner { animation: none; }
   .reel__link:hover .reel__frame img, .guide-card:hover .guide-card__media img { transform: none; }
 }
+.package__price + .package__list { margin-top: var(--s-16); }
