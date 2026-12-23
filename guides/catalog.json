@@ -1,0 +1,66 @@
+[
+  {
+    "id": "video-styles",
+    "title": "Video styles",
+    "summary": "Watch samples and see prices for all nine.",
+    "access": "listed",
+    "url": "/resources/video-styles/",
+    "pdf": "/assets/resources/pdf/dhm-video-styles.pdf"
+  },
+  {
+    "id": "social-media-packages",
+    "title": "Social media packages",
+    "summary": "We plan, create and post for you every month.",
+    "access": "listed",
+    "url": "/resources/social-media-packages/",
+    "pdf": "/assets/resources/pdf/dhm-social-media-packages.pdf"
+  },
+  {
+    "id": "video-credits",
+    "title": "Video credit plans",
+    "summary": "Book video often? Compare monthly plans.",
+    "access": "listed",
+    "url": "/resources/video-credits/",
+    "pdf": "/assets/resources/pdf/dhm-video-credits.pdf"
+  },
+  {
+    "id": "listing-concierge",
+    "title": "Listing Concierge",
+    "summary": "For Coldwell Banker agents: see your total cost.",
+    "access": "listed",
+    "url": "/resources/listing-concierge/",
+    "pdf": "/assets/resources/pdf/dhm-listing-concierge.pdf"
+  },
+  {
+    "id": "home-prep",
+    "title": "Home prep guide",
+    "summary": "Add your logo or name and share it with sellers.",
+    "access": "listed",
+    "url": "/home-preparation",
+    "pdf": null
+  },
+  {
+    "id": "app",
+    "title": "DHM app",
+    "summary": "Download your media and place orders from your phone.",
+    "access": "listed",
+    "url": "/resources/app/",
+    "pdf": "/assets/resources/pdf/dhm-app.pdf"
+  },
+  {
+    "id": "working-with-dhm",
+    "title": "Working with DHM",
+    "summary": "Booking, shoot day, delivery times and fees.",
+    "access": "listed",
+    "url": "/working-with-drone-home-media",
+    "pdf": "/assets/resources/pdf/dhm-working-with-dhm.pdf"
+  },
+  {
+    "id": "faqs",
+    "title": "FAQs",
+    "summary": "Short answers about booking, shoots and media.",
+    "access": "listed",
+    "url": "/frequently-asked-questions",
+    "pdf": "/assets/resources/pdf/dhm-faqs.pdf"
+  }
+]

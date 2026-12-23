@@ -8,13 +8,13 @@
 import { cpSync, rmSync, mkdirSync, readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
-import { guides } from "../design/components.mjs";
+import { allGuides } from "../design/components.mjs";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const out = process.argv[2] || join(root, "dist-resources");   // or: node scripts/export-resources.mjs <new folder>
 if (!process.argv[2]) rmSync(out, { recursive: true, force: true });
 mkdirSync(out);
-const own = ["resources", ...guides.filter((g) => g.path).map((g) => g.path.slice(1))];
+const own = ["resources", ...allGuides.filter((g) => g.path && !g.path.startsWith("/resources/")).map((g) => g.path.slice(1))];
 for (const p of [...own, "css", "js", "fonts", "assets/logo", "assets/resources", "assets/photos/og-home-2025-1200x630.jpg", "favicon.svg", "favicon-32.png", "favicon-180.png", "favicon-512.png"])
   cpSync(join(root, p), join(out, p), { recursive: true });
 

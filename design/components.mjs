@@ -11,7 +11,15 @@ export const read = (p) => JSON.parse(readFileSync(join(root, p), "utf8"));
 export const hubContent = read("guides/hub/content.json");
 const order = hubContent.groups.flatMap((g) => g.guides);   // guides appear in this order everywhere
 export const contentOf = Object.fromEntries(order.map((id) => [id, read(`guides/${id}/content.json`)]));
-export const guides = order.map((id) => contentOf[id].guide);
+export const allGuides = order.map((id) => contentOf[id].guide);
+/* Link-only guides ("hidden": true) are left out of the hub, search and "Other guides". A guide with a "key" has it in its
+   web address and PDF name, so neither can be guessed. The key stays when a guide is shown again, so sent links keep working. */
+for (const g of allGuides) {
+  if (g.hidden && !/^[a-z0-9]{10,}$/.test(g.key || "")) throw new Error(`${g.id} is hidden, so it needs a "key": 10 or more random letters and numbers (try: openssl rand -hex 6)`);
+  if (g.key) { g.path = `/resources/${g.id}-${g.key}`; if (g.pdf) g.pdf = `/assets/resources/pdf/${pdfName(g)}.pdf`; }
+}
+export function pdfName(g) { return `dhm-${g.id}${g.key ? `-${g.key}` : ""}`; }
+export const guides = allGuides.filter((g) => !g.hidden);   // what visitors can find
 const booking = read("data/packages.json").booking_url;
 const SITE = "https://www.dronehomemedia.com";
 
@@ -24,11 +32,11 @@ export const ARROW = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor"
 export const CHEV = '<svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M3.5 6l4.5 4.5L12.5 6"/></svg>';
 export const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg>';
 export const gurl = (g) => g.path || `/resources/${g.id}/`;   // three guides keep the URLs they have on the current site
-export const guide = (id) => guides.find((g) => g.id === id);
+export const guide = (id) => allGuides.find((g) => g.id === id);
 export const partial = (n) => `<!-- @partial ${n} -->\n<!-- /@partial -->`;
 
 /* ---------- Shared pieces ---------- */
-export function page({ path, title, meta, crumbs, main, ld: more = [], js = [] }) {
+export function page({ path, title, meta, crumbs, main, ld: more = [], js = [], hidden = false }) {
   const url = `${SITE}${path}`;
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) };
   return `<!DOCTYPE html>
@@ -38,7 +46,7 @@ ${partial("head")}
 <script src="/js/resources.js" defer></script>${js.map((f) => `\n<script src="${f}" defer></script>`).join("")}
 <title>${esc(title)}</title>
 <meta name="description" content="${esc(meta)}">
-<link rel="canonical" href="${url}">
+${hidden ? '<meta name="robots" content="noindex, nofollow">' : `<link rel="canonical" href="${url}">`}
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Drone Home Media">
 <meta property="og:title" content="${esc(title)}">
@@ -120,7 +128,13 @@ ${guides.filter((g) => g.id !== id).map((g) => `        <li><a href="${gurl(g)}"
         <li><a href="/resources/">All resources ${ARROW}</a></li>
       </ul>` }, tone);
 
-export const pdfBtn = (g) => g.pdf ? `\n        <a class="button button--outline guide-hero__pdf" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
+/* Download the PDF, or send the page to a client (js/resources.js: share sheet on phones, copies the link elsewhere) */
+export const heroActions = (g) => `
+        <div class="guide-hero__actions">${pdfBtn(g)}
+          <button class="button button--outline" type="button" data-copy-link>Share link</button>
+          <span class="small" role="status" data-copy-done></span>
+        </div>`;
+export const pdfBtn = (g) => g.pdf ? `\n          <a class="button button--outline" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
 /* A whole guide: hero, section menu, sections, other guides, closing.
    list: [{ id, title, intro, menu, body }]   tone: background of the first section   media: picture or video beside the title
    top: a strip between the menu and the first section   after: anything that isn't a section (dialogs) */
@@ -132,14 +146,14 @@ export function guidePage(id, { lead, media, top = "", list, tone = "stone", aft
       <div>
         <a class="guide-hero__back" href="/resources/">Resources</a>
         <h1>${esc(g.h1)}</h1>
-        <p class="lead">${lead}</p>${pdfBtn(g)}
+        <p class="lead">${lead}</p>${heroActions(g)}
       </div>${media ? `\n${media}` : ""}
     </div>
   </div>${sectionMenu(list)}${top}${sections(list, tone)}
 ${after}${others(id, list.length % 2 ? flip(tone) : tone)}
 ${close}
 `;
-  return page({ path, title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js });
+  return page({ path, title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden });
 }
 
 export const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`

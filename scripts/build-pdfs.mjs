@@ -12,7 +12,7 @@ import { join } from "node:path";
 import { tmpdir } from "node:os";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-import { root, guides, contentOf, esc } from "../design/components.mjs";
+import { root, allGuides, contentOf, esc, pdfName } from "../design/components.mjs";
 import { css as tokens, token, regular } from "../design/tokens.mjs";
 
 const { chromium } = createRequire(import.meta.url)("playwright");
@@ -27,9 +27,9 @@ const out = join(root, "assets/resources/pdf"), tmp = mkdtempSync(join(tmpdir(),
 mkdirSync(out, { recursive: true });
 const browser = await chromium.launch();
 const DHM = "Drone Home Media · 617-410-6689 · dronehomemedia.com", LOGO = `<img src="${file("assets/logo/dhm-logo-wordmark-ink.svg")}" alt="Drone Home Media">`;
-const jobs = (await Promise.all(guides.map(async (g) => {
+const jobs = (await Promise.all(allGuides.map(async (g) => {
   const made = (await import(`../guides/${g.id}/pdf.mjs`)).default(contentOf[g.id]);
-  return [made].flat().map((v) => ({ name: `dhm-${g.id}`, brand: "dhm", cls: "", h1: g.h1, ...v }));
+  return [made].flat().map((v) => ({ name: pdfName(g), brand: "dhm", cls: "", h1: g.h1, ...v }));
 }))).flat().map((j) => ({ ...j, who: j.brand === "dhm" ? DHM : "", by: j.brand === "dhm" ? " | Drone Home Media" : "", mark: { dhm: LOGO, none: "", slot: '<div class="slot"></div>' }[j.brand] }));
 await Promise.all(jobs.map(async (j) => {
   const src = join(tmp, `${j.name}.html`);

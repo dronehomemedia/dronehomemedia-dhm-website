@@ -43,6 +43,17 @@
     if (input.value) search();   /* browser restored the field on Back */
   }
 
+  /* ---------- Share link: share sheet on phones, copied to the clipboard elsewhere ---------- */
+  var share = $("[data-copy-link]");
+  if (share) share.addEventListener("click", function () {
+    var url = location.origin + location.pathname, done = $("[data-copy-done]");
+    var say = function (t) { done.textContent = t; setTimeout(function () { done.textContent = ""; }, 4000); };
+    track("guide_share", { page: location.pathname });
+    if (navigator.share && window.matchMedia("(pointer: coarse)").matches) { navigator.share({ title: $("h1").textContent, url: url }).catch(function () {}); return; }
+    var fail = function () { window.prompt("Copy this link", url); };
+    if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, fail); else fail();
+  });
+
   /* ---------- Section menu: mark the section on screen ---------- */
   var nav = $("[data-guide-nav]");
   if (nav && "IntersectionObserver" in window) {
