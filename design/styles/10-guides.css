@@ -89,7 +89,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .price-list h3, .rule h3, .steps--4 h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-h4); margin-bottom: var(--s-4); }
 .price-list p { margin: 0; font-size: var(--fs-ui); line-height: 1.4; }
 .price-list strong { font-weight: 600; color: var(--ink); white-space: nowrap; }
-@media (min-width: 1024px) { .guide-section > .container > .price-list { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-64); } }
+@media (min-width: 1024px) { .guide-section > .container > .price-list:not(.price-list--one) { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-64); } }
 .rule { padding-top: var(--s-16); border-top: 1px solid var(--ink); }
 .rule p, .steps--4 p { margin: 0; }
 @media (min-width: 640px) { .steps--4 { grid-template-columns: repeat(2, 1fr); } }
@@ -239,3 +239,16 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
   .reel__link:hover .reel__frame img, .guide-card:hover .guide-card__media img { transform: none; }
 }
 .package__price + .package__list { margin-top: var(--s-16); }
+
+/* Welcome letter, next steps and short facts (Working with DHM) */
+.letter { display: grid; gap: var(--s-48); }
+.letter > div { max-width: var(--text-w); }
+.letter p { font-size: var(--fs-lead); }
+.letter__sign { margin: var(--s-24) 0 0; font-family: var(--font-serif); color: var(--ink); }
+.letter .proof__stats { grid-template-columns: repeat(2, 1fr); align-content: start; }
+@media (min-width: 1024px) { .letter { grid-template-columns: 7fr 5fr; gap: var(--s-96); } }
+.steps--next h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-h4); margin-bottom: var(--s-4); }
+.steps--next p { margin: 0; }
+.steps--next .arrow-link { margin-top: var(--s-8); }
+.letter .proof__stat { align-content: start; }
+.facts + .price-list, .price-list + .facts { margin-top: var(--s-48); }

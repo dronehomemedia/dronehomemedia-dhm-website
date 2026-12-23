@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.21 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.22 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -315,6 +315,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Section header (v1.19):** every section on every guide uses the same one: H2, left aligned, one to three plain words, then an optional one-line intro, then the same 32px gap (`--head-gap`) to the content. No eyebrow, no other size, no per-page spacing. Details belong in the intro, not the heading ("Shoot day" / "How long we'll be at the property."). The closing section keeps its centered pattern from 7A.
 - **Section menu (v1.17, v1.19):** on every guide and the hub, in the same place under the hero. It builds itself from the section headings, so labels and headings always match; a label may shorten a heading ("Orders" for "Find your orders") but not reword it. Plain text headings in a bar that stays under the header, never pills or anything that looks like a button. Muted text, Ink with a 2px Gold underline for the section on screen. Four labels at most, so the row fits a 375px phone without swiping. Pills are only for actions and filters.
 - **Sharing (v1.21):** every guide has an outline "Share link" button beside "Download PDF" in the hero. It opens the share sheet on phones and copies the link elsewhere.
+- **Working with DHM (v1.22):** the page new clients get after booking, and a reference for existing ones. Order: welcome letter with DHM's numbers, next steps, shoot day, delivery, why DHM (mission, press, client logos), changes and fees. Patterns: `letter`, `nextSteps` and `facts` (short facts in 2 or 3 columns) in `design/components.mjs`. Every claim comes from section 1 or the owner's policies.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
@@ -594,7 +595,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.21 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.22 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -639,6 +640,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.22** (2026-12-23): Working with DHM rebuilt as a welcome and onboarding page (owner request, section 8b).
 - **v1.21** (2026-12-23): Share link button on every guide, and link-only guides (owner request, section 8b).
 - **v1.20** (2026-12-23): Apple and Google Play logos on the app store buttons (owner request, section 6).
 - **v1.19** (2026-12-23): One section header and one section menu on every resource guide, with matching labels and the same spacing and title position (owner request, section 8b). All UI/UX rules and styles now live in `design/`, with every font, color, size and gap in `design/styles/01-tokens.css`; the PDFs and the logo tool read the same file. Each guide has its own folder in `guides/`. This document moved from `docs/` to `design/guidelines.md`.
@@ -677,4 +679,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.21 — Strict + Living Document. Use with every AI session.*
+*Version 1.22 — Strict + Living Document. Use with every AI session.*

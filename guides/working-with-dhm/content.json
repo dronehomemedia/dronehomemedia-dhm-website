@@ -3,28 +3,77 @@
     "id": "working-with-dhm",
     "path": "/working-with-drone-home-media",
     "title": "Working with DHM",
-    "h1": "Working with DHM",
+    "h1": "Welcome to Drone Home Media",
     "photo": "brand-team-kitchen",
     "pdf": "/assets/resources/pdf/dhm-working-with-dhm.pdf",
-    "summary": "Booking, shoot day, delivery times and fees.",
-    "meta": "What to expect when you work with Drone Home Media: how to book, how long a shoot takes, when your media arrives, and our cancellation and weather policy."
+    "summary": "New here? What to expect and what makes us different.",
+    "meta": "Just booked with Drone Home Media? What happens next, how shoot day works, when your media arrives, and what you get by working with us.",
+    "page_title": "Working With Us: What to Expect"
   },
-  "steps": [
+  "lead": "Your listing is in good hands. Here's what happens next, and what you can expect from us every time.",
+  "letter": [
+    "You have a listing to launch and a seller counting on you. Our job is to make the media the easy part.",
+    "We've worked with New England agents since 2015. Behind your shoot is a team of photographers, videographers, editors and schedulers, so one booking covers your photos, drone, video, floor plans and 3D tour.",
+    "Everything you need is on this page, whether this is your first shoot with us or your fiftieth. If something isn't here, call <a data-phone href=\"tel:+16174106689\">617-410-6689</a> and ask."
+  ],
+  "signature": "The Drone Home Media team",
+  "stats": [
     [
-      "Book",
-      "Order online, in the DHM app or through your client portal. We confirm every order by email."
+      "20,000+",
+      "projects completed"
     ],
     [
-      "Prepare the home",
-      "Send your seller the home prep guide, so the home is ready when we arrive."
+      "Since 2015",
+      "working with New England agents"
     ],
     [
-      "Shoot day",
+      "30+",
+      "team members"
+    ],
+    [
+      "5.0",
+      "on Google, from 30 reviews"
+    ]
+  ],
+  "next": [
+    [
+      "Look for our email",
+      "Your shoot is set once our scheduling team emails to confirm it. Check that the address, time and services are right.",
+      null
+    ],
+    [
+      "Send your seller the prep guide",
+      "A checklist for getting the home ready. Add your logo or name before you share it.",
+      [
+        "Open the home prep guide",
+        "home-prep"
+      ]
+    ],
+    [
+      "Get the DHM app",
+      "See your orders and download your media from your phone. Sign in with the email address we deliver your media to.",
+      [
+        "Get the app",
+        "app"
+      ]
+    ]
+  ],
+  "expect": [
+    [
+      "Before we arrive",
+      "The home should be photo-ready, with everything on the prep list done. Please make sure we can get inside at the start time."
+    ],
+    [
+      "Who's coming",
+      "One crew member for photos and a floor plan. Matterport or video adds a second, and sometimes a third for larger homes."
+    ],
+    [
+      "While we're there",
       "We photograph, film and measure the home in one visit."
     ],
     [
-      "Get your media",
-      "Photos, floor plans and Matterport arrive the next business day."
+      "If it rains",
+      "We can still shoot the interior, and often the exterior in light rain. In heavy rain, and for video, we move to a nicer day. There's no weather fee."
     ]
   ],
   "shoot": [
@@ -60,6 +109,57 @@
       "Complex edits and busy weeks can take longer",
       "3–5 business days"
     ]
+  ],
+  "after": [
+    [
+      "Where to find it",
+      "Everything is in your client portal and the DHM app, ready to download."
+    ],
+    [
+      "Need a change?",
+      "We can remove furniture and stray cords, green up the grass and turn a gray sky blue."
+    ],
+    [
+      "Need it sooner?",
+      "Complex edits and busy weeks can take longer. If it's urgent, call us."
+    ]
+  ],
+  "why": [
+    [
+      "One team, one booking",
+      "Photos, drone, video, floor plans, Matterport and virtual staging from one company. No juggling vendors."
+    ],
+    [
+      "Live the next day",
+      "Photos, floor plans and your property website arrive the next business day, so your listing doesn't wait."
+    ],
+    [
+      "True-to-life photos",
+      "We edit for accurate color, so buyers see the same home online and at the showing."
+    ],
+    [
+      "Your brand grows too",
+      "Get on camera in your listing videos, or have us run your social media."
+    ],
+    [
+      "People you can reach",
+      "Our scheduling team confirms every order, and you can call or email us with questions."
+    ],
+    [
+      "Fair when plans change",
+      "Rescheduling is free with 24 hours' notice, and always free for weather."
+    ]
+  ],
+  "mission": "To partner with real estate professionals to build stronger brands and grow their businesses through exceptional media and service.",
+  "press": [
+    "NBC Boston",
+    "CBS News Boston",
+    "The Boston Globe",
+    "Boston Herald",
+    "Mansion Global",
+    "Boston Magazine",
+    "Boston.com",
+    "New York Post"
   ],
   "fees": [
     [

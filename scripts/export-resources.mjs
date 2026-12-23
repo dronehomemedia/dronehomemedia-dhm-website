@@ -29,11 +29,10 @@ own.forEach((p) => (function walk(dir) {
       .replace(/^\s*<p><span class="todo">.*<\/p>\n/gm, "")
       .replace(/^\s*<form class="newsletter"[\s\S]*?<\/form>\n/gm, "");
     if (html.includes('class="todo"')) throw new Error(`unanswered TODO in ${f}`);
-    for (const m of html.matchAll(/\/assets\/photos\/[\w.\/-]+\.(?:webp|avif|jpg|mp4)/g)) photos.add(m[0]);
+    for (const m of html.matchAll(/\/assets\/(?:photos|logos)\/[\w.\/-]+\.(?:webp|avif|jpg|png|mp4)/g)) photos.add(m[0]);
     writeFileSync(f, html);
   }
 })(join(out, p)));
-mkdirSync(join(out, "assets/photos/portfolio"), { recursive: true });
 for (const p of photos) cpSync(join(root, p), join(out, p));
 
 writeFileSync(join(out, "_redirects"), `/  /resources/  302

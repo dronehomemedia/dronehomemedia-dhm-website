@@ -153,7 +153,7 @@ export function guidePage(id, { lead, media, top = "", list, tone = "stone", aft
 ${after}${others(id, list.length % 2 ? flip(tone) : tone)}
 ${close}
 `;
-  return page({ path, title: `${g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden });
+  return page({ path, title: `${g.page_title || g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden });
 }
 
 export const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`
@@ -169,6 +169,19 @@ ${rows.map(([h, ...v]) => `            <tr><th scope="row">${esc(h)}</th>${v.map
         </table>
       </div>`;
 }
+/* Short facts side by side: a title and a line or two each */
+export const facts = (items, cols = 3) => `      <ul class="grid grid--${cols} plain-list facts">
+${items.map(([t, d]) => `        <li class="rule"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("\n")}
+      </ul>`;
+/* Numbered next steps, each with an optional link: [title, text, [label, href]] */
+export const nextSteps = (items) => `      <ol class="steps steps--next">
+${items.map(([t, d, link]) => `        <li><h3>${esc(t)}</h3><p>${esc(d)}</p>${link ? `<a class="arrow-link" href="${link[1]}">${esc(link[0])} ${ARROW}</a>` : ""}</li>`).join("\n")}
+      </ol>`;
+/* A letter to the reader, with DHM's numbers beside it */
+export const letter = (paragraphs, signature, stats) => `      <div class="letter">
+        <div>${paragraphs.map((p) => `<p>${p}</p>`).join("")}<p class="letter__sign">${esc(signature)}</p></div>
+        <ul class="proof__stats">${stats.map(([n, l]) => `<li class="proof__stat"><span class="proof__number">${esc(n)}</span><span class="proof__label">${esc(l)}</span></li>`).join("")}</ul>
+      </div>`;
 export const steps = (items) => `      <ol class="steps steps--4">
 ${items.map(([t, d]) => `        <li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("\n")}
       </ol>`;

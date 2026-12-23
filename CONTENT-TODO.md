@@ -54,3 +54,8 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [x] Premium Reels, $350: one 45-second reel or two 20-second reels (owner)
 - [ ] The third pricing guide (two of the files received were identical)
 - [x] Publish both guides link-only, with the repository still public (owner)
+
+## Working with DHM welcome page (2026-12-23)
+- [ ] Approve the wording → `guides/working-with-dhm/content.json`
+- [ ] Two or three Google reviews to add under "Why DHM", with agent name and brokerage
+- [ ] Optional: sign the letter with a name and photo instead of "The Drone Home Media team"

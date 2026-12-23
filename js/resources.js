@@ -69,6 +69,7 @@
     };
     var obs = new IntersectionObserver(mark, { rootMargin: "0px 0px -60% 0px" });
     $$(".guide-section").forEach(function (p) { obs.observe(p); });
+    window.addEventListener("scrollend", mark);   /* a jump can skip past sections */
   }
 
   /* ---------- Video styles: filter by goal ---------- */
