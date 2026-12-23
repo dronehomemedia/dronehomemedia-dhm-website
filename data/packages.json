@@ -68,7 +68,7 @@
       "inclusions": [
         "Everything in Starter, plus the 1–2 minute cinematic Platinum Video and two vertical social reels"
       ],
-      "delivery": "Photos next business day · video and reels in 3–5 business days"
+      "delivery": "Photos next business day · reels in 2–3 business days, video in 3–5"
     }
   ],
   "comparison": [
@@ -81,7 +81,7 @@
     { "feature": "Agent on camera or voice-over", "values": [null, null, "Optional"] },
     { "feature": "Vertical social media reels", "values": [null, null, "2"] },
     { "feature": "Photos, floor plans and website", "values": ["Next business day", "Next business day", "Next business day"] },
-    { "feature": "Video and reels", "values": [null, "3–5 business days", "3–5 business days"] }
+    { "feature": "Video and reels", "values": [null, "3–5 business days", "Reels 2–3 business days, video 3–5"] }
   ],
   "addons": [
     {
