@@ -482,7 +482,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 - Email: dronehomemedia@gmail.com **[CONFIRM: domain email]**
 - Address: 32 John H. Finley III Way, Framingham, MA 01701 (confirmed; matches the Google Business Profile). Update any directory listing that still shows Sturbridge.
 - Hours: Monday to Friday, 9 AM to 5 PM (owner, 2026-12-23). The Google Business Profile showed 8 AM on Monday; update it to match. Never promise a person "anytime".
-- Team: every team member is a W-2 employee, no contractors (owner, 2026-12-23).
+- Team: all employees, no contractors. Write "a full staff of employees", never "W-2" (owner, 2026-12-23).
 - "Next day" always means the next business day, so write "next business day", or say "on business days" right beside it.
 - Booking platform: Aryeo. Order form: https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d
 - Client log in: https://listings.dronehomemedia.com/login
