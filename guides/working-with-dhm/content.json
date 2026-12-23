@@ -3,20 +3,28 @@
     "id": "working-with-dhm",
     "path": "/working-with-drone-home-media",
     "title": "Working with DHM",
-    "h1": "Welcome to Drone Home Media",
+    "h1": "You're booked with Drone Home Media",
     "photo": "brand-team-kitchen",
     "pdf": "/assets/resources/pdf/dhm-working-with-dhm.pdf",
-    "summary": "New here? What to expect and what makes us different.",
-    "meta": "Just booked with Drone Home Media? What happens next, how shoot day works, when your media arrives, and what you get by working with us.",
-    "page_title": "Working With Us: What to Expect"
+    "summary": "Just booked? What to do now, and what to expect.",
+    "meta": "Just booked your first shoot with Drone Home Media? Three quick things to do before shoot day, when your media arrives, and how changes work.",
+    "page_title": "You're Booked: What to Expect"
   },
-  "lead": "Your listing is in good hands. Here's what happens next, and what you can expect from us every time.",
-  "letter": [
-    "You have a listing to launch and a seller counting on you. Our job is to make the media the easy part.",
-    "We've worked with New England agents since 2015. Behind your shoot is a team of photographers, videographers, editors and schedulers, so one booking covers your photos, drone, video, floor plans and 3D tour.",
-    "Everything you need is on this page, whether this is your first shoot with us or your fiftieth. If something isn't here, call <a data-phone href=\"tel:+16174106689\">617-410-6689</a> and ask."
-  ],
-  "signature": "The Drone Home Media team",
+  "lead": "Your listing is in good hands. Here is how to get the most out of your first shoot with us—and what you can expect from start to finish.",
+  "hero": {
+    "photo": "estate-twilight-aerial",
+    "video": null
+  },
+  "letter": {
+    "title": "Glad to have you with us",
+    "body": [
+      "You have a listing to launch and a seller counting on you. Our job is to make the media the easiest part of the week—and make you look like the sharpest agent in the market when you hand your seller the finished link.",
+      "Since 2015, we've completed more than 20,000 shoots for New England agents. Behind your booking is a full W-2 team of photographers, videographers, editors, and schedulers—so you get one crew, one point of contact, and next-business-day delivery on photos, floor plans, and your property website.",
+      "Everything you need before shoot day is below. If a question comes up at any point, call us directly at 617-410-6689—a real person on our team will pick up."
+    ],
+    "signature": "— The Drone Home Media team",
+    "team_photo": null
+  },
   "stats": [
     [
       "20,000+",
@@ -24,40 +32,60 @@
     ],
     [
       "Since 2015",
-      "working with New England agents"
+      "serving New England agents"
     ],
     [
       "30+",
-      "team members"
+      "in-house team members"
     ],
     [
-      "5.0",
-      "on Google, from 30 reviews"
+      "Next day",
+      "photos, floor plans & property website"
     ]
   ],
-  "next": [
-    [
-      "Look for our email",
-      "Your shoot is set once our scheduling team emails to confirm it. Check that the address, time and services are right.",
-      null
-    ],
-    [
-      "Send your seller the prep guide",
-      "A checklist for getting the home ready. Add your logo or name before you share it.",
+  "press": [
+    "NBC Boston",
+    "CBS News Boston",
+    "The Boston Globe",
+    "Boston Herald",
+    "Mansion Global",
+    "Boston Magazine",
+    "Boston.com",
+    "New York Post"
+  ],
+  "quotes": [],
+  "quotes_wanted": [
+    "Short quote from a local agent about seller reaction or speed. Agent name, brokerage",
+    "Short quote about crew professionalism or one-stop booking. Agent name, brokerage",
+    "Short quote about next-day delivery or photo quality. Agent name, brokerage"
+  ],
+  "next": {
+    "title": "Three quick things before shoot day",
+    "intro": "Take five minutes today so shoot day runs smoothly.",
+    "steps": [
       [
-        "Open the home prep guide",
-        "home-prep"
-      ]
-    ],
-    [
-      "Get the DHM app",
-      "See your orders and download your media from your phone. Sign in with the email address we deliver your media to.",
+        "Double-check your confirmation email",
+        "You should already have your confirmation email from our scheduling team. Give the address, start time, access notes, and service list a quick look. Want to add a floor plan, drone, or a quick reel while our crew is already at the house? Just reply to that email at least 24 hours before the shoot and we'll bundle it into the same visit.",
+        null
+      ],
       [
-        "Get the app",
-        "app"
+        "Send your seller the home prep guide",
+        "This is the fastest way to look on top of your launch before we even arrive. Add your logo or name to the checklist and send it to your seller today so the home is photo-ready.",
+        [
+          "Open the home prep guide",
+          "home-prep"
+        ]
+      ],
+      [
+        "Get the DHM app",
+        "Track your order and download your finished media straight from your phone. Sign in using the email address on your booking.",
+        [
+          "Get the app",
+          "app"
+        ]
       ]
     ]
-  ],
+  },
   "expect": [
     [
       "Before we arrive",
@@ -113,54 +141,52 @@
   "after": [
     [
       "Where to find it",
-      "Everything is in your client portal and the DHM app, ready to download."
+      "Everything is delivered to your client portal and the DHM app, ready to download and share with your seller."
     ],
     [
-      "Need a change?",
-      "We can remove furniture and stray cords, green up the grass and turn a gray sky blue."
+      "Need a touch-up or change?",
+      "We can remove stray cords or clutter, green up the grass, and turn a gray sky blue.",
+      "how to request an edit, with price and turnaround"
     ],
     [
-      "Need it sooner?",
-      "Complex edits and busy weeks can take longer. If it's urgent, call us."
+      "On a tight listing deadline?",
+      "Let us know before shoot day if you have a hard MLS or open-house deadline. Call 617-410-6689 and our scheduling team will tell you what's possible."
     ]
   ],
-  "why": [
-    [
-      "One team, one booking",
-      "Photos, drone, video, floor plans, Matterport and virtual staging from one company. No juggling vendors."
-    ],
-    [
-      "Live the next day",
-      "Photos, floor plans and your property website arrive the next business day, so your listing doesn't wait."
-    ],
-    [
-      "True-to-life photos",
-      "We edit for accurate color, so buyers see the same home online and at the showing."
-    ],
-    [
-      "Your brand grows too",
-      "Get on camera in your listing videos, or have us run your social media."
-    ],
-    [
-      "People you can reach",
-      "Our scheduling team confirms every order, and you can call or email us with questions."
-    ],
-    [
-      "Fair when plans change",
-      "Rescheduling is free with 24 hours' notice, and always free for weather."
+  "why": {
+    "title": "Why agents stay with DHM",
+    "intro": "Built to make every listing launch faster and easier—not just this one.",
+    "reasons": [
+      [
+        "One team, one booking",
+        "Photos, drone, video, floor plans, Matterport, and virtual staging in a single visit. No juggling vendors."
+      ],
+      [
+        "Live the next day",
+        "Photos, floor plans, and your property website arrive the next business day so your listing doesn't wait."
+      ],
+      [
+        "True-to-life photos",
+        "Edited for accurate color and light, so buyers see the same home online and at the showing."
+      ],
+      [
+        "Built for your brand too",
+        "Step on camera in your listing videos, or lean on our team for ongoing social media and brand content."
+      ],
+      [
+        "People you can actually reach",
+        "Our local scheduling team confirms every order, and you can call or email a real person anytime."
+      ],
+      [
+        "Fair when plans change",
+        "Rescheduling is free with 24 hours' notice, and always free for bad weather."
+      ]
     ]
-  ],
-  "mission": "To partner with real estate professionals to build stronger brands and grow their businesses through exceptional media and service.",
-  "press": [
-    "NBC Boston",
-    "CBS News Boston",
-    "The Boston Globe",
-    "Boston Herald",
-    "Mansion Global",
-    "Boston Magazine",
-    "Boston.com",
-    "New York Post"
-  ],
+  },
+  "policies": {
+    "title": "Our promise—and how changes work",
+    "promise": "Real estate schedules shift. We'll never charge you for bad weather, we'll never charge you to reschedule with 24 hours' notice, and you'll always have a real person on our team to call if plans move."
+  },
   "fees": [
     [
       "Cancel or reschedule 24 hours ahead or more",

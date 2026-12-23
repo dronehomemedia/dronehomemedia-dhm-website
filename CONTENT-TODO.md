@@ -55,7 +55,11 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] The third pricing guide (two of the files received were identical)
 - [x] Publish both guides link-only, with the repository still public (owner)
 
-## Working with DHM welcome page (2026-12-23)
-- [ ] Approve the wording → `guides/working-with-dhm/content.json`
-- [ ] Two or three Google reviews to add under "Why DHM", with agent name and brokerage
+## Working with DHM welcome page (2026-12-23) → `guides/working-with-dhm/content.json`
+- [x] Wording (owner's brief, 2026-12-23)
 - [x] Letter stays signed "The Drone Home Media team" (owner, 2026-12-23)
+- [ ] Real DHM team photo, for beside the letter → `letter.team_photo`
+- [ ] Three client quotes with agent name and brokerage: seller reaction or speed, crew or one-stop booking, next-day delivery or photo quality → `quotes`
+- [ ] How to request an edit, with price and turnaround → `after`
+- [ ] Welcome video for the hero → `hero.video`
+- [ ] Optional: a quality or reshoot promise → `policies.promise`

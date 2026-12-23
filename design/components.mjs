@@ -36,7 +36,7 @@ export const guide = (id) => allGuides.find((g) => g.id === id);
 export const partial = (n) => `<!-- @partial ${n} -->\n<!-- /@partial -->`;
 
 /* ---------- Shared pieces ---------- */
-export function page({ path, title, meta, crumbs, main, ld: more = [], js = [], hidden = false }) {
+export function page({ path, title, meta, crumbs, main, ld: more = [], js = [], hidden = false, bar = "booking-bar" }) {
   const url = `${SITE}${path}`;
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) };
   return `<!DOCTYPE html>
@@ -67,7 +67,7 @@ ${partial("header")}
 ${main}
 </main>
 ${partial("footer")}
-${partial("booking-bar")}
+${partial(bar)}
 </body>
 </html>
 `;
@@ -88,11 +88,13 @@ const flip = (tone) => (tone === "stone" ? "white" : "stone");
 export const sections = (list, tone = "stone") => list.map((s, i) => section(s, i % 2 ? flip(tone) : tone)).join("");
 
 /* The section menu builds itself from the section titles. menu: a shorter label (it must use the title's own words),
-   or false to leave a section out. Four labels fit a phone without swiping. */
-export function sectionMenu(list) {
+   or false to leave a section out. Four labels fit a phone without swiping. own: the owner set this page's labels, up to five,
+   and they need not match the headings (the row then swipes on small phones). */
+export function sectionMenu(list, own = false) {
   const items = list.filter((s) => s.menu !== false).map((s) => [s.id, s.menu || s.title, s.title]);
-  if (items.length > 4) throw new Error(`section menu: ${items.length} labels, four is the most (${items.map((x) => x[1]).join(", ")})`);
-  for (const [, label, title] of items) if (!title.toLowerCase().includes(label.toLowerCase())) throw new Error(`section menu: "${label}" is not part of the heading "${title}"`);
+  const most = own ? 5 : 4;
+  if (items.length > most) throw new Error(`section menu: ${items.length} labels, ${most} is the most (${items.map((x) => x[1]).join(", ")})`);
+  if (!own) for (const [, label, title] of items) if (!title.toLowerCase().includes(label.toLowerCase())) throw new Error(`section menu: "${label}" is not part of the heading "${title}"`);
   return `
   <nav class="guide-nav" aria-label="On this page" data-guide-nav>
     <div class="container">
@@ -135,25 +137,38 @@ export const heroActions = (g) => `
           <span class="small" role="status" data-copy-done></span>
         </div>`;
 export const pdfBtn = (g) => g.pdf ? `\n          <a class="button button--outline" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
+/* One gold button, with the PDF and share link as quiet text links under it. For a page with one thing to do first */
+export const heroCta = (g, label, href) => `
+        <div class="guide-hero__actions"><a class="button button--gold" href="${href}">${esc(label)}</a></div>
+        <p class="guide-hero__links"><a href="${esc(g.pdf)}" download>Download PDF</a><span aria-hidden="true">·</span><button type="button" data-copy-link>Share link</button><span class="small" role="status" data-copy-done></span></p>`;
+/* The 16:9 box beside a title. It holds a photo until there is a video, and keeps its size and place either way.
+   video: { "src": "...", "title": "...", "poster": "..." }. An .mp4 plays in the page; any other address is an embed (Vimeo, YouTube, Wistia) */
+export function heroMedia({ photo, video }) {
+  if (!video) return `<!-- @photo ${photo} ratio-16x9 eager -->\n<!-- /@photo -->`;
+  const inner = /\.mp4($|\?)/.test(video.src)
+    ? `<video controls playsinline preload="none"${video.poster ? ` poster="${esc(video.poster)}"` : ""} src="${esc(video.src)}" aria-label="${esc(video.title)}"></video>`
+    : `<iframe src="${esc(video.src)}" title="${esc(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+  return `<div class="media ratio-16x9">${inner}</div>`;
+}
 /* A whole guide: hero, section menu, sections, other guides, closing.
    list: [{ id, title, intro, menu, body }]   tone: background of the first section   media: picture or video beside the title
+   back: false hides the link to Resources   actions: replaces the two hero buttons   ownMenu: see sectionMenu   bar: the phone bar (partials/)
    top: a strip between the menu and the first section   after: anything that isn't a section (dialogs) */
-export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js }) {
+export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js, back = true, actions, ownMenu = false, bar }) {
   const g = guide(id), path = g.path || `/resources/${id}`;
   const main = `
   <div class="guide-hero${media ? " guide-hero--media" : ""}">
     <div class="container">
       <div>
-        <a class="guide-hero__back" href="/resources/">Resources</a>
-        <h1>${esc(g.h1)}</h1>
-        <p class="lead">${lead}</p>${heroActions(g)}
+${back ? `        <a class="guide-hero__back" href="/resources/">Resources</a>\n` : ""}        <h1>${esc(g.h1)}</h1>
+        <p class="lead">${lead}</p>${actions || heroActions(g)}
       </div>${media ? `\n${media}` : ""}
     </div>
-  </div>${sectionMenu(list)}${top}${sections(list, tone)}
+  </div>${sectionMenu(list, ownMenu)}${top}${sections(list, tone)}
 ${after}${others(id, list.length % 2 ? flip(tone) : tone)}
 ${close}
 `;
-  return page({ path, title: `${g.page_title || g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden });
+  return page({ path, title: `${g.page_title || g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden, bar });
 }
 
 export const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`
@@ -169,19 +184,40 @@ ${rows.map(([h, ...v]) => `            <tr><th scope="row">${esc(h)}</th>${v.map
         </table>
       </div>`;
 }
-/* Short facts side by side: a title and a line or two each */
+/* DHM's number inside a sentence becomes a link that calls */
+const withPhone = (t) => esc(t).replace("617-410-6689", '<a data-phone href="tel:+16174106689"><strong>617-410-6689</strong></a>');
+/* Missing content. [TODO] lines and wanted() blocks show in the project and are left out of the published copy (scripts/export-resources.mjs) */
+const todoLine = (t) => `\n          <p><span class="todo">[TODO: ${esc(t)}]</span></p>\n        `;
+const wanted = (html) => `<!-- wanted -->${html}<!-- /wanted -->`;
+/* Short facts side by side: a title, a line or two, and optionally what is still missing */
 export const facts = (items, cols = 3) => `      <ul class="grid grid--${cols} plain-list facts">
-${items.map(([t, d]) => `        <li class="rule"><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("\n")}
+${items.map(([t, d, missing]) => `        <li class="rule"><h3>${esc(t)}</h3><p>${withPhone(d)}</p>${missing ? todoLine(missing) : ""}</li>`).join("\n")}
       </ul>`;
 /* Numbered next steps, each with an optional link: [title, text, [label, href]] */
 export const nextSteps = (items) => `      <ol class="steps steps--next">
 ${items.map(([t, d, link]) => `        <li><h3>${esc(t)}</h3><p>${esc(d)}</p>${link ? `<a class="arrow-link" href="${link[1]}">${esc(link[0])} ${ARROW}</a>` : ""}</li>`).join("\n")}
       </ol>`;
-/* A letter to the reader, with DHM's numbers beside it */
-export const letter = (paragraphs, signature, stats) => `      <div class="letter">
-        <div>${paragraphs.map((p) => `<p>${p}</p>`).join("")}<p class="letter__sign">${esc(signature)}</p></div>
-        <ul class="proof__stats">${stats.map(([n, l]) => `<li class="proof__stat"><span class="proof__number">${esc(n)}</span><span class="proof__label">${esc(l)}</span></li>`).join("")}</ul>
+/* A letter to the reader, with a team photo (a data/portfolio.json id) and DHM's numbers beside it */
+export const letter = (paragraphs, signature, stats, photo) => `      <div class="letter">
+        <div>${paragraphs.map((p) => `<p>${withPhone(p)}</p>`).join("")}<p class="letter__sign">${esc(signature)}</p></div>
+        <div class="letter__side">${photo ? `<!-- @photo ${photo} ratio-3x2 -->\n<!-- /@photo -->` : wanted(`<div class="media media--placeholder ratio-3x2"><span class="todo">[TODO: DHM team photo]</span></div>`)}
+        <ul class="proof__stats">${stats.map(([n, l]) => `<li class="proof__stat"><span class="proof__number">${esc(n)}</span><span class="proof__label">${esc(l)}</span></li>`).join("")}</ul></div>
       </div>`;
+/* Brokerage logos, then press names */
+export const proofStrip = (press) => `      <div class="proof__clients">
+        <span class="eyebrow">Trusted by agents at</span>
+        <!-- @clients -->
+<!-- /@clients -->
+      </div>
+      <div class="proof__press">
+        <span class="eyebrow">As featured in</span>
+        <ul class="press-list">${press.map((p) => `<li>${esc(p)}</li>`).join("")}</ul>
+      </div>`;
+/* Client quotes, three across: { quote, name, brokerage }. Real ones only; until then the row lists what is wanted */
+export const quotes = (items, missing = []) => {
+  const row = (cards) => `<ul class="grid grid--3 review-cards">${cards.map((c) => `<li><figure class="review-card">${c}</figure></li>`).join("")}</ul>`;
+  return items.length ? row(items.map((q) => `<blockquote>“${esc(q.quote)}”</blockquote><figcaption>${esc(q.name)}, ${esc(q.brokerage)}</figcaption>`)) : wanted(row(missing.map((m) => `<span class="todo">[TODO: ${esc(m)}]</span>`)));
+};
 export const steps = (items) => `      <ol class="steps steps--4">
 ${items.map(([t, d]) => `        <li><h3>${esc(t)}</h3><p>${esc(d)}</p></li>`).join("\n")}
       </ol>`;

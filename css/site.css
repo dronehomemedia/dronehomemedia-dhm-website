@@ -394,6 +394,7 @@ h1 .todo, h2 .todo, h3 .todo { font-size: inherit; font-family: var(--font-serif
   object-fit: cover;
 }
 .media > picture { display: block; width: 100%; height: 100%; }
+.media > iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
 .ratio-3x2 { aspect-ratio: 3 / 2; }
 .ratio-16x9 { aspect-ratio: 16 / 9; }
 .ratio-4x5 { aspect-ratio: 4 / 5; }
@@ -1229,6 +1230,9 @@ blockquote { hanging-punctuation: first last; }
 .guide-hero h1 { max-width: 880px; }
 .guide-hero .lead { margin-bottom: 0; }
 .guide-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12); margin-top: var(--s-24); }
+.guide-hero__links { display: flex; flex-wrap: wrap; align-items: center; gap: 0 var(--s-8); margin: var(--s-8) 0 0; font-size: var(--fs-ui); color: var(--muted); }
+.guide-hero__links a, .guide-hero__links button { display: inline-flex; align-items: center; min-height: var(--tap); padding: 0; border: 0; background: none; font: inherit; color: var(--muted); text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+.guide-hero__links a:hover, .guide-hero__links button:hover { color: var(--ink); }
 .guide-hero__back { display: inline-flex; align-items: center; min-height: var(--tap); margin-bottom: var(--s-8); font-weight: 600; font-size: var(--fs-ui); }
 @media (min-width: 1024px) {
   .guide-hero { padding: var(--s-64) 0 var(--s-40); }
@@ -1243,6 +1247,7 @@ blockquote { hanging-punctuation: first last; }
 .guide-nav { position: sticky; top: var(--header-h); z-index: 30; background: var(--white); border-bottom: 1px solid var(--silver); }
 .guide-nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-24); overflow-x: auto; scrollbar-width: none; }
 .guide-nav__list:has(li:nth-child(4)) { justify-content: space-between; gap: var(--s-12); }   /* four labels share a phone's width */
+@media (max-width: 639px) { .guide-nav__list:has(li:nth-child(5)) { justify-content: flex-start; margin-right: calc(-1 * var(--s-24)); padding-right: var(--s-24); } }   /* five labels run to the screen edge, so the last one shows there is more */
 .guide-nav__list::-webkit-scrollbar { display: none; }
 .guide-nav__list li { flex: none; }
 .guide-nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 2px solid transparent; font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
@@ -1469,6 +1474,11 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .letter > div { max-width: var(--text-w); }
 .letter p { font-size: var(--fs-lead); }
 .letter__sign { margin: var(--s-24) 0 0; font-family: var(--font-serif); color: var(--ink); }
+.letter__side { display: grid; gap: var(--s-32); align-content: start; }
+.letter a, .facts a { white-space: nowrap; }
+.letter + .proof__clients { margin-top: var(--s-64); }
+.proof__clients + .proof__press { margin-top: var(--s-32); }
+.proof__press ~ .review-cards { margin: var(--s-48) 0 0; }
 .letter .proof__stats { grid-template-columns: repeat(2, 1fr); align-content: start; }
 @media (min-width: 1024px) { .letter { grid-template-columns: 7fr 5fr; gap: var(--s-96); } }
 .steps--next h3 { font-family: var(--font-sans); font-weight: 600; font-size: var(--fs-h4); margin-bottom: var(--s-4); }

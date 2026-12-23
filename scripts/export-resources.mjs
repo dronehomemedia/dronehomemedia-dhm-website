@@ -24,8 +24,9 @@ own.forEach((p) => (function walk(dir) {
     const f = join(dir, n);
     if (statSync(f).isDirectory()) { walk(f); continue; }
     if (!n.endsWith(".html")) continue;
-    // Left out of the standalone copy: unanswered [TODO] lines, and the newsletter form (it belongs to the main site)
+    // Left out of the standalone copy: unanswered [TODO] lines, blocks waiting for a photo or quotes, and the newsletter form (it belongs to the main site)
     const html = readFileSync(f, "utf8")
+      .replace(/<!-- wanted -->[\s\S]*?<!-- \/wanted -->/g, "")
       .replace(/^\s*<p><span class="todo">.*<\/p>\n/gm, "")
       .replace(/^\s*<form class="newsletter"[\s\S]*?<\/form>\n/gm, "");
     if (html.includes('class="todo"')) throw new Error(`unanswered TODO in ${f}`);
