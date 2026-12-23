@@ -39,8 +39,8 @@
       "in-house team members"
     ],
     [
-      "Next day",
-      "photos, floor plans & property website, on business days"
+      "Next business day",
+      "photos, floor plans & property website"
     ]
   ],
   "press": [
@@ -57,7 +57,7 @@
   "quotes_wanted": [
     "Short quote from a local agent about seller reaction or speed. Agent name, brokerage",
     "Short quote about crew professionalism or one-stop booking. Agent name, brokerage",
-    "Short quote about next-day delivery or photo quality. Agent name, brokerage"
+    "Short quote about next-business-day delivery or photo quality. Agent name, brokerage"
   ],
   "next": {
     "title": "Three quick things before shoot day",
@@ -162,7 +162,7 @@
         "Photos, drone, video, floor plans, Matterport, and virtual staging in a single visit. No juggling vendors."
       ],
       [
-        "Live the next day",
+        "Live the next business day",
         "Photos, floor plans, and your property website arrive the next business day so your listing doesn't wait."
       ],
       [

@@ -362,12 +362,12 @@ Reference pages for agents. They inform first and sell second, so the answer com
 
 **Homepage order**:
 1. Hero: full-bleed real listing photo or video, H1, one-line value statement, "Book a shoot" + "Compare packages".
-2. Proof strip: 20,000+ homes · 2,000+ agents · Since 2015 · next-day delivery; press logos.
+2. Proof strip: 20,000+ homes · 2,000+ agents · Since 2015 · next-business-day delivery; press logos.
 3. Featured work: 3–6 listings from the portfolio, large images, property type + town.
 4. Packages component (section 10a).
 5. Services grid: Photography, Video, Drone, Twilight, Floor Plans, Matterport, Virtual Staging, Brand Marketing — each card links to its page.
 6. Testimonials: 3 agent quotes with name, brokerage and photo, plus Google rating.
-7. How it works: Book online → We shoot → Next-day delivery in your portal.
+7. How it works: Book online → We shoot → Next-business-day delivery in your portal.
 8. Service areas: regions linked to their pages.
 9. Client portal and app (short).
 10. Closing CTA on a dark section.
@@ -483,7 +483,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 - Address: 32 John H. Finley III Way, Framingham, MA 01701 (confirmed; matches the Google Business Profile). Update any directory listing that still shows Sturbridge.
 - Hours: Monday to Friday, 9 AM to 5 PM (owner, 2026-12-23). The Google Business Profile showed 8 AM on Monday; update it to match. Never promise a person "anytime".
 - Team: all employees, no contractors. Write "a full staff of employees", never "W-2" (owner, 2026-12-23).
-- "Next day" always means the next business day, so write "next business day", or say "on business days" right beside it.
+- Delivery: always write "next business day", never "next day" or "by morning" (owner, 2026-12-23).
 - Booking platform: Aryeo. Order form: https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d
 - Client log in: https://listings.dronehomemedia.com/login
 - Client portal: https://listings.dronehomemedia.com/portal

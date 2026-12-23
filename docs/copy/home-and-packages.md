@@ -69,7 +69,7 @@ The homepage leads with the work, proves it with numbers, then makes booking a p
 
 - **EYEBROW:** Photography
 - **H2:** True-to-life photos, the next business day.
-- **Body:** Interiors, exteriors and aerials, edited for accurate color and ready for the MLS by morning. Add twilight photos for listings that shine after dark.
+- **Body:** Interiors, exteriors and aerials, edited for accurate color and ready for the MLS the next business day. Add twilight photos for listings that shine after dark.
 - **Link:** See photography
 
 ### 6. Video \[Split A, photo on the right\]
@@ -90,7 +90,7 @@ The homepage leads with the work, proves it with numbers, then makes booking a p
 ### 8. How it works
 
 - **EYEBROW:** How it works
-- **H2:** Booked in minutes. Delivered by morning.
+- **H2:** Booked in minutes. Delivered the next business day.
 
 1. **Book online.** Pick a package and a time in the booking portal.
 2. **We shoot.** A DHM photographer captures the property, inside, outside and from the air.

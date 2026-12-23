@@ -260,4 +260,5 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .steps--next p { margin: 0; }
 .steps--next .arrow-link { margin-top: var(--s-8); }
 .letter .proof__stat { align-content: start; }
+.letter .proof__number { font-size: var(--fs-h3); }   /* smaller here, so "Next business day" fits */
 .facts + .price-list, .price-list + .facts { margin-top: var(--s-48); }
