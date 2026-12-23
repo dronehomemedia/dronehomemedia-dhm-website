@@ -10,7 +10,7 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [x] Home hero video (2025 reel, seconds 5–25) → `assets/photos/hero-home-2025-*`
 - [ ] Hero still image: confirm the town shown in the opening harbor aerial, for its alt text → `index.html`
 - [ ] Four Google reviews to feature (one for Home, three for Packages), with agent name and brokerage
-- [ ] Business hours for the footer and LocalBusiness schema
+- [x] Business hours: Monday to Friday, 9 to 5 (owner, 2026-12-23)
 - [x] Team size: "30+" everywhere (owner, 2026-12-23)
 - [ ] Social profile URLs (Instagram, Facebook, LinkedIn, YouTube)
 - [ ] What `/redfin` is for, and whether `/blog` or `/case-studies` is the real blog

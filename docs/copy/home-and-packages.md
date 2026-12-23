@@ -216,7 +216,7 @@ The header, mobile bar and footer read the same on every page; titles and descri
 
 - **Line under the logo:** Real estate photography, video and marketing across New England.
 - **Contact:** 32 John H. Finley III Way, Framingham, MA 01701 · 617-410-6689 · dronehomemedia@gmail.com
-- **Hours:** \[TODO: weekly hours\]
+- **Hours:** Monday to Friday, 9 AM to 5 PM
 - **Columns:** Services (Photography, Video, Drone, Floor plans, Matterport, Virtual staging, Packages) · Company (About, Our team, Service areas, FAQs, Blog, Contact) · Clients (Log in, Client portal, iPhone app, Home prep guide, Working with DHM)
 - **Newsletter heading:** Listing tips and DHM news
 - **Newsletter field label and button:** Email · Subscribe
@@ -247,7 +247,7 @@ Eleven gaps remain; the pages can be built now and show a TODO marker until each
 - [ ] Does price depend on home size?
 - [ ] Bad-weather policy for shoot day
 - [ ] Typical response time for the request form
-- [ ] Weekly business hours
+- [x] Weekly business hours
 - [ ] Hero image or clip, and property type and town for each featured photo
 
 ## Sources
