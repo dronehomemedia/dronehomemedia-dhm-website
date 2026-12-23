@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.17 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.18 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -319,7 +319,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - **Sheet:** a tile opens a full-screen White `<dialog>` with the playing video, a sample switcher, price, inclusions, "Book a shoot" and previous/next style. It opens only on request, has its own address (`/resources/video-styles#reels`), and closes with the button, Escape or the browser's Back.
   - Videos play whole, never cropped. Nothing loads until it is asked for.
 - **Existing URLs (v1.16):** the home prep guide, Working with DHM and FAQs are resource guides too, but stay at `/home-preparation`, `/working-with-drone-home-media` and `/frequently-asked-questions`.
-- **Home prep guide branding tool (v1.16):** the first section. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
+- **Home prep guide branding tool (v1.16, moved v1.18):** the last section, after the checklists. A short Stone strip under the hero ("Make it yours", outline button "Add your logo") jumps down to it. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
   - The agent's PDF and the unbranded one never mention DHM, including in the file details. Say "the photographer", not "our team", in that checklist.
   - The logo is handled in the browser and never uploaded (`js/brand-pdf.js`, with pdf-lib, loaded only when the form is used). Pale logos get an Ink block behind them.
 - **Data:** everything comes from `data/resources.json`, rendered by `scripts/build-resources.mjs`. Each guide has an outline "Download PDF" button in its hero. `scripts/build-pdfs.mjs` makes the PDFs from the same data (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
@@ -587,7 +587,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.17 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.18 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -632,6 +632,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.18** (2026-12-23): On the home prep guide, the checklist now comes first and the branding tool last, with a short strip at the top that jumps to it (owner request, section 8b).
 - **v1.17** (2026-12-23): The section menu on resource guides is now plain text headings instead of pills, with at most four labels (owner request, section 8b).
 - **v1.16** (2026-12-23): The home prep guide, Working with DHM and FAQs joined the resource guides, at their existing URLs. Agents can put their own logo or name on the home prep guide PDF (section 8b).
 - **v1.15** (2026-12-23): Every resource guide has a PDF, made from the same data. Reels are delivered in 2–3 business days, other video in 3–5 (owner).
@@ -666,4 +667,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.17 — Strict + Living Document. Use with every AI session.*
+*Version 1.18 — Strict + Living Document. Use with every AI session.*

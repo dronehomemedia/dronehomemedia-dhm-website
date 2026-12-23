@@ -363,7 +363,7 @@ ${L.needs.map(([id, t]) => `          <label><input type="checkbox" value="${id}
 }
 
 /* ---------- Home prep guide ----------
-   The branding tool comes first (js/brand-pdf.js), then the checklist itself. */
+   A short strip at the top jumps to the branding tool (js/brand-pdf.js), which sits after the checklist. */
 function homePrep() {
   const P = D.prep, T = "/assets/resources/pdf/";
   const tool = `      <div class="brander" data-brander data-template="${T}home-prep-template.pdf" data-title="Home prep guide">
@@ -388,6 +388,13 @@ function homePrep() {
         </div>
       </div>
       <p class="brander__other">Other versions: <a href="${T}home-prep-guide.pdf" download data-prep-download="plain">No branding (PDF)</a> <a href="${T}dhm-home-prep-guide.pdf" download data-prep-download="dhm">DHM branding (PDF)</a></p>`;
+  const strip = `
+  <section class="strip section--stone" aria-labelledby="strip-title">
+    <div class="container">
+      <div><h2 id="strip-title">Make it yours</h2><p>Add your logo or name and share this guide with your sellers.</p></div>
+      <a class="button button--outline" href="#brand">Add your logo</a>
+    </div>
+  </section>`;
   const list = (s) => `      <div class="prep">
         <div class="prep__groups prep__groups--${s.groups.length}">
 ${s.groups.map(([t, items]) => `          <div>${t ? `<h3>${esc(t)}</h3>` : ""}${inclusions(items)}</div>`).join("\n")}
@@ -395,11 +402,12 @@ ${s.groups.map(([t, items]) => `          <div>${t ? `<h3>${esc(t)}</h3>` : ""}$
         <div class="prep__photo"><!-- @photo ${s.photo} ratio-3x2 -->\n<!-- /@photo --></div>
       </div>`;
   return guidePage("home-prep", {
-    lead: "A checklist your seller can follow before the shoot. Add your logo or name, then send it as your own.",
-    nav: [["Your brand", "#brand"], ...P.sections.map((s) => [s.title, `#${s.id}`])],
-    body: section("brand", "stone", "Make it yours", tool) + P.sections.map((s, i) => section(s.id, i % 2 ? "stone" : "white", `${s.title} checklist`, list(s), s.intro ? esc(s.intro) : "")).join(""),
+    lead: "A checklist your seller can follow before the shoot.",
+    nav: [...P.sections.map((s) => [s.title, `#${s.id}`]), ["Your brand", "#brand"]],
+    body: strip + P.sections.map((s, i) => section(s.id, i % 2 ? "stone" : "white", `${s.title} checklist`, list(s), s.intro ? esc(s.intro) : "")).join("")
+      + section("brand", "stone", "Add your logo or name", tool, "Download the guide with your branding and send it to your sellers."),
     close: closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn),
-    lastTone: "white", js: ["/js/brand-pdf.js"],
+    lastTone: "stone", js: ["/js/brand-pdf.js"],
   });
 }
 

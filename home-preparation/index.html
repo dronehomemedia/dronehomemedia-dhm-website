@@ -103,45 +103,24 @@
     <div class="container">
       <a class="guide-hero__back" href="/resources/">Resources</a>
       <h1>Home prep guide</h1>
-      <p class="lead">A checklist your seller can follow before the shoot. Add your logo or name, then send it as your own.</p>
+      <p class="lead">A checklist your seller can follow before the shoot.</p>
     </div>
   </div>
   <nav class="guide-nav" aria-label="On this page" data-guide-nav>
     <div class="container">
       <ul class="guide-nav__list">
-        <li><a href="#brand">Your brand</a></li>
         <li><a href="#exterior">Exterior</a></li>
         <li><a href="#interior">Interior</a></li>
         <li><a href="#twilight">Twilight</a></li>
+        <li><a href="#brand">Your brand</a></li>
       </ul>
     </div>
   </nav>
 
-  <section class="section section--stone guide-section" id="brand" aria-labelledby="brand-title">
+  <section class="strip section--stone" aria-labelledby="strip-title">
     <div class="container">
-      <h2 id="brand-title">Make it yours</h2>
-      <div class="brander" data-brander data-template="/assets/resources/pdf/home-prep-template.pdf" data-title="Home prep guide">
-        <form class="brander__form" novalidate>
-          <div class="field">
-            <span class="label" id="logo-label">Your logo</span>
-            <label class="drop" data-drop><input class="visually-hidden" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" data-logo aria-labelledby="logo-label"><span><strong>Choose a file</strong><span class="drop__or"> or drop it here</span></span><span class="small">PNG, JPG or SVG</span></label>
-            <p class="brander__file small" aria-live="polite"><span data-logo-name></span> <button class="summary__clear" type="button" data-logo-clear hidden>Remove logo</button></p>
-          </div>
-          <div class="field"><label for="brand-name">Your name or team</label><input id="brand-name" type="text" autocomplete="name" maxlength="80" data-name></div>
-          <div class="field"><label for="brand-contact">Phone or email (optional)</label><input id="brand-contact" type="text" maxlength="80" data-contact></div>
-          <p class="field__error" role="alert" data-brand-error hidden></p>
-          <div class="button-row"><button class="button button--gold" type="submit">Download your guide</button><button class="button button--outline" type="button" data-share hidden>Share</button></div>
-          <p class="brander__done" role="status" data-brand-done hidden></p>
-          <p class="small brander__privacy">Your logo stays on your device. We don't upload or keep it.</p>
-        </form>
-        <div class="brander__paper" aria-hidden="true">
-          <img src="/assets/resources/home-prep-page.webp" width="1020" height="1320" alt="" decoding="async">
-          <span class="brander__empty">Your logo or name</span>
-          <canvas class="brander__head" data-brand-head></canvas>
-          <canvas class="brander__foot" data-brand-foot></canvas>
-        </div>
-      </div>
-      <p class="brander__other">Other versions: <a href="/assets/resources/pdf/home-prep-guide.pdf" download data-prep-download="plain">No branding (PDF)</a> <a href="/assets/resources/pdf/dhm-home-prep-guide.pdf" download data-prep-download="dhm">DHM branding (PDF)</a></p>
+      <div><h2 id="strip-title">Make it yours</h2><p>Add your logo or name and share this guide with your sellers.</p></div>
+      <a class="button button--outline" href="#brand">Add your logo</a>
     </div>
   </section>
   <section class="section section--white guide-section" id="exterior" aria-labelledby="exterior-title">
@@ -186,8 +165,36 @@
       </div>
     </div>
   </section>
+  <section class="section section--stone guide-section" id="brand" aria-labelledby="brand-title">
+    <div class="container">
+      <h2 id="brand-title">Add your logo or name</h2>
+      <p class="guide-section__intro">Download the guide with your branding and send it to your sellers.</p>
+      <div class="brander" data-brander data-template="/assets/resources/pdf/home-prep-template.pdf" data-title="Home prep guide">
+        <form class="brander__form" novalidate>
+          <div class="field">
+            <span class="label" id="logo-label">Your logo</span>
+            <label class="drop" data-drop><input class="visually-hidden" type="file" accept="image/png,image/jpeg,image/svg+xml,image/webp" data-logo aria-labelledby="logo-label"><span><strong>Choose a file</strong><span class="drop__or"> or drop it here</span></span><span class="small">PNG, JPG or SVG</span></label>
+            <p class="brander__file small" aria-live="polite"><span data-logo-name></span> <button class="summary__clear" type="button" data-logo-clear hidden>Remove logo</button></p>
+          </div>
+          <div class="field"><label for="brand-name">Your name or team</label><input id="brand-name" type="text" autocomplete="name" maxlength="80" data-name></div>
+          <div class="field"><label for="brand-contact">Phone or email (optional)</label><input id="brand-contact" type="text" maxlength="80" data-contact></div>
+          <p class="field__error" role="alert" data-brand-error hidden></p>
+          <div class="button-row"><button class="button button--gold" type="submit">Download your guide</button><button class="button button--outline" type="button" data-share hidden>Share</button></div>
+          <p class="brander__done" role="status" data-brand-done hidden></p>
+          <p class="small brander__privacy">Your logo stays on your device. We don't upload or keep it.</p>
+        </form>
+        <div class="brander__paper" aria-hidden="true">
+          <img src="/assets/resources/home-prep-page.webp" width="1020" height="1320" alt="" decoding="async">
+          <span class="brander__empty">Your logo or name</span>
+          <canvas class="brander__head" data-brand-head></canvas>
+          <canvas class="brander__foot" data-brand-foot></canvas>
+        </div>
+      </div>
+      <p class="brander__other">Other versions: <a href="/assets/resources/pdf/home-prep-guide.pdf" download data-prep-download="plain">No branding (PDF)</a> <a href="/assets/resources/pdf/dhm-home-prep-guide.pdf" download data-prep-download="dhm">DHM branding (PDF)</a></p>
+    </div>
+  </section>
 
-  <section class="section section--stone guide-section" id="other-guides" aria-labelledby="other-guides-title">
+  <section class="section section--white guide-section" id="other-guides" aria-labelledby="other-guides-title">
     <div class="container">
       <h2 id="other-guides-title">Other guides</h2>
       <ul class="areas">

@@ -1358,6 +1358,13 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
   .sheet__close { top: var(--s-24); right: var(--s-32); }
 }
 
+/* Short strip under a guide's hero that points to a tool further down the page */
+.strip { padding: var(--s-24) 0; }
+.strip .container { display: grid; gap: var(--s-16); justify-items: start; }
+.strip h2 { font-size: var(--fs-h3); margin-bottom: var(--s-4); }
+.strip p { margin: 0; }
+@media (min-width: 640px) { .strip .container { grid-template-columns: 1fr auto; align-items: center; gap: var(--s-32); } }
+
 /* Home prep guide: branding form beside a live preview of the page */
 .brander { display: grid; gap: var(--s-32); }
 .brander .field { margin-bottom: var(--s-16); }
