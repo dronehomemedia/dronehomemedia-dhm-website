@@ -202,62 +202,53 @@
     });
   });
 
-  /* ---------- Video series: pick a part, the next one follows, and jump to a moment ---------- */
+  /* ---------- Video series: play an example in the big player ---------- */
   $$("[data-series]").forEach(function (box) {
-    var v = $("video", box), picks = $$("[data-src]", box), parts = $$(".episodes--parts [data-src]", box), beats = $$("[data-seek]", box), now = 0;
-    var load = function (i, then) {
-      now = i;
-      picks.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
-      v.poster = picks[i].getAttribute("data-poster");
-      v.src = picks[i].getAttribute("data-src");
-      v.setAttribute("aria-label", $("strong", picks[i]).textContent);
-      if (then) v.addEventListener("loadedmetadata", then, { once: true });
-      var p = v.play(); if (p) p.catch(function () {});
-    };
-    var show = function () {
-      var r = v.getBoundingClientRect();
-      if (r.top < 0 || r.top > window.innerHeight / 2) v.scrollIntoView({ block: "center", behavior: "smooth" });
-    };
-    picks.forEach(function (b, i) { b.addEventListener("click", function () { load(i); show(); track("series_video", { video: $("strong", b).textContent }); }); });
-    v.addEventListener("ended", function () { if (now + 1 < parts.length) load(now + 1); });
-    beats.forEach(function (b) {
+    var v = $("video", box), picks = $$("[data-src]", box);
+    picks.forEach(function (b) {
       b.addEventListener("click", function () {
-        var t = Number(b.getAttribute("data-seek"));
-        if (now !== 0 || !v.readyState) load(0, function () { v.currentTime = t; });
-        else { v.currentTime = t; var p = v.play(); if (p) p.catch(function () {}); }
-        show();
+        picks.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+        v.poster = b.getAttribute("data-poster");
+        v.src = b.getAttribute("data-src");
+        v.setAttribute("aria-label", $("strong", b).textContent);
+        var p = v.play(), r = v.getBoundingClientRect();
+        if (p) p.catch(function () {});
+        if (r.top < 0 || r.top > window.innerHeight / 2) v.scrollIntoView({ block: "center", behavior: "smooth" });
+        track("series_video", { video: $("strong", b).textContent });
       });
-    });
-    v.addEventListener("timeupdate", function () {
-      var on = -1;
-      if (now === 0) beats.forEach(function (b, i) { if (v.currentTime >= Number(b.getAttribute("data-seek"))) on = i; });
-      beats.forEach(function (b, i) { b.classList.toggle("is-now", i === on && v.currentTime > 0); });
     });
   });
 
-  /* ---------- Scripts: a name and a town fill in every script; copy it or send it to us ---------- */
-  $$("[data-scripts]").forEach(function (box) {
-    var val = function (k) { return $('[data-fills="' + k + '"]', box).value.trim(); };
-    $$("[data-fills]", box).forEach(function (input) {
-      input.addEventListener("input", function () {
-        var k = input.getAttribute("data-fills");
-        $$('[data-fill="' + k + '"]', box).forEach(function (s) { s.textContent = val(k) || s.getAttribute("data-default"); });
-      });
+  /* ---------- Flip book: click, swipe or use the arrows to turn a page; it loops ---------- */
+  $$("[data-flipbook]").forEach(function (box) {
+    var pages = $$("[data-page]", box), stack = $(".flipbook__pages", box), nav = $(".flipbook__nav", box), at = 0, turning = null, x0 = null, swiped = false;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var mark = function () {
+      pages.forEach(function (p, i) { p.classList.toggle("is-open", i === at); });
+      $("[role=status]", nav).textContent = (at + 1) + " of " + pages.length;
+    };
+    var flip = function (d) {
+      if (turning) turning.finish();
+      var from = pages[at];
+      at = (at + d + pages.length) % pages.length;
+      var page = d > 0 ? from : pages[at];
+      if (still || !page.animate) { mark(); return; }
+      if (d > 0) mark();
+      page.classList.add("is-turning");
+      var flat = { transform: "rotateY(0deg)" }, over = { transform: "rotateY(-110deg)" };
+      var t = turning = page.animate(d > 0 ? [flat, over] : [over, flat], { duration: 600, easing: "cubic-bezier(0.4, 0, 0.2, 1)" });
+      t.onfinish = function () { if (turning === t) turning = null; page.classList.remove("is-turning"); mark(); };
+    };
+    box.classList.add("is-on"); nav.hidden = false; mark();
+    nav.addEventListener("click", function (e) { var b = e.target.closest("[data-flip]"); if (b) flip(Number(b.getAttribute("data-flip"))); });
+    stack.addEventListener("click", function (e) { if (!e.target.closest("a") && !swiped) flip(1); swiped = false; });
+    stack.addEventListener("pointerdown", function (e) { x0 = e.clientX; swiped = false; });
+    stack.addEventListener("pointerup", function (e) {
+      if (x0 !== null && Math.abs(e.clientX - x0) > 40) { swiped = true; flip(e.clientX < x0 ? 1 : -1); }
+      x0 = null;
     });
-    box.addEventListener("click", function (e) {
-      var copy = e.target.closest("[data-script-copy]"), mail = e.target.closest("[data-script-mail]");
-      if (!copy && !mail) return;
-      var sheet = $("[data-script]", (copy || mail).closest(".script")), title = $("h3", sheet).textContent;
-      if (mail) {
-        mail.href = mail.href.split("?")[0] + "?subject=" + encodeURIComponent("Video series idea: " + title) + "&body=" + encodeURIComponent("Hi DHM,\r\n\r\nI'd like to make this series: " + title + "\r\n\r\nName: " + val("name") + "\r\nTown: " + val("town") + "\r\nBrokerage:\r\nPhone:\r\nDates that work:\r\n");
-        track("script_email", { script: sheet.getAttribute("data-script") });
-        return;
-      }
-      var say = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = "Copy script"; }, 2000); };
-      if (navigator.clipboard) navigator.clipboard.writeText(sheet.innerText).then(function () { say("Copied"); }, function () { say("Couldn’t copy"); });
-      else say("Couldn’t copy");
-      track("script_copy", { script: sheet.getAttribute("data-script") });
-    });
+    stack.addEventListener("pointercancel", function () { x0 = null; });
+    box.addEventListener("keydown", function (e) { if (e.key === "ArrowLeft") flip(-1); if (e.key === "ArrowRight") flip(1); });
   });
 
   /* ---------- Video styles: filter by goal ---------- */

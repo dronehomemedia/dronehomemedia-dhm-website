@@ -1,12 +1,12 @@
 /* Winter offers: lifestyle photography and social series promotion. Words, prices, end date: content.json.
    When the offers end: set "hidden": true (with a "key") in content.json, or remove it from guides/hub/content.json */
 import { sketch } from "./mockups.mjs";
-import { player, month, scripts, plainTitle } from "./series.mjs";
+import { player, book } from "./series.mjs";
 import { esc, money, closing, callBtn, guidePage, pickCard, inclusions, heroMedia, heroCta, deck, tabs, steps } from "../../design/components.mjs";
 
 const EMAIL = "dronehomemedia@gmail.com";
 const mail = (offer) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Winter offer: ${offer}`)}&amp;body=${encodeURIComponent("Name:\r\nBrokerage:\r\nPhone:\r\nDates that work:\r\nLocation or series ideas:\r\n")}`;
-export const seriesFacts = (W) => W.scripts.map((s) => [s.topic, plainTitle(s) ? `Like “${plainTitle(s).replace(/\?$/, "")}.” ${s.about}` : s.about]);
+export const seriesFacts = (W) => W.ideas.map((s) => [s.topic, s.title ? `Like “${s.title}.” ${s.about}` : s.about]);
 
 export default function (W) {
   const cards = `      <ul class="packages" data-package-picker>
@@ -30,8 +30,7 @@ ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</stro
       { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: deck("Lifestyle photo examples", W.photos) },
       { id: "uses", title: "Put them to work", menu: false, intro: "One session gives you content for everywhere clients see you.", body: uses },
       { id: "series", title: "Video series", menu: "Video", intro: esc(W.series_intro), body: player(W.player) },
-      { id: "month", title: "One shoot, a month of posts", menu: false, intro: esc(W.month.intro), body: month(W.month) },
-      { id: "scripts", title: "Pick a script", menu: false, intro: esc(W.scripts_intro), body: scripts(W.scripts, EMAIL) },
+      { id: "ideas", title: "Series ideas", menu: false, intro: esc(W.ideas_intro), body: book(W.ideas, mail) },
       { id: "how", title: "How it works", body: steps(W.steps) },
     ],
     close: closing("Ready to refresh your brand this winter?", "Book your session.", `<a class="button button--gold" href="${mail("booking")}">Email us to book</a>`, callBtn),
@@ -42,5 +41,5 @@ ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</stro
 export function search(W, add) {
   W.packages.forEach((p) => add(p.short, `${money(p.price)}, normally ${money(p.was)}. ${p.best_for}`, "#packages", `winter offer promotion sale price cost headshot portrait personal brand ${p.inclusions.join(" ")}`));
   W.uses.forEach((u) => add(`Lifestyle photos on ${u.label.toLowerCase()}`, u.title, "#uses", u.tips.join(" ")));
-  W.scripts.forEach((s) => add(`Video script: ${s.topic}`, s.about, "#scripts", `video series reels social ideas ${plainTitle(s)}`));
+  W.ideas.forEach((s) => add(`Video series: ${s.topic}`, s.about, "#ideas", `reels social ideas ${s.title || ""}`));
 }
