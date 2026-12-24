@@ -402,9 +402,8 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .episodes__img i svg { display: block; }
 @media (min-width: 640px) {
   .episodes { grid-template-columns: 1fr 1fr; }
-  .episodes--parts { grid-template-columns: repeat(3, 1fr); }
   .episodes--parts button { flex-direction: column; align-items: stretch; gap: var(--s-12); height: 100%; }
-  .episodes--parts .episodes__img { width: 100%; aspect-ratio: 1; }
+  .episodes--parts .episodes__img { width: 100%; aspect-ratio: 4 / 3; }
   .episodes--parts .episodes__img i { width: 32px; height: 32px; }
 }
 .beats { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-12); }

@@ -442,20 +442,13 @@
   ],
   "player": {
     "title": "How to Move Without Lifting a Finger",
-    "intro": "One client, one topic, told in parts. Press play and watch them in order.",
+    "intro": "One client, one topic, told in parts. Here are two of them, with the same title, setting and style.",
     "parts": [
       {
         "src": "/assets/resources/video/series-move-1.mp4",
         "label": "Part 1",
         "title": "What you can hand off",
         "time": "0:26"
-      },
-      {
-        "src": "/assets/resources/video/series-move-2.mp4",
-        "label": "Part 2",
-        "title": "Why it costs what it does",
-        "time": "0:33",
-        "note": "Strong language"
       },
       {
         "src": "/assets/resources/video/series-move-3.mp4",
