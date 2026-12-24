@@ -1,5 +1,13 @@
 [
   {
+    "id": "winter-offers",
+    "title": "Winter offers",
+    "summary": "Lifestyle photos and a video series, at winter prices.",
+    "access": "listed",
+    "url": "/resources/winter-offers/",
+    "pdf": "/assets/resources/pdf/dhm-winter-offers.pdf"
+  },
+  {
     "id": "video-styles",
     "title": "Video styles",
     "summary": "Watch samples and see prices for all nine.",

@@ -55,6 +55,11 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] The third pricing guide (two of the files received were identical)
 - [x] Publish both guides link-only, with the repository still public (owner)
 
+## Winter offers (2026-12-24) → `guides/winter-offers/content.json`
+- [ ] Date the offers end → `ends`
+- [ ] How agents book them: email or call for now; an order form link if they are set up in Aryeo
+- [ ] Photos from the Dropbox folders "Portrait Examples" and "Team Photo Examples" (portfolio photos used until then) → `photos`
+
 ## Working with DHM welcome page (2026-12-23) → `guides/working-with-dhm/content.json`
 - [x] Wording (owner's brief, 2026-12-23)
 - [x] Letter stays signed "The Drone Home Media team" (owner, 2026-12-23)

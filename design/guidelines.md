@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.23 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.24 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -321,6 +321,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - Five section menu labels, in the owner's words, so they need not match the headings. On small phones the row swipes and runs to the screen edge, so the last label shows there is more.
   - The hero picture is a 16:9 box that takes a video without moving anything: set `hero.video` in `guides/working-with-dhm/content.json`.
   - The team photo, quotes and the edit-request line show a `[TODO]` in the project until they are supplied, and are left out of the published copy.
+- **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y"), Lifestyle photos, Video series, Close. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
@@ -602,7 +603,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.23 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.24 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -647,6 +648,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.24** (2026-12-24): Winter offers guide, and a vertical video block for guides (owner request, section 8b).
 - **v1.23** (2026-12-23): Working with DHM is now a first-time client welcome letter, with its own hero button, phone bar and five-label menu, social proof near the top, and a hero box ready for a video (owner request, section 8b).
 - **v1.22** (2026-12-23): Working with DHM rebuilt as a welcome and onboarding page (owner request, section 8b).
 - **v1.21** (2026-12-23): Share link button on every guide, and link-only guides (owner request, section 8b).
@@ -687,4 +689,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.23 — Strict + Living Document. Use with every AI session.*
+*Version 1.24 — Strict + Living Document. Use with every AI session.*

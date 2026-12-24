@@ -40,6 +40,7 @@ ol{padding-left:14pt;margin:0 0 6pt}
 .steps{list-style:none;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10pt 22pt}
 .steps li{border-top:1pt solid var(--silver);padding-top:6pt}
 .steps p{margin:0}
+.steps--3{grid-template-columns:repeat(3,1fr);column-gap:12pt}
 
 .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt;margin-bottom:12pt}
 .cards--4{grid-template-columns:repeat(4,1fr);margin-bottom:14pt}

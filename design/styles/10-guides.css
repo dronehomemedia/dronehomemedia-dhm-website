@@ -262,3 +262,8 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .letter .proof__stat { align-content: start; }
 .letter .proof__number { font-size: var(--fs-h3); }   /* smaller here, so "Next business day" fits */
 .facts + .price-list, .price-list + .facts { margin-top: var(--s-48); }
+
+/* A vertical video with content beside it (Winter offers) */
+.video-beside { display: grid; gap: var(--s-40); align-items: start; }
+.video-beside__video { aspect-ratio: 9 / 16; width: 100%; max-width: 320px; margin: 0 auto; }
+@media (min-width: 1024px) { .video-beside { grid-template-columns: 320px 1fr; gap: var(--s-64); } }

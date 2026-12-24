@@ -150,6 +150,11 @@ export function heroMedia({ photo, video }) {
     : `<iframe src="${esc(video.src)}" title="${esc(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   return `<div class="media ratio-16x9">${inner}</div>`;
 }
+/* A vertical (9:16) video with the content it illustrates beside it. Nothing loads until it is played */
+export const videoBeside = (v, body) => `      <div class="video-beside">
+        <div class="media video-beside__video"><video controls playsinline preload="none" poster="${esc(v.poster)}" src="${esc(v.src)}" aria-label="${esc(v.title)}"></video></div>
+${body}
+      </div>`;
 /* A whole guide: hero, section menu, sections, other guides, closing.
    list: [{ id, title, intro, menu, body }]   tone: background of the first section   media: picture or video beside the title
    back: false hides the link to Resources   actions: replaces the two hero buttons   ownMenu: see sectionMenu   bar: the phone bar (partials/)

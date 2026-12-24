@@ -1,0 +1,103 @@
+{
+  "guide": {
+    "id": "winter-offers",
+    "title": "Winter offers",
+    "h1": "Winter offers for your brand",
+    "page_title": "Winter Offers: Lifestyle Photos and Video",
+    "photo": "brand-agent-with-dog",
+    "pdf": "/assets/resources/pdf/dhm-winter-offers.pdf",
+    "summary": "Lifestyle photos and a video series, at winter prices.",
+    "meta": "Winter offers for real estate agents: lifestyle photography for $399, a four-reel social video series for $599, or both for $949."
+  },
+  "lead": "Refresh your professional image, show up more on social media, and build a library of photos and video to use all year.",
+  "hero": {
+    "photo": "brand-agent-with-dog",
+    "video": null
+  },
+  "ends": null,
+  "packages": [
+    {
+      "id": "photo",
+      "name": "Lifestyle Photography",
+      "short": "Lifestyle Photography",
+      "price": 399,
+      "was": 500,
+      "best_for": "A photo session designed around you and your brand.",
+      "inclusions": [
+        "2–3 outfit changes, business and casual",
+        "15+ professionally edited images",
+        "2–3 different settings or backdrops",
+        "A mix of professional portraits and natural lifestyle shots"
+      ]
+    },
+    {
+      "id": "series",
+      "name": "Social Series Video",
+      "short": "Social Series Video Package",
+      "price": 599,
+      "was": 700,
+      "best_for": "Four 30-second reels on one topic, in a style your audience will recognize.",
+      "inclusions": [
+        "2-hour video shoot",
+        "Four professionally produced 30-second reels",
+        "Custom series title and introductory sequence",
+        "Consistent branding and presentation across all four videos"
+      ]
+    },
+    {
+      "id": "bundle",
+      "name": "Photography + Social Series",
+      "short": "Lifestyle Photography + Social Series Bundle",
+      "price": 949,
+      "was": 1200,
+      "popular": true,
+      "label": "Best overall value",
+      "best_for": "Both services in one personal branding session.",
+      "inclusions": [
+        "Full Lifestyle Photography package, 15+ edited images",
+        "Full Social Series package, 4 professionally produced reels",
+        "Multiple outfits, settings and looks",
+        "A fresh library of photos and video for ongoing marketing"
+      ]
+    }
+  ],
+  "series": [
+    [
+      "Local expertise",
+      "Downtown with Dan",
+      "Highlight your favorite local restaurants, shops, parks, attractions and hidden gems. Each episode features a different spot, with your personal recommendation or insight."
+    ],
+    [
+      "Home prep and real estate tips",
+      "On the Market with Mark",
+      "Film inside a listing and share advice on buying or selling a home. Each episode can focus on a different room, feature or preparation tip."
+    ],
+    [
+      "Settling into a new home",
+      "Making a House a Home with Harriet",
+      "Share homeownership tips, decorating ideas and neighborhood recommendations. A great way to stay connected with clients beyond the transaction."
+    ],
+    [
+      "Testimonials and relationships",
+      null,
+      "Feature past clients, team members or trusted local service providers, and highlight the relationships that make your business unique."
+    ],
+    [
+      "Your own idea",
+      null,
+      "Have another concept? We'll work with you to develop a series that fits your personality, niche and business."
+    ]
+  ],
+  "video": {
+    "src": "/assets/resources/video/lifestyle-series-promo.mp4",
+    "poster": "/assets/resources/video/lifestyle-series-promo.webp",
+    "title": "Clips from real agent video series, with voice"
+  },
+  "photos": [
+    "brand-agent-rooftop",
+    "brand-agent-desk-dog",
+    "brand-team-portrait"
+  ],
+  "photos_intro": "Use them on social media, websites, agent profiles, business cards, email signatures, newsletters and more.",
+  "series_intro": "Four 30-second reels around one topic that shows your expertise, personality and local knowledge. Each has the same title, opening and style, so your audience knows what to look for."
+}
