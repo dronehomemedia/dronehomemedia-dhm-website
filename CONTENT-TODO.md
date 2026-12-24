@@ -69,3 +69,7 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] How to request an edit, with price and turnaround → `after`
 - [ ] Welcome video for the hero → `hero.video`
 - [ ] Optional: a quality or reshoot promise → `policies.promise`
+
+## Video styles
+- [ ] Branded @dronehomemedia.com address for the footer (dronehomemedia@gmail.com until one is confirmed active) → `partials/footer.html`
+- [ ] Source for "19% of Instagram users prefer static images": Sprout Social's page gives 19% for video over 60 seconds, so the stat says that → `stats`

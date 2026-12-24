@@ -2,11 +2,68 @@
   "guide": {
     "id": "video-styles",
     "title": "Video styles",
-    "h1": "Video styles and prices",
+    "h1": "Real estate video that wins listings and stops the scroll",
     "photo": "coastline-aerial",
     "pdf": "/assets/resources/pdf/dhm-video-styles.pdf",
     "summary": "Watch samples and see prices for all nine.",
-    "meta": "Watch samples of nine real estate video styles, from reels to full property tours. Prices, inclusions and what each is best for."
+    "meta": "Watch samples of nine real estate video styles, from reels to full property tours. Prices, inclusions and what each is best for.",
+    "page_title": "Real estate video styles and prices"
+  },
+  "lead": "Nine proven styles to market your listings, build your personal brand, and own your local market—filmed, coached, and delivered ready to post. Reels in 2–3 business days, other video in 3–5.",
+  "hero": {
+    "video": "/assets/resources/video/hero-montage.mp4",
+    "poster": "/assets/resources/video/hero-montage",
+    "caption": "Shot & edited by Drone Home Media"
+  },
+  "stats": [
+    [
+      "+125%",
+      "more reach for Instagram Reels than single-photo posts",
+      "Buffer"
+    ],
+    [
+      "52%",
+      "of homebuyers use online video sites in their home search",
+      "NAR, 2025"
+    ],
+    [
+      "52% vs. 19%",
+      "Instagram users prefer short-form video (under 60 seconds) over longer video",
+      "Sprout Social, 2026"
+    ]
+  ],
+  "picker": {
+    "title": "Which one should I pick?",
+    "items": [
+      [
+        "platinum",
+        "Signature or luxury listing?",
+        "Platinum Video ($700)",
+        "Full tour + drone + 2 Reels in one shoot"
+      ],
+      [
+        "reels",
+        "Fast social buzz on any listing?",
+        "Reels ($200) or Premium Reels ($350)",
+        "Vertical clips built for Instagram & TikTok"
+      ],
+      [
+        "brand-kit",
+        "Want sellers calling YOU next?",
+        "Platinum Brand Kit ($700)",
+        "3 coached brand videos for every platform"
+      ],
+      [
+        "town",
+        "Want to own a neighborhood?",
+        "Town Video ($900+)",
+        "Position yourself as the local expert"
+      ]
+    ]
+  },
+  "callout": {
+    "title": "Hate being on camera? We handle the hard part.",
+    "text": "Most of our best-performing agent videos are filmed with agents who swore they were awkward on camera. We help you script what to say, coach you line-by-line on set, and handle every cut, caption, and color grade. You just show up."
   },
   "styles": [
     {
@@ -16,9 +73,9 @@
       "unit": "per package",
       "description": "A full cinematic property tour and two Instagram reels, all from a single shoot.",
       "best_for": [
-        "Premium Listings",
-        "Open Houses",
-        "Social + MLS"
+        "Premium listings",
+        "open houses",
+        "social + MLS"
       ],
       "inclusions": [
         "Full cinematic property tour (1–3 min)",
@@ -26,26 +83,26 @@
         "Drone and interior footage combined",
         "Advanced color grading and transitions",
         "Branded intro, lower thirds, and outro",
-        "Agent on camera at no additional charge",
+        "Agent on camera included at no extra charge",
         "Music licensing included"
       ],
       "videos": [
         {
-          "title": "Premium Property Tour",
-          "src": "https://www.dropbox.com/scl/fi/5q7cd52gfufg58yvre245/13-Beech-Hill-Rd-Branded.mp4?rlkey=ltpmacmzlxo0fjcu5cuy0m287&st=bvhpamh4&dl=1",
-          "poster": "13-beech-hill-rd-branded",
+          "title": "Property Tour",
+          "src": "/assets/resources/video/samples/13-beech-hill-rd-branded.mp4",
+          "poster": "samples/13-beech-hill-rd-branded",
           "shape": "landscape"
         },
         {
-          "title": "Reel Style 1",
-          "src": "https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMsHrJWPrQnluSHsSp8wJXo/Reel%20Options/Vertical%20Reel%202.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&st=ok69gw51&dl=1",
-          "poster": "vertical-reel-2",
+          "title": "Reel 1",
+          "src": "/assets/resources/video/samples/vertical-reel-2.mp4",
+          "poster": "samples/vertical-reel-2",
           "shape": "portrait"
         },
         {
-          "title": "Reel Style 2",
-          "src": "https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AEAyfUjR4iTqYnib37d6BGM/Reel%20Options/Three%20Stack%20Reel%201.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&st=r4k5lvij&dl=1",
-          "poster": "three-stack-reel-1",
+          "title": "Reel 2",
+          "src": "/assets/resources/video/samples/three-stack-reel-1.mp4",
+          "poster": "samples/three-stack-reel-1",
           "shape": "portrait"
         }
       ],
@@ -54,7 +111,12 @@
         "social"
       ],
       "line": "A full tour plus two reels, from one shoot",
-      "cover": "13-beech-hill-rd-branded"
+      "benefit": "Wins the seller presentation and gives you a full week of listing marketing—cinematic tour, aerials, and two social Reels—from one shoot.",
+      "format": "16:9 + 9:16",
+      "badge": "Most popular · Best value",
+      "modal_badge": "Most Popular · $900+ value",
+      "value": "Walkthrough ($350) + Drone ($350) + Reels ($200) separately = $900. Save $200 in one shoot.",
+      "highlight": "Agent on camera included at no extra charge"
     },
     {
       "id": "reels",
@@ -77,15 +139,15 @@
       ],
       "videos": [
         {
-          "title": "Reel Style 1",
-          "src": "https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/APqUv54KQGSYJtkhT6-HH6w/211-condor-st-unit-72.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&st=wu2c8wz5&dl=1",
-          "poster": "211-condor-st-unit-72",
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/211-condor-st-unit-72.mp4",
+          "poster": "samples/211-condor-st-unit-72",
           "shape": "portrait"
         },
         {
-          "title": "Reel Style 2",
-          "src": "https://www.dropbox.com/scl/fo/9my1e92z6uq6xusqqgv07/AKNDYORCH9NFPVdB-B-b_zk/video-1-10-higgins-st-newton-ma-02466.mp4?rlkey=rflo10ji9wwhyz4be16uxwhh0&st=17crcp3b&dl=1",
-          "poster": "video-1-10-higgins-st-newton-ma-02466",
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/video-1-10-higgins-st-newton-ma-02466.mp4",
+          "poster": "samples/video-1-10-higgins-st-newton-ma-02466",
           "shape": "portrait"
         }
       ],
@@ -94,7 +156,8 @@
         "social"
       ],
       "line": "Quick vertical clips of the property",
-      "cover": "211-condor-st-unit-72"
+      "benefit": "Stops the scroll on Instagram and TikTok so every listing gets eyes on it fast—even when you don't want to be on camera.",
+      "format": "9:16 Vertical"
     },
     {
       "id": "premium-reels",
@@ -105,7 +168,7 @@
       "best_for": [
         "Instagram Reels",
         "TikTok",
-        "Agent Branding"
+        "agent branding"
       ],
       "inclusions": [
         "Vertical 9:16 format optimized for social",
@@ -113,19 +176,20 @@
         "On-camera speaking segment",
         "Custom music and sound design",
         "Branded text overlays and call-to-action",
-        "Your choice: one 45-second reel or two 20-second reels"
+        "Your choice: one 45-second reel or two 20-second reels",
+        "On-camera coaching included—we tell you exactly what to say."
       ],
       "videos": [
         {
-          "title": "Premium Reel Example 1",
-          "src": "https://www.dropbox.com/scl/fi/50c0f1a3cus3842qbhnxt/reel-1.mp4?rlkey=kcz8y65kutglnco2dcb402pxy&st=qkf5va0d&dl=1",
-          "poster": "reel-1",
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/reel-1.mp4",
+          "poster": "samples/reel-1",
           "shape": "portrait"
         },
         {
-          "title": "Premium Reel Example 2",
-          "src": "https://videostyles.dronehomemedia.com/videos/premium-reel-example-2.mp4",
-          "poster": "reel-2",
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/reel-2.mp4",
+          "poster": "samples/reel-2",
           "shape": "portrait"
         }
       ],
@@ -135,7 +199,8 @@
         "brand"
       ],
       "line": "A reel with you presenting the listing",
-      "cover": "reel-2"
+      "benefit": "Puts your face and voice on the listing so buyers and future sellers remember you, not just the house.",
+      "format": "9:16 Vertical"
     },
     {
       "id": "walkthrough",
@@ -144,9 +209,9 @@
       "unit": "per video",
       "description": "An interior walkthrough that guides viewers through every room, with smooth gimbal movement and steady pacing.",
       "best_for": [
-        "MLS Listings",
+        "MLS listings",
         "YouTube",
-        "Website Embeds"
+        "website embeds"
       ],
       "inclusions": [
         "16:9 landscape format",
@@ -158,23 +223,24 @@
       ],
       "videos": [
         {
-          "title": "Walkthrough Example 1",
-          "src": "https://www.dropbox.com/scl/fi/zxw4767uqb5oiz2z0j6r3/183-Kings-Grant-Rd.mp4?rlkey=k36thoz3enlm6jgvxu2pwncdf&st=0u72qwg0&dl=1",
-          "poster": "183-kings-grant-rd",
-          "shape": "portrait"
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.mp4",
+          "poster": "samples/video-1-7-wainwright-rd-unit-72-winchester-ma-01890",
+          "shape": "landscape"
         },
         {
-          "title": "Walkthrough Example 2",
-          "src": "https://www.dropbox.com/scl/fi/olk57mqo4auz7c8biqxkj/video-1-7-wainwright-rd-unit-72-winchester-ma-01890.mp4?rlkey=nvju4mma32nlzzzj9vn95gk72&st=04o5ngip&dl=1",
-          "poster": "video-1-7-wainwright-rd-unit-72-winchester-ma-01890",
-          "shape": "landscape"
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/183-kings-grant-rd.mp4",
+          "poster": "samples/183-kings-grant-rd",
+          "shape": "portrait"
         }
       ],
       "goals": [
         "listing"
       ],
       "line": "A room-by-room tour of the interior",
-      "cover": "183-kings-grant-rd"
+      "benefit": "Lets out-of-town and busy buyers feel the flow of every room before they book a showing.",
+      "format": "16:9 Landscape"
     },
     {
       "id": "drone",
@@ -183,9 +249,9 @@
       "unit": "per video",
       "description": "Aerial footage of the property and its neighborhood. Shows lot size, curb appeal and what's nearby.",
       "best_for": [
-        "Large Properties",
-        "Waterfront",
-        "Luxury Listings"
+        "Large properties",
+        "waterfront",
+        "luxury listings"
       ],
       "inclusions": [
         "4K aerial footage",
@@ -199,15 +265,15 @@
       ],
       "videos": [
         {
-          "title": "Drone Example 1",
-          "src": "https://www.dropbox.com/scl/fi/00i9qwqxa6oq5r2weyvl0/Video-1-68-Abrams-Hill-Rd-Duxbury-MA-02332.mp4?rlkey=ossr3ocrx69on046z00fyos5l&st=s18bq9ya&dl=1",
-          "poster": "video-1-68-abrams-hill-rd-duxbury-ma-02332",
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/video-1-68-abrams-hill-rd-duxbury-ma-02332.mp4",
+          "poster": "samples/video-1-68-abrams-hill-rd-duxbury-ma-02332",
           "shape": "landscape"
         },
         {
-          "title": "Drone Example 2",
-          "src": "https://www.dropbox.com/scl/fi/8tv1l6xdekhofhan3jzv4/53-folly-point-rd.mp4?rlkey=0965xsac3kufud2eytlh9s82n&st=7y59ta78&dl=1",
-          "poster": "53-folly-point-rd",
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/53-folly-point-rd.mp4",
+          "poster": "samples/53-folly-point-rd",
           "shape": "landscape"
         }
       ],
@@ -215,7 +281,8 @@
         "listing"
       ],
       "line": "The property and neighborhood from above",
-      "cover": "53-folly-point-rd"
+      "benefit": "Sells the lot, privacy, roof/yard, and neighborhood setting that ground photos can't capture.",
+      "format": "16:9 Landscape"
     },
     {
       "id": "agent-branding",
@@ -224,9 +291,9 @@
       "unit": "per video",
       "description": "Videos that build your personal brand: a market update, an “about me” intro or a testimonial highlight.",
       "best_for": [
-        "Personal Branding",
-        "Market Updates",
-        "Testimonials"
+        "Personal branding",
+        "market updates",
+        "testimonials"
       ],
       "inclusions": [
         "Professional on-camera coaching",
@@ -239,15 +306,15 @@
       ],
       "videos": [
         {
-          "title": "Branding Reel 1",
-          "src": "https://www.dropbox.com/scl/fi/qr0buw612kkpcb3wm56vn/20.-What-Would-You-Tell-Young-Ricardo.mp4?rlkey=w91sxc3mbfxjz07bwapamv9tb&st=b70who8z&dl=1",
-          "poster": "20-what-would-you-tell-young-ricardo",
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/20-what-would-you-tell-young-ricardo.mp4",
+          "poster": "samples/20-what-would-you-tell-young-ricardo",
           "shape": "portrait"
         },
         {
-          "title": "Branding Reel 2",
-          "src": "https://www.dropbox.com/scl/fi/wdfhyv9v3n2sckgg8hvkx/RRA-Christmas-2025.mp4?rlkey=oe6xty362fl3i0g3z4563ia9c&st=jsbgr0ry&dl=1",
-          "poster": "rra-christmas-2025",
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/rra-christmas-2025.mp4",
+          "poster": "samples/rra-christmas-2025",
           "shape": "portrait"
         }
       ],
@@ -255,7 +322,8 @@
         "brand"
       ],
       "line": "Market updates, intros and testimonials",
-      "cover": "rra-christmas-2025"
+      "benefit": "Builds trust before the first phone call with a polished market update, intro, or client testimonial you can pin to your profile.",
+      "format": "16:9 + 9:16"
     },
     {
       "id": "brand-kit",
@@ -264,9 +332,9 @@
       "unit": "per package",
       "description": "Three produced videos that introduce you and give you a set of content to use on every platform.",
       "best_for": [
-        "Full Rebrand",
-        "Agent Launch",
-        "Content Library"
+        "Full rebrand",
+        "agent launch",
+        "content library"
       ],
       "inclusions": [
         "3 custom brand videos",
@@ -279,21 +347,21 @@
       ],
       "videos": [
         {
-          "title": "Coming Soon",
-          "src": "https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AE0k0T-w6qRmXnM63yllncs/Platinum%20Launch%20Package/Coming%20Soon.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&st=vgv4ngqx&dl=1",
-          "poster": "coming-soon",
+          "title": "Just Listed",
+          "src": "/assets/resources/video/samples/just-listed.mp4",
+          "poster": "samples/just-listed",
           "shape": "portrait"
         },
         {
-          "title": "Just Listed",
-          "src": "https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AMbph9VLdXV77VUBZuLUe-c/Platinum%20Launch%20Package/Just%20Listed.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&st=q2hpgh2y&dl=1",
-          "poster": "just-listed",
+          "title": "Coming Soon",
+          "src": "/assets/resources/video/samples/coming-soon.mp4",
+          "poster": "samples/coming-soon",
           "shape": "portrait"
         },
         {
           "title": "Just Sold",
-          "src": "https://www.dropbox.com/scl/fo/p4w5wwj7lbzpjpck1t8na/AN1duezyl82vpfpYzMCD_y8/Platinum%20Launch%20Package/Sold.mp4?rlkey=td6tg4ze0sdss5lyxfqidsgnn&st=w0si84eg&dl=1",
-          "poster": "sold",
+          "src": "/assets/resources/video/samples/sold.mp4",
+          "poster": "samples/sold",
           "shape": "portrait"
         }
       ],
@@ -302,7 +370,8 @@
         "social"
       ],
       "line": "Three videos to launch or refresh your brand",
-      "cover": "just-listed"
+      "benefit": "Gives you three cohesive, coached videos (Just Listed, Coming Soon, Just Sold / Brand Intro) so you look like the top producer in your market everywhere you post.",
+      "format": "16:9 + 9:16"
     },
     {
       "id": "premium-agent",
@@ -311,9 +380,9 @@
       "unit": "per package",
       "description": "A cinematic, story-driven video about who you are, what you stand for and why clients trust you.",
       "best_for": [
-        "Signature Branding",
-        "Website Hero",
-        "Social Launch"
+        "Signature branding",
+        "website hero",
+        "social launch"
       ],
       "inclusions": [
         "Full cinematic agent profile video",
@@ -325,15 +394,15 @@
       ],
       "videos": [
         {
-          "title": "Premium Agent Video 1",
-          "src": "https://www.dropbox.com/scl/fi/wy0elkn2g7mmel51c9mjn/Above-and-Beyond.mov?rlkey=mtegqiir8a5a44tgmih9rgx3h&st=cgvufo54&dl=1",
-          "poster": "above-and-beyond",
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/above-and-beyond.mp4",
+          "poster": "samples/above-and-beyond",
           "shape": "landscape"
         },
         {
-          "title": "Premium Agent Video 2",
-          "src": "https://www.dropbox.com/scl/fi/wt7vud94z8u1hdtfq0g2n/To-Paint-a-House.mov?rlkey=werc4i43tyluypvpif3470vgn&st=l02mg6cy&dl=1",
-          "poster": "to-paint-a-house",
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/to-paint-a-house.mp4",
+          "poster": "samples/to-paint-a-house",
           "shape": "landscape"
         }
       ],
@@ -341,7 +410,8 @@
         "brand"
       ],
       "line": "Your story, told like a short film",
-      "cover": "above-and-beyond"
+      "benefit": "Your flagship 2-minute story—the asset you send before every luxury listing appointment so sellers choose you before you walk in the door.",
+      "format": "16:9 + 9:16"
     },
     {
       "id": "town",
@@ -350,9 +420,9 @@
       "unit": "per video",
       "description": "The community, not just the listing: local shops, parks, restaurants and neighborhoods, with you as the local expert.",
       "best_for": [
-        "Community Marketing",
-        "Area Expertise",
-        "Social Media"
+        "Community marketing",
+        "area expertise",
+        "social media"
       ],
       "inclusions": [
         "Cinematic community footage",
@@ -364,15 +434,15 @@
       ],
       "videos": [
         {
-          "title": "Town Video Example 1",
-          "src": "https://www.dropbox.com/scl/fi/wtine1ejreik8jznro67c/Town-Video-Example.mp4?rlkey=n7txxf4sr1hx48rl3v0rviswl&st=v1r0fdx5&dl=1",
-          "poster": "town-video-example",
+          "title": "Example 1",
+          "src": "/assets/resources/video/samples/town-video-example.mp4",
+          "poster": "samples/town-video-example",
           "shape": "landscape"
         },
         {
-          "title": "Town Video Example 2",
-          "src": "https://videostyles.dronehomemedia.com/videos/quincy-town-video.mp4",
-          "poster": "quincy-town-video",
+          "title": "Example 2",
+          "src": "/assets/resources/video/samples/quincy-town-video.mp4",
+          "poster": "samples/quincy-town-video",
           "shape": "landscape"
         }
       ],
@@ -381,7 +451,8 @@
         "social"
       ],
       "line": "Local shops, parks and places you know",
-      "cover": "quincy-town-video"
+      "benefit": "Claims a town on Google, YouTube, and social so relocating buyers and local homeowners see you as the neighborhood expert.",
+      "format": "16:9 Landscape"
     }
   ],
   "steps": [
@@ -399,7 +470,7 @@
     ],
     [
       "Get your video",
-      "Your finished, branded files arrive ready to post."
+      "Reels are delivered in 2–3 business days and other video in 3–5, formatted and branded—ready to upload straight to MLS, Instagram, and YouTube."
     ]
   ],
   "goals": [

@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.37 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.38 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -314,7 +314,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Text-led hero:** except for Video styles, these pages have no hero photo and no full-bleed image, so the content starts on the first screen.
 - **Section header (v1.19):** every section on every guide uses the same one: H2, left aligned, one to three plain words, then an optional one-line intro, then the same 32px gap (`--head-gap`) to the content. No eyebrow, no other size, no per-page spacing. Details belong in the intro, not the heading ("Shoot day" / "How long we'll be at the property."). The closing section keeps its centered pattern from 7A.
 - **Section menu (v1.17, v1.19):** on every guide and the hub, in the same place under the hero. It builds itself from the section headings, so labels and headings always match; a label may shorten a heading ("Orders" for "Find your orders") but not reword it. Plain text headings in a bar that stays under the header, never pills or anything that looks like a button. Muted text, Ink with a 2px Gold underline for the section on screen. Four labels at most, so the row fits a 375px phone without swiping. Pills are only for actions and filters.
-- **Download and share (v1.25):** every guide has "Download PDF" and "Share link" as quiet text links under the buttons of the closing section, never in the hero. "Share link" opens the share sheet on phones and copies the link elsewhere.
+- **Download and share (v1.25):** every guide has "Download PDF" and "Share link" as quiet text links under the buttons of the closing section, never in the hero (exception: Video styles has both, v1.38). "Share link" opens the share sheet on phones and copies the link elsewhere.
 - **Working with DHM (v1.23):** a welcome letter for first-time clients, sent the day after their booking is confirmed. Never write as if they are still waiting for confirmation. Order: hero · welcome letter with team photo, four stats, client logos, press and quotes · next steps · shoot day · delivery · why DHM · promise and fees · Other guides · Close. It differs from the other guides on this page only (owner request):
   - No link back to Resources. The hero has one gold button, "Open the home prep guide". The gold button is the exception to "always the booking action": this client has just booked.
   - The phone bar is "Open prep guide" (gold) and "Call" (`partials/prep-bar.html`), under the usual one-gold-button rule.
@@ -330,10 +330,14 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
 - **Calculators:** choices on the left, a White summary card on the right (below on phones). The summary always says the result in words as well as numbers.
-- **Video styles page (v1.14):** hero with the muted home reel (16:9) beside the title · Styles: goal chips over a gallery of nine 4:5 tiles · How it works · Other guides · Close A.
-  - **Tiles** show a still, name, one line and price. With a mouse, resting on a tile plays a muted preview. Choosing a goal fades the matching tiles in, as on Portfolio.
-  - **Sheet:** a tile opens a full-screen White `<dialog>` with the playing video, a sample switcher, price, inclusions, "Book a shoot" and previous/next style. It opens only on request, has its own address (`/resources/video-styles#reels`), and closes with the button, Escape or the browser's Back.
-  - Videos play whole, never cropped. Nothing loads until it is asked for.
+- **Video styles page (v1.38):** a decision tool for a live brokerage presentation and a one-minute skim. Order: hero (outcome headline, gold "Book a shoot" beside outline "Download PDF" and "Share link", silent montage of DHM's own work with a caption) · three sourced stats on Stone · section menu · Choose your video style (quick picker, goal chips, nine 4:5 tiles) · on-camera card · 4 steps · Close A · Other guides last.
+  - **Type:** `big: true` makes section headings, tile text and prices 10–15% larger, so they read from the back of a room. This page only.
+  - **Quick picker:** four short questions, each opening the style that answers it.
+  - **Tiles** show a clean still cut for the 4:5 frame (no title text, watermark or cropped subject), the format (16:9, 9:16 or both), name, one line, best for and price. One tile may carry a White badge with Deep Gold text and a Gold hairline. When a goal matches one style, its tile opens up to the full width. With a mouse, resting on a tile plays a 5-second silent clip, never the full sample.
+  - **Sheet:** a tile opens a full-screen White `<dialog>` with the playing video, a sample switcher, "What it does for you" (Gold rule on the left), inclusions, "Book a shoot" and previous/next style. It opens only on request, has its own address (`/resources/video-styles#reels`), and closes with the button, Escape or the browser's Back. Example 1 always comes before Example 2.
+  - **Sample files** live on our own site, never Dropbox or another file-sharing link: H.264 MP4 with faststart, 1080p for landscape (720p when longer than two minutes), 720×1280 for vertical, about 30MB at most, each with its own poster. Videos play whole, never cropped.
+  - **On-camera card:** the one Ink card allowed on a page. It is a card inside a White section, not a dark section, so the v1.7 rule still holds.
+  - **Numbers** name their source, and the wording says what the source measured.
 - **Existing URLs (v1.16):** the home prep guide, Working with DHM and FAQs are resource guides too, but stay at `/home-preparation`, `/working-with-drone-home-media` and `/frequently-asked-questions`.
 - **Home prep guide branding tool (v1.16, moved v1.18):** the last section, after the checklists. A short Stone strip under the hero ("Make this guide yours.", outline button "Add your logo") jumps down to it. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
   - The agent's PDF and the unbranded one never mention DHM, including in the file details. Say "the photographer", not "our team", in that checklist.
@@ -607,7 +611,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.37 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.38 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -652,6 +656,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.38** (2026-12-24): Video styles becomes a decision tool: outcome headline, stats, quick picker, badges, formats, benefits, larger type, on-camera card; sample videos move from Dropbox to our own site (owner request, section 8b).
 - **v1.37** (2026-12-24): The video stage becomes a wall of moving panels, so it no longer repeats the photo deck (owner request, section 8b).
 - **v1.36** (2026-12-24): Video section becomes a stage: the promo plays by itself in front of the example videos (owner request, section 8b).
 - **v1.35** (2026-12-24): Winter offers order is photos, video series, ideas, put them to work, how it works, then packages (owner request, section 8b).
@@ -706,4 +711,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.37 — Strict + Living Document. Use with every AI session.*
+*Version 1.38 — Strict + Living Document. Use with every AI session.*

@@ -1339,11 +1339,56 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .clip__play svg { width: 24px; height: 24px; }
 .reel__name { display: block; font-family: var(--font-serif); font-size: var(--fs-h3); line-height: 1.15; color: var(--ink); margin-bottom: var(--s-4); }
 .reel__link:hover .reel__name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.reel__text { display: block; }
 .reel__line { display: block; font-size: var(--fs-ui); line-height: 1.4; }
-.reel__price { display: block; margin-top: var(--s-8); font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
+.reel__best { display: block; margin-top: var(--s-8); font-size: var(--fs-small); line-height: 1.4; }
+.reel__best strong { font-weight: 600; color: var(--ink); }
+.reel__price { display: block; margin-top: var(--s-8); font-size: var(--fs-h4); font-weight: 600; color: var(--ink); }
 .reel__price span { font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
-@media (max-width: 639px) { .reel:first-child { grid-column: 1 / -1; } .reel:first-child .reel__frame { aspect-ratio: 16 / 9; } }
-@media (min-width: 640px) { .reels { grid-template-columns: repeat(3, 1fr); gap: var(--s-48) var(--gap); } }
+.reel__value { display: block; margin-top: var(--s-8); font-size: var(--fs-small); line-height: 1.4; color: var(--body); }
+.reel__badge, .reel__format { position: absolute; z-index: 1; padding: var(--s-4) var(--s-12); border-radius: var(--r-control); background: var(--white); font-weight: 600; line-height: 1.4; }
+.reel__badge { top: var(--s-12); left: var(--s-12); font-size: var(--fs-eyebrow); letter-spacing: 0.08em; text-transform: uppercase; color: var(--deep-gold); box-shadow: inset 0 0 0 1px var(--gold); }
+.reel__format { right: var(--s-12); bottom: var(--s-24); font-size: var(--fs-eyebrow); color: var(--ink); }
+@media (max-width: 639px) {   /* phones: the first style large, the rest as rows with the picture on the left */
+  .reels { grid-template-columns: 1fr; gap: var(--s-24); }
+  .reel:not(:first-child) .reel__link { display: grid; grid-template-columns: 128px 1fr; gap: var(--s-16); align-items: center; }
+  .reel:not(:first-child) .reel__frame { margin: 0; }
+  .reel:not(:first-child) .reel__format { left: var(--s-8); right: auto; bottom: var(--s-8); padding: 0 var(--s-8); }
+  .reel:not(:first-child) .clip__play { display: none; }
+}
+@media (min-width: 640px) {
+  .reels { grid-template-columns: repeat(3, 1fr); gap: var(--s-48) var(--gap); }
+  .reels--one { grid-template-columns: 1fr; }
+  .reels--one .reel__link { display: grid; grid-template-columns: minmax(0, 380px) 1fr; gap: var(--s-48); align-items: center; }
+  .reels--one .reel__frame { margin: 0; }
+}
+
+/* Video styles: numbers under the hero, the quick picker, the on-camera card. is-big: type 10-15% larger, to read from the back of a room */
+.is-big { --fs-h2: 31px; --fs-h3: 22px; --fs-h4: 20px; --fs-ui: 17px; --fs-small: 15px; }
+@media (min-width: 640px) { .is-big { --fs-h2: 36px; --fs-h3: 27px; --fs-ui: 18px; --fs-small: 16px; } }
+@media (min-width: 1024px) { .is-big { --fs-h2: 43px; --fs-h3: 30px; --fs-h4: 23px; } }
+.hero-film { margin: 0; min-width: 0; }
+.hero-film figcaption { margin-top: var(--s-8); font-size: var(--fs-small); color: var(--muted); }
+.stat-strip { padding: var(--s-32) 0; background: var(--stone); }
+.stat-strip .proof__stats { grid-template-columns: 1fr; gap: var(--s-24); }
+.stat-strip .proof__label span { white-space: nowrap; }
+@media (min-width: 640px) { .stat-strip .proof__stats { grid-template-columns: repeat(3, 1fr); gap: var(--gap); } }
+.picker__title { margin-bottom: var(--s-16); }
+.picker { list-style: none; margin: 0 0 var(--s-48); padding: 0; display: grid; gap: var(--s-12); }
+.picker li { display: grid; }
+.picker a { position: relative; display: grid; align-content: start; gap: var(--s-4); padding: var(--s-16) var(--s-48) var(--s-16) var(--s-16); border: 1px solid var(--silver); border-radius: var(--r-card); background: var(--white); color: var(--body); font-size: var(--fs-small); line-height: 1.4; text-decoration: none; transition: border-color var(--dur) var(--ease); }
+.picker a:hover { border-color: var(--ink); }
+.picker__q { font-family: var(--font-serif); font-size: var(--fs-h4); line-height: 1.25; color: var(--ink); }
+.picker strong { font-weight: 600; color: var(--ink); }
+.picker svg { position: absolute; right: var(--s-16); top: var(--s-16); width: 20px; height: 20px; color: var(--ink); }
+@media (min-width: 640px) { .picker { grid-template-columns: repeat(2, 1fr); gap: var(--s-16); } }
+@media (min-width: 1024px) { .picker { grid-template-columns: repeat(4, 1fr); } .picker a { padding: var(--s-24) var(--s-24) var(--s-48); } .picker svg { top: auto; bottom: var(--s-16); right: var(--s-24); } }
+.on-camera { padding-bottom: var(--section-pad); background: var(--white); }
+.on-camera__card { padding: var(--s-32) var(--s-24); background: var(--ink); border-radius: var(--r-card); color: var(--white); }
+.on-camera__card h2 { color: var(--white); margin-bottom: var(--s-12); }
+.on-camera__card p { margin: 0; max-width: 760px; }
+@media (min-width: 1024px) { .on-camera__card { display: grid; grid-template-columns: 5fr 7fr; gap: var(--s-64); align-items: center; padding: var(--s-64); } .on-camera__card h2 { margin: 0; } }
+.sheet__benefit { padding-left: var(--s-16); border-left: 2px solid var(--gold); color: var(--ink); }
 
 .sheet { width: 100vw; max-width: none; height: 100svh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--white); color: var(--body); overflow-y: auto; overscroll-behavior: contain; }
 .sheet::backdrop { background: var(--white); }
@@ -1665,3 +1710,4 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .flipbook__nav button:hover { border-color: var(--ink); }
 .flipbook__nav svg { width: 24px; height: 24px; }
 @media (min-width: 640px) { .flipbook__page { padding: var(--s-48) var(--s-64); } }
+@media (min-width: 1024px) { .is-big .guide-hero__actions { gap: var(--s-8); } .is-big .guide-hero__actions .button { padding: 0 var(--s-16); } }

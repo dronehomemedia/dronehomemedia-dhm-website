@@ -36,7 +36,7 @@ export const guide = (id) => allGuides.find((g) => g.id === id);
 export const partial = (n) => `<!-- @partial ${n} -->\n<!-- /@partial -->`;
 
 /* ---------- Shared pieces ---------- */
-export function page({ path, title, meta, crumbs, main, ld: more = [], js = [], hidden = false, bar = "booking-bar" }) {
+export function page({ path, title, meta, crumbs, main, ld: more = [], js = [], hidden = false, bar = "booking-bar", big = false }) {
   const url = `${SITE}${path}`;
   const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: crumbs.map(([name, p], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + p })) };
   return `<!DOCTYPE html>
@@ -63,7 +63,7 @@ ${JSON.stringify(ld)}
 </head>
 <body>
 ${partial("header")}
-<main id="main">
+<main id="main"${big ? ' class="is-big"' : ""}>
 ${main}
 </main>
 ${partial("footer")}
@@ -85,7 +85,7 @@ ${body}
   </section>`;
 /* Sections in order, with White and Stone taking turns */
 const flip = (tone) => (tone === "stone" ? "white" : "stone");
-export const sections = (list, tone = "stone") => list.map((s, i) => section(s, i % 2 ? flip(tone) : tone)).join("");
+export const sections = (list, tone = "stone") => list.map((s, i) => section(s, i % 2 ? flip(tone) : tone) + (s.then || "")).join("");
 
 /* The section menu builds itself from the section titles. menu: a shorter label (it must use the title's own words),
    or false to leave a section out. Four labels fit a phone without swiping. own: the owner set this page's labels, up to five,
@@ -135,6 +135,8 @@ ${guides.filter((g) => g.id !== id).map((g) => `        <li><a href="${gurl(g)}"
    Quiet text links under the closing buttons, on every guide */
 const guideLinks = (g) => `
       <p class="guide-links">${g.pdf ? `<a href="${esc(g.pdf)}" download>Download PDF</a><span aria-hidden="true">·</span>` : ""}<button type="button" data-copy-link>Share link</button><span class="small" role="status" data-copy-done></span></p>`;
+/* The same two as outline buttons, for a hero that has them beside its gold button (Video styles) */
+export const shareButtons = (id) => { const g = guide(id); return `<a class="button button--outline" href="${esc(g.pdf)}" download>Download PDF</a><button class="button button--outline" type="button" data-copy-link>Share link</button><span class="small" role="status" data-copy-done></span>`; };
 /* One gold button in the hero, for a page with one thing to do first */
 export const heroCta = (label, href) => `
         <div class="guide-hero__actions"><a class="button button--gold" href="${href}">${esc(label)}</a></div>`;
@@ -166,8 +168,9 @@ ${body}
 /* A whole guide: hero, section menu, sections, other guides, closing.
    list: [{ id, title, intro, menu, body }]   tone: background of the first section   media: picture or video beside the title
    back: false hides the link to Resources   actions: a button under the title (heroCta)   ownMenu: see sectionMenu   bar: the phone bar (partials/)
-   top: a strip between the menu and the first section   after: anything that isn't a section (dialogs) */
-export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js, back = true, actions = "", ownMenu = false, bar }) {
+   top: a strip between the menu and the first section   under: a strip between the hero and the menu   big: larger type, for pages shown on a screen in a room
+   othersLast: other guides after the closing   a section's "then": a band right after it   after: anything that isn't a section (dialogs) */
+export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js, back = true, actions = "", ownMenu = false, bar, under = "", big = false, othersLast = false }) {
   const g = guide(id), path = g.path || `/resources/${id}`;
   const main = `
   <div class="guide-hero${media ? " guide-hero--media" : ""}">
@@ -177,11 +180,11 @@ ${back ? `        <a class="guide-hero__back" href="/resources/">Resources</a>\n
         <p class="lead">${lead}</p>${actions}
       </div>${media ? `\n${media}` : ""}
     </div>
-  </div>${sectionMenu(list, ownMenu)}${top}${sections(list, tone)}
-${after}${others(id, list.length % 2 ? flip(tone) : tone)}
-${close(guideLinks(g))}
+  </div>${under}${sectionMenu(list, ownMenu)}${top}${sections(list, tone)}
+${after}${othersLast ? `${close(guideLinks(g))}${others(id, "stone")}` : `${others(id, list.length % 2 ? flip(tone) : tone)}
+${close(guideLinks(g))}`}
 `;
-  return page({ path, title: `${g.page_title || g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden, bar });
+  return page({ path, title: `${g.page_title || g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden, bar, big });
 }
 
 export const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`
@@ -247,4 +250,4 @@ export const pickCard = (p, name, body) => `        <li class="package${p.popula
 ${body}
           </div>
         </li>`;
-export const inclusions = (list) => `<ul class="package__list">${list.map((i) => `<li>${CHECK}<span>${esc(i)}</span></li>`).join("")}</ul>`;
+export const inclusions = (list, strong) => `<ul class="package__list">${list.map((i) => `<li>${CHECK}<span>${i === strong ? `<strong>${esc(i)}</strong>` : esc(i)}</span></li>`).join("")}</ul>`;

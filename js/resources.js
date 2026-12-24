@@ -44,15 +44,14 @@
   }
 
   /* ---------- Share link: share sheet on phones, copied to the clipboard elsewhere ---------- */
-  var share = $("[data-copy-link]");
-  if (share) share.addEventListener("click", function () {
-    var url = location.origin + location.pathname, done = $("[data-copy-done]");
+  $$("[data-copy-link]").forEach(function (share) { share.addEventListener("click", function () {
+    var url = location.origin + location.pathname, done = $("[data-copy-done]", share.parentNode);
     var say = function (t) { done.textContent = t; setTimeout(function () { done.textContent = ""; }, 4000); };
     track("guide_share", { page: location.pathname });
     if (navigator.share && window.matchMedia("(pointer: coarse)").matches) { navigator.share({ title: $("h1").textContent, url: url }).catch(function () {}); return; }
     var fail = function () { window.prompt("Copy this link", url); };
     if (navigator.clipboard) navigator.clipboard.writeText(url).then(function () { say("Link copied"); }, fail); else fail();
-  });
+  }); });
 
   /* ---------- Section menu: mark the section on screen ---------- */
   var nav = $("[data-guide-nav]");
@@ -292,6 +291,7 @@
           t.classList.remove("is-entering");
           if (!t.hidden) { t.style.setProperty("--i", n++); void t.offsetWidth; t.classList.add("is-entering"); }
         });
+        reels.classList.toggle("reels--one", n === 1);   /* a single match opens up into a wide card */
         $("[data-goal-count]").textContent = n + (n === 1 ? " style" : " styles");
         track("video_goal", { goal: goal });
       });
@@ -329,7 +329,7 @@
       if (err) err.remove();
       $$(".stage__pick", d).forEach(function (x) { x.setAttribute("aria-pressed", String(x === pick)); });
       st.className = "stage stage--" + pick.getAttribute("data-shape");
-      v.controls = true; v.playsInline = true; v.preload = play ? "auto" : "none";
+      v.controls = true; v.playsInline = true; v.preload = play ? "auto" : "metadata";
       v.poster = pick.getAttribute("data-poster");
       v.setAttribute("aria-label", pick.textContent.trim());
       v.addEventListener("error", function () {
