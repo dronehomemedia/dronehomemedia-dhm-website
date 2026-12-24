@@ -4,10 +4,10 @@
     {
       "id": "bones",
       "label": "The renovation agent",
-      "series": "Good Bones",
+      "series": "Under Renovation",
       "name": "Your name",
       "handle": "yourname.realestate",
-      "bio": "Buying, selling and Good Bones in [your town]",
+      "bio": "Buying, selling and renovating in [your town]",
       "feed": [
         {
           "photo": "session-kitchen",
@@ -38,10 +38,10 @@
           "photo": "session-hardhat",
           "at": "50% 45%",
           "reel": true,
-          "cover": "Good Bones, episode 1",
+          "cover": "Under Renovation, episode 1",
           "place": "On site",
-          "caption": "Good Bones, episode 1: what I look for when I walk through a renovation. Floors, windows and the one thing most buyers miss. Episode 2 is next week.",
-          "tags": "#goodbones #homerenovation",
+          "caption": "Under Renovation, episode 1: what I look for when I walk through a renovation. Floors, windows and the one thing most buyers miss. Episode 2 is next week.",
+          "tags": "#underrenovation #homerenovation",
           "comment": [
             "your_follower",
             "Waiting for episode 2!"
@@ -90,10 +90,10 @@
           "photo": "session-plans",
           "at": "50% 40%",
           "reel": true,
-          "cover": "Good Bones, episode 2",
+          "cover": "Under Renovation, episode 2",
           "place": "On site",
-          "caption": "Good Bones, episode 2: reading the plans. How to tell if a wall can come down before you fall in love with an open kitchen.",
-          "tags": "#goodbones #firsttimebuyer",
+          "caption": "Under Renovation, episode 2: reading the plans. How to tell if a wall can come down before you fall in love with an open kitchen.",
+          "tags": "#underrenovation #firsttimebuyer",
           "comment": [
             "your_follower",
             "I needed this one."
@@ -140,7 +140,7 @@
           [
             "session-hardhat",
             "50% 38%",
-            "Good Bones, the series"
+            "Under Renovation, the series"
           ],
           [
             "session-car",
