@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.34 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.35 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -323,6 +323,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - The team photo, quotes and the edit-request line show a `[TODO]` in the project until they are supplied, and are left out of the published copy.
 - **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y", and the end date) · Lifestyle photos (deck) · Put them to work (tabs with sketches that explain each use) · Video series · How it works · Close. Booking is by email, with one gold "Email us to book" button in the hero. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
 - **Photo deck (v1.29, replaces the carousel):** `deck` in `design/components.mjs`. One photo in front, the others peek out from behind it on both sides, slightly smaller and darker. It goes round without an end. Click a photo to bring it forward, swipe, or use the outline arrows; the photo that leaves slides over and tucks in behind. It never moves by itself. Only for sample photos; information never hides in a deck.
+- **Offer page order (v1.35):** show what the client gets first (photos, video, how to use them), then how it works, then the prices.
 - **Video series (v1.34):** sell the result, not how it is made. The promo video leads, beside one promise and four ways to use the finished videos; real examples play in the same player. Ideas are a flip book: one page each, with only a title and what it is, set like a script page. No videos with swearing.
 - **Tabs and photo uses (v1.31):** `tabs` uses the pill chips to swap one panel. Each panel looks like the real thing: an Instagram profile with likes and comments, a website, a postcard or an email. The words inside it explain how to use the photo. The profile picture is a plain outline and the account is "your.account". Every photo opens a white window that explains how to use it. The people in the photos are real clients: never show them with a made-up account, name, caption, quote or website, and never show a photo with a real name, phone number or brokerage logo in it.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
@@ -606,7 +607,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.34 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.35 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -651,6 +652,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.35** (2026-12-24): Winter offers order is photos, video series, ideas, put them to work, how it works, then packages (owner request, section 8b).
 - **v1.34** (2026-12-24): Video section simplified to the promo, ways to use the videos and examples; the scripts become a flip book of ideas (owner request, section 8b).
 - **v1.33** (2026-12-24): Video section rebuilt as a series player, a month of posts and scripts to pick from; typewriter font for scripts only (owner request, sections 4, 8b).
 - **v1.32** (2026-12-24): The examples look like Instagram, a website, print and email again; their copy explains how to use the photos (owner request, section 8b).
@@ -702,4 +704,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.34 — Strict + Living Document. Use with every AI session.*
+*Version 1.35 — Strict + Living Document. Use with every AI session.*

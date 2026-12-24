@@ -26,12 +26,12 @@ ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</stro
     actions: heroCta("Email us to book", mail("booking")),
     media: heroMedia(W.hero),
     list: [
-      { id: "packages", title: "Packages", intro: "Photos, video, or both.", body: cards },
       { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: deck("Lifestyle photo examples", W.photos) },
-      { id: "uses", title: "Put them to work", menu: false, intro: "One session gives you content for everywhere clients see you.", body: uses },
       { id: "series", title: "Video series", menu: "Video", intro: esc(W.series_intro), body: player(W.player) },
       { id: "ideas", title: "Series ideas", menu: false, intro: esc(W.ideas_intro), body: book(W.ideas, mail) },
+      { id: "uses", title: "Put them to work", menu: false, intro: "One session gives you content for everywhere clients see you.", body: uses },
       { id: "how", title: "How it works", body: steps(W.steps) },
+      { id: "packages", title: "Packages", intro: "Photos, video, or both.", body: cards },
     ],
     close: closing("Ready to refresh your brand this winter?", "Book your session.", `<a class="button button--gold" href="${mail("booking")}">Email us to book</a>`, callBtn),
   });
