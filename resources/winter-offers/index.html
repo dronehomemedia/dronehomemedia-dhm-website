@@ -234,19 +234,31 @@
     <div class="container">
       <div class="section-head">
         <h2 id="series-title">Video series</h2>
-        <p>Four 30-second reels around one topic that shows your expertise, personality and local knowledge. Each has the same title, opening and style, so your audience knows what to look for.</p>
+        <p>Be the face they already know. Four 30-second reels about something you love put you in front of your neighbors every week. By the time they need an agent, it feels like they’ve already met you.</p>
       </div>
-      <div class="video-beside series" data-series>
-        <div class="media video-beside__video"><video controls playsinline preload="none" poster="/assets/resources/video/lifestyle-series-promo.webp" src="/assets/resources/video/lifestyle-series-promo.mp4" aria-label="The preview"></video></div>
-        <div>
-          <h3>Be the face they already know</h3>
-          <p>Your neighbors see you every week, talking about something you love. By the time they need an agent, it feels like they’ve already met you.</p>
-          <h4>Four videos, ready to use</h4>
-          <ul class="series__uses"><li><strong>On Instagram</strong>A month of posts, one episode a week.</li><li><strong>On your website</strong>Visitors meet you before they call.</li><li><strong>In your emails</strong>Something worth opening.</li><li><strong>With new clients</strong>Send an episode before your first meeting.</li></ul>
-          <h4>See what others made</h4>
-          <ul class="episodes"><li><button type="button" data-src="/assets/resources/video/lifestyle-series-promo.mp4" data-poster="/assets/resources/video/lifestyle-series-promo.webp" aria-pressed="true"><span class="episodes__img"><img src="/assets/resources/video/lifestyle-series-promo.webp" alt="" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></span><span><strong>The preview</strong><span>Clips from eight series</span><small>0:26</small></span></button></li><li><button type="button" data-src="/assets/resources/video/series-local-love.mp4" data-poster="/assets/resources/video/series-local-love.webp" aria-pressed="false"><span class="episodes__img"><img src="/assets/resources/video/series-local-love.webp" alt="" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></span><span><strong>Local Love</strong><span>Meet a local shop owner</span><small>3:01</small></span></button></li><li><button type="button" data-src="/assets/resources/video/series-move-1.mp4" data-poster="/assets/resources/video/series-move-1.webp" aria-pressed="false"><span class="episodes__img"><img src="/assets/resources/video/series-move-1.webp" alt="" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></span><span><strong>How to Move, Part 1</strong><span>What you can hand off</span><small>0:26</small></span></button></li><li><button type="button" data-src="/assets/resources/video/series-move-3.mp4" data-poster="/assets/resources/video/series-move-3.webp" aria-pressed="false"><span class="episodes__img"><img src="/assets/resources/video/series-move-3.webp" alt="" loading="lazy" decoding="async"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></span><span><strong>How to Move, Part 3</strong><span>Who it’s for</span><small>0:23</small></span></button></li></ul>
+      <div class="reel-stage" data-stage role="group" aria-label="Video series examples">
+        <div class="reel-stage__cards">
+          <div class="reel-card" data-pos="0" data-label="The preview" data-title="Clips from eight series">
+            <video controls playsinline preload="none" poster="/assets/resources/video/lifestyle-series-promo.webp" src="/assets/resources/video/lifestyle-series-promo.mp4" aria-label="The preview"></video>
+            <button class="reel-card__pick" type="button" data-pick aria-label="Play The preview" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
+          </div>
+          <div class="reel-card" data-pos="1" data-label="Local Love" data-title="Meet a local shop owner">
+            <video controls playsinline preload="none" poster="/assets/resources/video/series-local-love.webp" src="/assets/resources/video/series-local-love.mp4" aria-label="Local Love"></video>
+            <button class="reel-card__pick" type="button" data-pick aria-label="Play Local Love" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
+          </div>
+          <div class="reel-card" data-pos="2" data-label="How to Move, Part 1" data-title="What you can hand off">
+            <video controls playsinline preload="none" poster="/assets/resources/video/series-move-1.webp" src="/assets/resources/video/series-move-1.mp4" aria-label="How to Move, Part 1"></video>
+            <button class="reel-card__pick" type="button" data-pick aria-label="Play How to Move, Part 1" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
+          </div>
+          <div class="reel-card" data-pos="3" data-label="How to Move, Part 3" data-title="Who it’s for">
+            <video controls playsinline preload="none" poster="/assets/resources/video/series-move-3.webp" src="/assets/resources/video/series-move-3.mp4" aria-label="How to Move, Part 3"></video>
+            <button class="reel-card__pick" type="button" data-pick aria-label="Play How to Move, Part 3" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
+          </div>
+          <div class="reel-stage__over" hidden><button class="button button--outline" type="button" data-sound>Play with sound</button><button class="reel-stage__pause" type="button" data-pause aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
         </div>
+        <div class="reel-stage__nav" hidden><button type="button" data-move="-1" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p role="status"></p><button type="button" data-move="1" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
       </div>
+      <ul class="series__uses"><li><h3>On Instagram</h3>A month of posts, one episode a week.</li><li><h3>On your website</h3>Visitors meet you before they call.</li><li><h3>In your emails</h3>Something worth opening.</li><li><h3>With new clients</h3>Send an episode before your first meeting.</li></ul>
     </div>
   </section>
   <section class="section section--stone guide-section" id="ideas" aria-labelledby="ideas-title">

@@ -27,7 +27,7 @@ ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</stro
     media: heroMedia(W.hero),
     list: [
       { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: deck("Lifestyle photo examples", W.photos) },
-      { id: "series", title: "Video series", menu: "Video", intro: esc(W.series_intro), body: player(W.player) },
+      { id: "series", title: W.player.title, menu: "Video", intro: esc(W.player.text), body: player(W.player) },
       { id: "ideas", title: "Series ideas", menu: false, intro: esc(W.ideas_intro), body: book(W.ideas, mail) },
       { id: "uses", title: "Put them to work", menu: false, intro: "One session gives you content for everywhere clients see you.", body: uses },
       { id: "how", title: "How it works", body: steps(W.steps) },

@@ -441,9 +441,7 @@
     ]
   ],
   "player": {
-    "headline": "Be the face they already know",
-    "text": "Your neighbors see you every week, talking about something you love. By the time they need an agent, it feels like they’ve already met you.",
-    "uses_title": "Four videos, ready to use",
+    "text": "Be the face they already know. Four 30-second reels about something you love put you in front of your neighbors every week. By the time they need an agent, it feels like they’ve already met you.",
     "uses": [
       [
         "On Instagram",
@@ -462,7 +460,6 @@
         "Send an episode before your first meeting."
       ]
     ],
-    "examples_title": "See what others made",
     "videos": [
       {
         "src": "/assets/resources/video/lifestyle-series-promo.mp4",
@@ -488,7 +485,8 @@
         "title": "Who it’s for",
         "time": "0:23"
       }
-    ]
+    ],
+    "title": "Video series"
   },
   "ideas_intro": "Every series starts with an idea. Flip through a few, or bring your own.",
   "ideas": [
