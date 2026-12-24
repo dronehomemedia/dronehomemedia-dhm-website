@@ -6,19 +6,19 @@ import { esc, PLAY, inclusions } from "../../design/components.mjs";
 const pic = (s, size, at = s.at) => `<img src="/assets/photos/${s.photo.includes("/") ? "" : "portfolio/"}${s.photo}-${size}.webp" alt="" loading="lazy" decoding="async" style="object-position:${at}">`;
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 const spot = (s, i, size = 640) => `<button class="spot" type="button" data-spot="${i}">${pic(s, size, s.wide_at)}<b>${esc(s.label || s.title)}</b>${s.reel ? `<i>${PLAY}</i>` : ""}</button>`;
-/* Grey lines where text would go */
-const lines = `<div class="sketch__lines" aria-hidden="true"><i></i><i></i><i></i></div>`;
+/* The headline says what the example shows; grey lines stand in for the rest of the text */
+const lines = (u) => `<div class="sketch__lines"><strong>${esc(u.headline)}</strong><i></i><i></i></div>`;
 const row = (spots, from) => `<div class="sketch__row">${spots.slice(from).map((s, i) => spot(s, i + from)).join("")}</div>`;
 
 const layout = {
   instagram: (s) => `<div class="sketch__grid">${s.map((x, i) => spot(x, i)).join("")}</div>`,
-  website: (s) => `<div class="sketch__bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="sketch__split">${lines}${spot(s[0], 0, 1024)}</div>${row(s, 1)}`,
-  print: (s) => `<div class="sketch__wide">${spot(s[0], 0, 1024)}${lines}</div>${row(s, 1)}`,
-  email: (s) => `<div class="sketch__wide">${spot(s[0], 0, 1024)}${lines}</div>${row(s, 1)}`,
+  website: (s, u) => `<div class="sketch__bar" aria-hidden="true"><i></i><i></i><i></i></div><div class="sketch__nav" aria-hidden="true"><span>Buy</span><span>Sell</span><span>About</span></div><div class="sketch__split">${lines(u)}${spot(s[0], 0, 1024)}</div>${row(s, 1)}`,
+  print: (s, u) => `<div class="sketch__wide">${spot(s[0], 0, 1024)}${lines(u)}</div>${row(s, 1)}`,
+  email: (s, u) => `<div class="sketch__wide">${spot(s[0], 0, 1024)}${lines(u)}</div>${row(s, 1)}`,
 };
 
 export const sketch = (u) => `<div class="sketch sketch--${u.id}" data-spots>
-          ${layout[u.id](u.spots)}
+          ${layout[u.id](u.spots, u)}
           <dialog class="viewer" aria-label="How to use this photo">${u.spots.map((s, i) => `
             <article class="howto" data-spot-view hidden>
               <div class="howto__photo">${pic(s, 1024)}</div>

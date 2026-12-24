@@ -289,7 +289,8 @@
           ]
         }
       ],
-      "hint": "Tap a photo to see how to use it."
+      "hint": "Tap a photo to see how to use it.",
+      "headline": "Use them on your website"
     },
     {
       "id": "print",
@@ -342,7 +343,8 @@
           ]
         }
       ],
-      "hint": "Tap a photo to see how to use it."
+      "hint": "Tap a photo to see how to use it.",
+      "headline": "Use them on brochures, business cards, etc."
     },
     {
       "id": "email",
@@ -385,7 +387,8 @@
           ]
         }
       ],
-      "hint": "Tap a photo to see how to use it."
+      "hint": "Tap a photo to see how to use it.",
+      "headline": "Use them in your emails"
     }
   ],
   "steps": [
