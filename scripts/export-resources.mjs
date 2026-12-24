@@ -28,7 +28,9 @@ own.forEach((p) => (function walk(dir) {
     const html = readFileSync(f, "utf8")
       .replace(/<!-- wanted -->[\s\S]*?<!-- \/wanted -->/g, "")
       .replace(/^\s*<p><span class="todo">.*<\/p>\n/gm, "")
-      .replace(/^\s*<form class="newsletter"[\s\S]*?<\/form>\n/gm, "");
+      .replace(/^\s*<form class="newsletter"[\s\S]*?<\/form>\n/gm, "")
+      // The logo goes to the current website, not back to this copy's own front page
+      .replaceAll('href="/"', 'href="https://www.dronehomemedia.com/"');
     if (html.includes('class="todo"')) throw new Error(`unanswered TODO in ${f}`);
     for (const m of html.matchAll(/\/assets\/(?:photos|logos)\/[\w.\/-]+\.(?:webp|avif|jpg|png|mp4)/g)) photos.add(m[0]);
     writeFileSync(f, html);
