@@ -5,17 +5,15 @@ import { esc, PLAY } from "../../design/components.mjs";
 const poster = (v) => v.src.replace(".mp4", ".webp");
 const icon = (d) => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${d}"/></svg>`;
 
-/* The promo in front, the examples fanned out behind it. data-pos: 0 front, 1 right, 2 hidden behind, 3 left */
-export const player = (P) => `      <div class="reel-stage" data-stage role="group" aria-label="Video series examples">
-        <div class="reel-stage__cards">${P.videos.map((v, i) => `
-          <div class="reel-card" data-pos="${i}" data-label="${esc(v.label)}" data-title="${esc(v.title)}">
-            <video controls playsinline preload="none" poster="${poster(v)}" src="${v.src}" aria-label="${esc(v.label)}"></video>
-            <button class="reel-card__pick" type="button" data-pick aria-label="Play ${esc(v.label)}" hidden><i>${PLAY}</i></button>
-          </div>`).join("")}
-          <div class="reel-stage__over" hidden><button class="button button--outline" type="button" data-sound>Play with sound</button><button class="reel-stage__pause" type="button" data-pause aria-label="Pause">${icon("M9 6v12M15 6v12")}</button></div>
-        </div>
-        <div class="reel-stage__nav" hidden><button type="button" data-move="-1" aria-label="Previous video">${icon("M15 5l-7 7 7 7")}</button><p role="status"></p><button type="button" data-move="1" aria-label="Next video">${icon("M9 5l7 7-7 7")}</button></div>
+/* A wall of moving videos: one open, the others as narrow panels showing a short silent loop (<name>-loop.mp4). Pick a panel and it opens with sound */
+export const player = (P) => `      <div class="wall" data-wall role="group" aria-label="Video series examples">
+${P.videos.map((v, i) => `        <div class="wall__panel${i ? "" : " is-open"}" data-label="${esc(v.label)}" data-title="${esc(v.title)}">
+          <video class="wall__full" ${i ? "" : "controls "}playsinline preload="none" poster="${poster(v)}" src="${v.src}" aria-label="${esc(v.label)}"></video>
+          ${i ? `<video class="wall__loop" muted loop playsinline preload="none" poster="${poster(v)}" src="${v.src.replace(".mp4", "-loop.mp4")}" tabindex="-1" aria-hidden="true"></video>\n          ` : ""}<button class="wall__pick" type="button" data-pick aria-label="Play ${esc(v.label)}"${i ? "" : " hidden"}><i>${PLAY}</i><span><strong>${esc(v.label)}</strong><small>${esc(v.title)}</small></span></button>${i ? "" : `
+          <div class="wall__over" hidden><button class="button button--outline" type="button" data-sound>Play with sound</button><button class="wall__pause" type="button" data-pause aria-label="Pause">${icon("M9 6v12M15 6v12")}</button></div>`}
+        </div>`).join("\n")}
       </div>
+      <p class="wall__now" role="status"><strong>${esc(P.videos[0].label)}</strong> ${esc(P.videos[0].title)}</p>
       <ul class="series__uses">${P.uses.map(([t, d]) => `<li><h3>${esc(t)}</h3>${esc(d)}</li>`).join("")}</ul>`;
 
 /* One page per idea, set like a script. Without JavaScript the pages are a plain list */

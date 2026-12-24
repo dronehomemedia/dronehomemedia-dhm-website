@@ -202,61 +202,48 @@
     });
   });
 
-  /* ---------- Video series: the front video plays muted by itself; pick another and it comes to the front with sound ---------- */
-  $$("[data-stage]").forEach(function (box) {
-    var cards = $$(".reel-card", box), stage = $(".reel-stage__cards", box), over = $(".reel-stage__over", box), nav = $(".reel-stage__nav", box), pause = $("[data-pause]", box);
-    var at = 0, quiet = true, stopped = false, x0 = null;
+  /* ---------- Video series: a wall of silent loops; pick a panel and it opens with sound while the others stop ---------- */
+  $$("[data-wall]").forEach(function (box) {
+    var panels = $$(".wall__panel", box), loops = $$(".wall__loop", box), over = $(".wall__over", box), pause = $("[data-pause]", box), now = $(".wall__now", box.parentNode);
+    var at = 0, quiet = true, stopped = false;
     var calm = window.matchMedia("(prefers-reduced-motion: reduce)").matches || (navigator.connection && navigator.connection.saveData);
-    var vid = function (i) { return $("video", cards[i]); };
+    var full = function (i) { return $(".wall__full", panels[i]); };
     var play = function (v) { var p = v.play(); if (p) p.catch(function () {}); };
-    var draw = function () {
-      cards.forEach(function (c, i) {
-        var front = i === at;
-        c.setAttribute("data-pos", String((i - at + cards.length) % cards.length));
-        $("[data-pick]", c).hidden = front;
-        vid(i).controls = front && !quiet;
-        vid(i).tabIndex = front && !quiet ? 0 : -1;
-        if (!front) vid(i).pause();
+    var stop = function (v) { v.pause(); };
+    var moving = function (on) { [full(0)].concat(loops).forEach(on ? play : stop); };
+    var open = function (i) {
+      at = i; quiet = false; over.hidden = true;
+      panels.forEach(function (p, j) {
+        p.classList.toggle("is-open", j === i);
+        $("[data-pick]", p).hidden = j === i;
+        full(j).controls = j === i;
+        if (j !== i) full(j).pause();
       });
-      over.hidden = !quiet;
-      var s = $("[role=status]", nav), b = document.createElement("strong");
-      b.textContent = cards[at].getAttribute("data-label");
-      s.textContent = cards[at].getAttribute("data-title");
-      s.insertBefore(b, s.firstChild);
+      loops.forEach(stop);
+      var v = full(i), b = document.createElement("strong");
+      v.muted = false; v.loop = false;
+      b.textContent = panels[i].getAttribute("data-label");
+      now.textContent = " " + panels[i].getAttribute("data-title");
+      now.insertBefore(b, now.firstChild);
+      play(v); v.focus({ preventScroll: true });
+      track("series_video", { video: b.textContent });
     };
-    var loud = function (restart) {
-      var v = vid(at);
-      quiet = false; v.muted = false; v.loop = false;
-      if (restart) v.currentTime = 0;
-      draw(); play(v);
-    };
-    var bring = function (i) {
-      at = (i + cards.length) % cards.length;
-      loud(false);
-      track("series_video", { video: cards[at].getAttribute("data-label") });
-    };
-    vid(0).muted = true; vid(0).loop = true;
-    nav.hidden = false; draw();
-    if (calm) { quiet = false; vid(0).muted = false; vid(0).loop = false; draw(); }
-    else if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
-      if (!es[0].isIntersecting) { vid(at).pause(); return; }
-      if (quiet && !stopped) play(vid(at));
-    }, { threshold: 0.4 }).observe(stage);
+    if (calm) quiet = false;
+    else {
+      full(0).controls = false; full(0).muted = true; full(0).loop = true; over.hidden = false;
+      loops.forEach(function (v) { v.muted = true; });
+      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) { if (quiet) moving(false); else full(at).pause(); }
+        else if (quiet && !stopped) moving(true);
+      }, { threshold: 0.3 }).observe(box);
+    }
     pause.addEventListener("click", function () {
-      stopped = !stopped;
-      if (stopped) vid(at).pause(); else play(vid(at));
+      stopped = !stopped; moving(!stopped);
       pause.setAttribute("aria-label", stopped ? "Play" : "Pause");
       $("path", pause).setAttribute("d", stopped ? "M8 5l11 7-11 7z" : "M9 6v12M15 6v12");
     });
-    $("[data-sound]", box).addEventListener("click", function () { loud(true); vid(at).focus({ preventScroll: true }); });
-    cards.forEach(function (c, i) { $("[data-pick]", c).addEventListener("click", function () { bring(i); vid(i).focus({ preventScroll: true }); }); });
-    nav.addEventListener("click", function (e) { var b = e.target.closest("[data-move]"); if (b) bring(at + Number(b.getAttribute("data-move"))); });
-    stage.addEventListener("pointerdown", function (e) { x0 = e.target.controls ? null : e.clientX; });
-    stage.addEventListener("pointerup", function (e) {
-      if (x0 !== null && Math.abs(e.clientX - x0) > 40) bring(at + (e.clientX < x0 ? 1 : -1));
-      x0 = null;
-    });
-    stage.addEventListener("pointercancel", function () { x0 = null; });
+    $("[data-sound]", box).addEventListener("click", function () { full(0).currentTime = 0; open(0); });
+    panels.forEach(function (p, i) { $("[data-pick]", p).addEventListener("click", function () { open(i); }); });
   });
 
   /* ---------- Flip book: click, swipe or use the arrows to turn a page; it loops ---------- */

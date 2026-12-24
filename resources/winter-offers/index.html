@@ -236,28 +236,29 @@
         <h2 id="series-title">Video series</h2>
         <p>Be the face they already know. Four 30-second reels about something you love put you in front of your neighbors every week. By the time they need an agent, it feels like they’ve already met you.</p>
       </div>
-      <div class="reel-stage" data-stage role="group" aria-label="Video series examples">
-        <div class="reel-stage__cards">
-          <div class="reel-card" data-pos="0" data-label="The preview" data-title="Clips from eight series">
-            <video controls playsinline preload="none" poster="/assets/resources/video/lifestyle-series-promo.webp" src="/assets/resources/video/lifestyle-series-promo.mp4" aria-label="The preview"></video>
-            <button class="reel-card__pick" type="button" data-pick aria-label="Play The preview" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
-          </div>
-          <div class="reel-card" data-pos="1" data-label="Local Love" data-title="Meet a local shop owner">
-            <video controls playsinline preload="none" poster="/assets/resources/video/series-local-love.webp" src="/assets/resources/video/series-local-love.mp4" aria-label="Local Love"></video>
-            <button class="reel-card__pick" type="button" data-pick aria-label="Play Local Love" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
-          </div>
-          <div class="reel-card" data-pos="2" data-label="How to Move, Part 1" data-title="What you can hand off">
-            <video controls playsinline preload="none" poster="/assets/resources/video/series-move-1.webp" src="/assets/resources/video/series-move-1.mp4" aria-label="How to Move, Part 1"></video>
-            <button class="reel-card__pick" type="button" data-pick aria-label="Play How to Move, Part 1" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
-          </div>
-          <div class="reel-card" data-pos="3" data-label="How to Move, Part 3" data-title="Who it’s for">
-            <video controls playsinline preload="none" poster="/assets/resources/video/series-move-3.webp" src="/assets/resources/video/series-move-3.mp4" aria-label="How to Move, Part 3"></video>
-            <button class="reel-card__pick" type="button" data-pick aria-label="Play How to Move, Part 3" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i></button>
-          </div>
-          <div class="reel-stage__over" hidden><button class="button button--outline" type="button" data-sound>Play with sound</button><button class="reel-stage__pause" type="button" data-pause aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
+      <div class="wall" data-wall role="group" aria-label="Video series examples">
+        <div class="wall__panel is-open" data-label="The preview" data-title="Clips from eight series">
+          <video class="wall__full" controls playsinline preload="none" poster="/assets/resources/video/lifestyle-series-promo.webp" src="/assets/resources/video/lifestyle-series-promo.mp4" aria-label="The preview"></video>
+          <button class="wall__pick" type="button" data-pick aria-label="Play The preview" hidden><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span><strong>The preview</strong><small>Clips from eight series</small></span></button>
+          <div class="wall__over" hidden><button class="button button--outline" type="button" data-sound>Play with sound</button><button class="wall__pause" type="button" data-pause aria-label="Pause"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 6v12M15 6v12"/></svg></button></div>
         </div>
-        <div class="reel-stage__nav" hidden><button type="button" data-move="-1" aria-label="Previous video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button><p role="status"></p><button type="button" data-move="1" aria-label="Next video"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+        <div class="wall__panel" data-label="Local Love" data-title="Meet a local shop owner">
+          <video class="wall__full" playsinline preload="none" poster="/assets/resources/video/series-local-love.webp" src="/assets/resources/video/series-local-love.mp4" aria-label="Local Love"></video>
+          <video class="wall__loop" muted loop playsinline preload="none" poster="/assets/resources/video/series-local-love.webp" src="/assets/resources/video/series-local-love-loop.mp4" tabindex="-1" aria-hidden="true"></video>
+          <button class="wall__pick" type="button" data-pick aria-label="Play Local Love"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span><strong>Local Love</strong><small>Meet a local shop owner</small></span></button>
+        </div>
+        <div class="wall__panel" data-label="How to Move, Part 1" data-title="What you can hand off">
+          <video class="wall__full" playsinline preload="none" poster="/assets/resources/video/series-move-1.webp" src="/assets/resources/video/series-move-1.mp4" aria-label="How to Move, Part 1"></video>
+          <video class="wall__loop" muted loop playsinline preload="none" poster="/assets/resources/video/series-move-1.webp" src="/assets/resources/video/series-move-1-loop.mp4" tabindex="-1" aria-hidden="true"></video>
+          <button class="wall__pick" type="button" data-pick aria-label="Play How to Move, Part 1"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span><strong>How to Move, Part 1</strong><small>What you can hand off</small></span></button>
+        </div>
+        <div class="wall__panel" data-label="How to Move, Part 3" data-title="Who it’s for">
+          <video class="wall__full" playsinline preload="none" poster="/assets/resources/video/series-move-3.webp" src="/assets/resources/video/series-move-3.mp4" aria-label="How to Move, Part 3"></video>
+          <video class="wall__loop" muted loop playsinline preload="none" poster="/assets/resources/video/series-move-3.webp" src="/assets/resources/video/series-move-3-loop.mp4" tabindex="-1" aria-hidden="true"></video>
+          <button class="wall__pick" type="button" data-pick aria-label="Play How to Move, Part 3"><i><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5l11 7-11 7z"/></svg></i><span><strong>How to Move, Part 3</strong><small>Who it’s for</small></span></button>
+        </div>
       </div>
+      <p class="wall__now" role="status"><strong>The preview</strong> Clips from eight series</p>
       <ul class="series__uses"><li><h3>On Instagram</h3>A month of posts, one episode a week.</li><li><h3>On your website</h3>Visitors meet you before they call.</li><li><h3>In your emails</h3>Something worth opening.</li><li><h3>With new clients</h3>Send an episode before your first meeting.</li></ul>
     </div>
   </section>
