@@ -46,7 +46,7 @@ ${index.map((r) => `        <li hidden data-t="${esc(r.t.toLowerCase())}" data-k
   </section>
   <div data-hub>${sectionMenu(list)}${sections(list)}
   </div>
-${closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn)}
+${closing("Ready when your listing is", "Book your next shoot.", bookBtn, callBtn)()}
 `;
   return page({ path: "/resources", title: "Resources for Agents | Drone Home Media", meta: "Guides for agents working with Drone Home Media: video styles and prices, the home prep guide, the DHM app, social media packages, booking and FAQs.", crumbs: [["Home", "/"], ["Resources", "/resources"]], main });
 }

@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.24 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.25 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -314,9 +314,9 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Text-led hero:** except for Video styles, these pages have no hero photo and no full-bleed image, so the content starts on the first screen.
 - **Section header (v1.19):** every section on every guide uses the same one: H2, left aligned, one to three plain words, then an optional one-line intro, then the same 32px gap (`--head-gap`) to the content. No eyebrow, no other size, no per-page spacing. Details belong in the intro, not the heading ("Shoot day" / "How long we'll be at the property."). The closing section keeps its centered pattern from 7A.
 - **Section menu (v1.17, v1.19):** on every guide and the hub, in the same place under the hero. It builds itself from the section headings, so labels and headings always match; a label may shorten a heading ("Orders" for "Find your orders") but not reword it. Plain text headings in a bar that stays under the header, never pills or anything that looks like a button. Muted text, Ink with a 2px Gold underline for the section on screen. Four labels at most, so the row fits a 375px phone without swiping. Pills are only for actions and filters.
-- **Sharing (v1.21):** every guide has an outline "Share link" button beside "Download PDF" in the hero. It opens the share sheet on phones and copies the link elsewhere.
+- **Download and share (v1.25):** every guide has "Download PDF" and "Share link" as quiet text links under the buttons of the closing section, never in the hero. "Share link" opens the share sheet on phones and copies the link elsewhere.
 - **Working with DHM (v1.23):** a welcome letter for first-time clients, sent the day after their booking is confirmed. Never write as if they are still waiting for confirmation. Order: hero · welcome letter with team photo, four stats, client logos, press and quotes · next steps · shoot day · delivery · why DHM · promise and fees · Other guides · Close. It differs from the other guides on this page only (owner request):
-  - No link back to Resources. The hero has one gold button, "Open the home prep guide", with "Download PDF" and "Share link" as quiet text links under it. The gold button is the exception to "always the booking action": this client has just booked.
+  - No link back to Resources. The hero has one gold button, "Open the home prep guide". The gold button is the exception to "always the booking action": this client has just booked.
   - The phone bar is "Open prep guide" (gold) and "Call" (`partials/prep-bar.html`), under the usual one-gold-button rule.
   - Five section menu labels, in the owner's words, so they need not match the headings. On small phones the row swipes and runs to the screen edge, so the last label shows there is more.
   - The hero picture is a 16:9 box that takes a video without moving anything: set `hero.video` in `guides/working-with-dhm/content.json`.
@@ -334,7 +334,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Home prep guide branding tool (v1.16, moved v1.18):** the last section, after the checklists. A short Stone strip under the hero ("Make this guide yours.", outline button "Add your logo") jumps down to it. Form on the left, live preview of the page on the right (below on phones). An agent adds a logo, a name, or both, plus an optional phone or email, and downloads the PDF. "Other versions" links to one with no branding and one with DHM's.
   - The agent's PDF and the unbranded one never mention DHM, including in the file details. Say "the photographer", not "our team", in that checklist.
   - The logo is handled in the browser and never uploaded (`js/brand-pdf.js`, with pdf-lib, loaded only when the form is used). Pale logos get an Ink block behind them.
-- **Data:** each guide has its own folder, `guides/<guide>/`, with its words and prices, its page and its PDF, built from the shared blocks in `design/components.mjs` by `scripts/build-all.mjs` (v1.19). Each guide has an outline "Download PDF" button in its hero. `scripts/build-pdfs.mjs` makes the PDFs from the same content (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
+- **Data:** each guide has its own folder, `guides/<guide>/`, with its words and prices, its page and its PDF, built from the shared blocks in `design/components.mjs` by `scripts/build-all.mjs` (v1.19). `scripts/build-pdfs.mjs` makes the PDFs from the same content (US Letter, White, ink wordmark, brand fonts, no gold buttons), so run it after any content change.
 - **GA4 events:** `resource_search`, `video_goal`, `video_sample_play`, `prep_guide_download`, `package_select`.
 - **Until launch:** `scripts/export-resources.mjs` makes a standalone copy for its own Netlify site, hidden from search engines. Paths are the same on both, so nothing changes when it merges.
 
@@ -603,7 +603,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.24 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.25 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -648,6 +648,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.25** (2026-12-24): "Download PDF" and "Share link" moved from the hero to the closing section on every guide (owner request, section 8b).
 - **v1.24** (2026-12-24): Winter offers guide, and a vertical video block for guides (owner request, section 8b).
 - **v1.23** (2026-12-23): Working with DHM is now a first-time client welcome letter, with its own hero button, phone bar and five-label menu, social proof near the top, and a hero box ready for a video (owner request, section 8b).
 - **v1.22** (2026-12-23): Working with DHM rebuilt as a welcome and onboarding page (owner request, section 8b).
@@ -689,4 +690,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.24 — Strict + Living Document. Use with every AI session.*
+*Version 1.25 — Strict + Living Document. Use with every AI session.*

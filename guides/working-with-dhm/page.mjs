@@ -11,7 +11,7 @@ ${a.map(([t, d, v]) => `        <li><div><h3>${esc(t)}</h3><p>${esc(d)}</p></div
   return guidePage("working-with-dhm", {
     back: false, ownMenu: true, bar: "prep-bar",
     lead: esc(W.lead),
-    actions: heroCta(W.guide, "Open the home prep guide", prep),
+    actions: heroCta("Open the home prep guide", prep),
     media: heroMedia(W.hero),
     list: [
       { id: "welcome", title: L.title, menu: false, body: `${letter(L.body, L.signature, W.stats, L.team_photo)}\n${proofStrip(W.press)}\n${quotes(W.quotes, W.quotes_wanted)}` },

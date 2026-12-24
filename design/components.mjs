@@ -105,7 +105,8 @@ ${items.map(([id, label]) => `        <li><a href="#${id}">${esc(label)}</a></li
   </nav>`;
 }
 
-export const closing = (eyebrow, heading, primary, secondary) => `
+/* The last section. Returns a function, so a guide can add its links under the buttons */
+export const closing = (eyebrow, heading, primary, secondary) => (links = "") => `
   <section class="closing" aria-labelledby="close-title">
     <div class="container">
       <div class="section__intro section__intro--center">
@@ -115,7 +116,7 @@ export const closing = (eyebrow, heading, primary, secondary) => `
       <div class="button-row">
         ${primary}
         ${secondary}
-      </div>
+      </div>${links}
     </div>
   </section>`;
 /* App store buttons, with each store's logo */
@@ -130,17 +131,13 @@ ${guides.filter((g) => g.id !== id).map((g) => `        <li><a href="${gurl(g)}"
         <li><a href="/resources/">All resources ${ARROW}</a></li>
       </ul>` }, tone);
 
-/* Download the PDF, or send the page to a client (js/resources.js: share sheet on phones, copies the link elsewhere) */
-export const heroActions = (g) => `
-        <div class="guide-hero__actions">${pdfBtn(g)}
-          <button class="button button--outline" type="button" data-copy-link>Share link</button>
-          <span class="small" role="status" data-copy-done></span>
-        </div>`;
-export const pdfBtn = (g) => g.pdf ? `\n          <a class="button button--outline" href="${esc(g.pdf)}" download>Download PDF</a>` : "";
-/* One gold button, with the PDF and share link as quiet text links under it. For a page with one thing to do first */
-export const heroCta = (g, label, href) => `
-        <div class="guide-hero__actions"><a class="button button--gold" href="${href}">${esc(label)}</a></div>
-        <p class="guide-hero__links"><a href="${esc(g.pdf)}" download>Download PDF</a><span aria-hidden="true">·</span><button type="button" data-copy-link>Share link</button><span class="small" role="status" data-copy-done></span></p>`;
+/* Download the PDF, or send the page to a client (js/resources.js: share sheet on phones, copies the link elsewhere).
+   Quiet text links under the closing buttons, on every guide */
+const guideLinks = (g) => `
+      <p class="guide-links">${g.pdf ? `<a href="${esc(g.pdf)}" download>Download PDF</a><span aria-hidden="true">·</span>` : ""}<button type="button" data-copy-link>Share link</button><span class="small" role="status" data-copy-done></span></p>`;
+/* One gold button in the hero, for a page with one thing to do first */
+export const heroCta = (label, href) => `
+        <div class="guide-hero__actions"><a class="button button--gold" href="${href}">${esc(label)}</a></div>`;
 /* The 16:9 box beside a title. It holds a photo until there is a video, and keeps its size and place either way.
    video: { "src": "...", "title": "...", "poster": "..." }. An .mp4 plays in the page; any other address is an embed (Vimeo, YouTube, Wistia) */
 export function heroMedia({ photo, video }) {
@@ -157,21 +154,21 @@ ${body}
       </div>`;
 /* A whole guide: hero, section menu, sections, other guides, closing.
    list: [{ id, title, intro, menu, body }]   tone: background of the first section   media: picture or video beside the title
-   back: false hides the link to Resources   actions: replaces the two hero buttons   ownMenu: see sectionMenu   bar: the phone bar (partials/)
+   back: false hides the link to Resources   actions: a button under the title (heroCta)   ownMenu: see sectionMenu   bar: the phone bar (partials/)
    top: a strip between the menu and the first section   after: anything that isn't a section (dialogs) */
-export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js, back = true, actions, ownMenu = false, bar }) {
+export function guidePage(id, { lead, media, top = "", list, tone = "stone", after = "", close, ld, js, back = true, actions = "", ownMenu = false, bar }) {
   const g = guide(id), path = g.path || `/resources/${id}`;
   const main = `
   <div class="guide-hero${media ? " guide-hero--media" : ""}">
     <div class="container">
       <div>
 ${back ? `        <a class="guide-hero__back" href="/resources/">Resources</a>\n` : ""}        <h1>${esc(g.h1)}</h1>
-        <p class="lead">${lead}</p>${actions || heroActions(g)}
+        <p class="lead">${lead}</p>${actions}
       </div>${media ? `\n${media}` : ""}
     </div>
   </div>${sectionMenu(list, ownMenu)}${top}${sections(list, tone)}
 ${after}${others(id, list.length % 2 ? flip(tone) : tone)}
-${close}
+${close(guideLinks(g))}
 `;
   return page({ path, title: `${g.page_title || g.h1} | Drone Home Media`, meta: g.meta, crumbs: [["Home", "/"], ["Resources", "/resources"], [g.title, path]], main, ld, js, hidden: g.hidden, bar });
 }
