@@ -45,7 +45,7 @@
       },
       "savings": 151,
       "savings_confirmed": true,
-      "recommended": false,
+      "recommended": true,
       "booking_url": null,
       "inclusions": [
         "Everything in Starter, plus a 45–90 second walkthrough video"
@@ -63,7 +63,7 @@
       },
       "savings": 251,
       "savings_confirmed": true,
-      "recommended": true,
+      "recommended": false,
       "booking_url": null,
       "inclusions": [
         "Everything in Starter, plus the 1–2 minute cinematic Platinum Video and two vertical social reels"

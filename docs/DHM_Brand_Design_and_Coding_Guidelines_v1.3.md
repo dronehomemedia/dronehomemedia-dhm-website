@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.12 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.13 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -98,7 +98,7 @@ Follow every rule exactly. Do not invent, approximate, or "improve" on the value
   - Star ratings on testimonials and review badges.
   - 1–2px rules and dividers, and the underline on the active navigation item.
   - Small line icons (24px max) on dark backgrounds.
-  - The "Most booked" marker (Deep Gold eyebrow) on the recommended package.
+  - The "Most popular" marker (Deep Gold eyebrow) on the recommended package.
   - A 2px gold border or keyline framing one featured portfolio image per section.
 - Gold is never used for: body links, secondary or tertiary buttons, headings, body text, large fills, section or card backgrounds, or more than one highlighted card per section.
 - **Gold proportion: no more than 10% of any page, measured by visible area across a full scroll (v1.10: the 5% minimum was dropped at the owner's request).** On the light palette, gold is the booking button plus thin accents, and a page with very little gold is correct. Over 10% and gold stops guiding the eye to the booking action. If a page runs over 10%, remove supporting accents first, never the primary button. Never add gold just to raise the share.
@@ -350,8 +350,8 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - **Regional pricing**: Aryeo also has a "CT & Western MA" rate (Signature $999). Show a two-option toggle above the cards — "Eastern MA, RI & NH" / "Connecticut & Western MA" — that swaps prices live. Default to the Eastern MA rate. **[CONFIRM: Starter and Essentials CT & Western MA prices, and whether any other rate groups should be public]**
 - Prices live in one data file (`/data/packages.json`) so they can be updated in one place and reused by the comparison table, region pages and `Offer` schema.
 - **Booking**: buttons link to the Aryeo order form. The current form is shared by all packages; if separate Aryeo order forms are created per package, swap each button's link in `packages.json`. **[CONFIRM: per-package order form links]**
-- **Recommended package: Signature (v1.10, confirmed by the owner).** It carries the "Most booked" eyebrow in Deep Gold, and the eyebrow stays on Signature whichever card is selected.
-- **Selectable cards (v1.10)**: the package cards work as one choice. Signature is selected on load. Clicking or tapping anywhere on a card selects it; keyboard users arrow through visually hidden radio buttons, each named by the package's H3, and the whole card shows the focus ring. Only one card is selected at a time:
+- **Recommended package: Essentials (v1.13, confirmed by the owner as the most-booked package).** It carries the "Most popular" eyebrow in Deep Gold, and the eyebrow stays on Essentials whichever card is selected. (Signature was recommended from v1.10 to v1.12.)
+- **Selectable cards (v1.10)**: the package cards work as one choice. Essentials is selected on load. Clicking or tapping anywhere on a card selects it; keyboard users arrow through visually hidden radio buttons, each named by the package's H3, and the whole card shows the focus ring. Only one card is selected at a time:
   - **Selected card (v1.11, stronger):** White, 1px Ink keyline, 4px Gold top bar, raised 16px and scaled to 102%, price at 106%. Its shadow is `--shadow-card-lift`: `0 2px 4px rgba(21,20,17,0.06), 0 16px 32px -12px rgba(21,20,17,0.20), 0 40px 80px -24px rgba(138,106,31,0.38)`, a warm lift plus a Deep Gold glow. Its "Book [Package]" button is the section's only gold button.
   - **Other cards:** White, Silver border, flat, outline buttons, and stepped back to 97% so the selected card stands forward. On hover they come up to 98.5%, the border turns Ink and the cursor is a pointer.
   - **Animation:** on select, the gold bar draws in from the left (450ms ease-out). The card lifts on `--ease-spring` (`cubic-bezier(0.34,1.4,0.64,1)`, 450ms), a small overshoot that settles. The button colors cross-fade, and the card left behind settles back. On a visitor's pick (not on page load), a gold ring pulses once outward from the card, 16px over 800ms. With reduced motion there is no lift or scale; the keyline, bar, shadow and gold button still change, and there is no ring pulse.
@@ -378,7 +378,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 |---|-----|---------------|-------------|
 | 1 | Aesthetic-usability effect | People see attractive designs as easier to use and more trustworthy, and forgive small flaws in polished interfaces. | Polish is a requirement, not decoration: locked type scale, one hue for all neutrals, real DHM photography only, no stray alignment edges (10c rule 1). |
 | 2 | Law of proximity | Things placed close together read as one group; spacing creates relationships without labels. | Spacing scale only. Label to field 8px, field to field 24px; heading to its text 16px, section to section 64–96px. Nav links sit at least 8px apart so each reads on its own. |
-| 3 | Von Restorff (isolation) effect | Among similar items, the one that stands out gets noticed and remembered. | One gold button per screen, and it is the only element with a gold glow. One recommended package (Ink keyline, gold top border, "Most booked"). |
+| 3 | Von Restorff (isolation) effect | Among similar items, the one that stands out gets noticed and remembered. | One gold button per screen, and it is the only element with a gold glow. One recommended package (Ink keyline, gold top border, "Most popular"). |
 | 4 | Zeigarnik effect | Unfinished tasks stay in mind; progress and open checklists encourage completion. | Not used for persuasion. Applies to the booking flow (Aryeo) and any future multi-step form: show the step count. The request form is one short step and does not need it. |
 | 5 | Tesler's law | Complexity can't be removed, only moved. Move it onto the system. | The chosen pricing region is remembered across pages. The booking-date field blocks past dates. Prices render from one data file. |
 | 6 | Law of Prägnanz | People read visuals in the simplest, most orderly way. | Simple shapes: full pills for controls, 4px cards, hairline rules, a 12-column grid. No decorative blobs or overlapping layers. |
@@ -414,7 +414,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 | 11 | Keep the focus ring | Never remove focus outlines. Style them with `:focus-visible` (WCAG 2.4.7). | 2px Ink ring on every interactive element, form fields included; White on dark. |
 | 12 | Nothing scrolls sideways | Use `overflow-wrap: anywhere` and `min-width: 0` on flex and grid children. Don't just hide overflow on body. | No `overflow-x: hidden` on body or html. Text elements use `overflow-wrap: anywhere`; wide content (comparison table, swipe cards) scrolls inside its own box. Checked from 320px up. |
 | 13 | No thin small text | No thin or extra-light weights on small text. | Only Poppins 400 and 600 and Libre Baskerville 400 are loaded. Text under 16px is never lighter than 400. |
-| 14 | Urgency in words | Never rely on color alone; add words or icons (WCAG 1.4.1). | Errors are red and say what to fix in words ("Enter your email so we can reply."). Success adds a check icon and a sentence. Comparison checks carry "Included" text. Gold is never the only signal of the recommended package: it also says "Most booked". |
+| 14 | Urgency in words | Never rely on color alone; add words or icons (WCAG 1.4.1). | Errors are red and say what to fix in words ("Enter your email so we can reply."). Success adds a check icon and a sentence. Comparison checks carry "Included" text. Gold is never the only signal of the recommended package: it also says "Most popular". |
 | 15 | Full screens in svh | Use `100svh`, not `100vh` or `100dvh`. | The hero video caps at `calc(100svh - header)`, so the mobile address bar never hides the bottom. |
 | 16 | Tint shadows on color | Tint shadows with a darker version of the background's hue, never pure grey or black. | All shadow tokens use warm Ink `rgba(21,20,17,…)`; the gold button's shadow uses Deep Gold `rgba(138,106,31,…)` (section 6). |
 | 17 | Hang the quote marks | Opening quote marks hang outside the text edge (optical margin alignment). | `blockquote { hanging-punctuation: first last }` (Safari), plus a `.hang` span with a −0.42em indent around the opening mark for other browsers. Use it on every review once real quotes arrive. |
@@ -561,7 +561,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.12 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.13 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -606,6 +606,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.13** (2026-12-24): The owner confirmed Essentials is the most-booked package, so it is now the recommended, preselected package with a "Most popular" eyebrow (was Signature, "Most booked"); `data/packages.json` and every page follow. The owner confirmed the team size as "30+ team members" (no "W-2" wording); the Home stat drops its TODO. An Aker-style Home concept is in review at `/preview/aker/` (noindex, branch `aker-preview`); its patterns are not rules until the owner approves them.
 - **v1.12** (2026-12-15): At the owner's request, the "Listings, elevated." eyebrow is removed from the Home hero. A Mission and vision band (pattern 2B) now sits after the proof strip, using the owner's wording. Home sections after it swap White and Stone so they still alternate. The proof strip gains a "Trusted by agents at" row of eight brokerage logos, recolored to Muted and sized to equal visual area: one row on desktop, a 2-column grid on phones and 4 columns on tablets. Portfolio is now data-driven (`data/portfolio.json`) with filter chips, a masonry grid and a full-screen viewer (section 8a). The owner's new photography is used for Home's Recent work, the package cards, the photography and video splits, and the Packages hero and request photo.
 - **v1.11** (2026-12-15): Top light added to buttons: a 1px rim of light along the top edge, a faint bottom shade, and an eased sheen on filled buttons (section 6). The selected package pops more: it rises 16px, scales to 102% and gets a Deep Gold glow. The other cards step back to 97%, and a gold ring pulses once when a visitor picks a card (section 10a).
 - **v1.10** (2026-12-15): Gold proportion minimum dropped; gold is now capped at 10% with no floor (section 3). Signature is the recommended ("Most booked") package and is selected on load. Package cards are now selectable: the selected card lifts with a spring animation, draws a 4px gold top bar, and takes the section's gold button. The comparison table column and the under-table buttons follow the selection. Added the `--shadow-card-lift`, `--ease-spring` and `--dur-select` tokens (sections 3, 6, 10a).
@@ -635,4 +636,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.12 — Strict + Living Document. Use with every AI session.*
+*Version 1.13 — Strict + Living Document. Use with every AI session.*

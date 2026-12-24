@@ -108,10 +108,9 @@
 <!-- /@partial -->
 
 <main id="main">
-
-  <!-- Aker preview: full-screen video with the headline set over it, bottom-left; intro and actions on White below -->
-  <section class="hero-ed" data-hero aria-labelledby="hero-title">
-    <div class="hero-ed__media media">
+  <!-- Hero (Aker preview v2): video, headline, subhead, both actions and the logo row all on the first screen -->
+  <section class="hero-ak" data-hero aria-labelledby="hero-title">
+    <div class="hero-ak__media media">
       <picture>
         <source type="image/avif" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.avif 640w, /assets/photos/hero-home-2025-poster-1024.avif 1024w, /assets/photos/hero-home-2025-poster-1600.avif 1600w, /assets/photos/hero-home-2025-poster-2400.avif 2400w">
         <source type="image/webp" sizes="100vw" srcset="/assets/photos/hero-home-2025-poster-640.webp 640w, /assets/photos/hero-home-2025-poster-1024.webp 1024w, /assets/photos/hero-home-2025-poster-1600.webp 1600w, /assets/photos/hero-home-2025-poster-2400.webp 2400w">
@@ -124,114 +123,178 @@
         <svg class="icon-pause" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg>
         <svg class="icon-play" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>
       </button>
-      <div class="container hero-ak__title on-photo">
-        <h1 id="hero-title">Real estate photography and video for New England's finest listings.</h1>
-      </div>
     </div>
-    <div class="container hero-ed__body">
-      <div class="hero-ed__text">
-        <p class="lead">Photos, drone, floor plans and a property website by the next business day. Video in three to five. Shot by a full-time team with 20,000+ projects since 2015.</p>
-        <div class="button-row">
-          <a class="button button--gold button--lg" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a>
-          <a class="arrow-link" href="/packages">Compare packages <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-        </div>
-      </div>
+    <h1 class="hero-ak__title" id="hero-title">Listing media that wins your next seller. Ready next business day.</h1>
+    <p class="hero-ak__lead lead">Photos, drone, floor plans, and video in one booking from our local in-house team. Next-business-day delivery across New England.</p>
+    <div class="hero-ak__actions button-row">
+      <a class="button button--gold button--lg" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a>
+      <a class="arrow-link" href="#packages-title">Compare packages <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
     </div>
-  </section>
-
-  <!-- 2A Proof strip: light stats band + press row -->
-  <section class="proof" aria-label="Drone Home Media in numbers">
-    <div class="container">
-      <ul class="proof__stats">
-        <li class="proof__stat"><span class="proof__number">20,000+</span><span class="proof__label">projects completed</span></li>
-        <li class="proof__stat"><span class="proof__number">Since 2015</span><span class="proof__label">11 years in business</span></li>
-        <li class="proof__stat"><span class="proof__number">30+</span><span class="proof__label">team members <span class="todo">[TODO: confirm 30+ or 25 full-time]</span></span></li>
-        <li class="proof__stat"><span class="proof__number">5.0</span><span class="proof__label">30 Google reviews</span></li>
-      </ul>
-      <div class="proof__press">
-        <span class="eyebrow">As featured in</span>
-        <ul class="press-list">
-          <li>NBC Boston</li>
-          <li>CBS News Boston</li>
-          <li>The Boston Globe</li>
-          <li>Boston Herald</li>
-          <li>Mansion Global</li>
-          <li>Boston Magazine</li>
-          <li>Boston.com</li>
-          <li>New York Post</li>
-        </ul>
-      </div>
-      <div class="proof__clients">
-        <span class="eyebrow">Trusted by agents at</span>
-        <!-- @clients -->
+    <div class="hero-ak__proof">
+      <span class="eyebrow">Trusted by agents at</span>
+      <!-- @clients compass sothebys coldwell-banker keller-williams remax berkshire-hathaway century-21 hammond -->
 <ul class="client-logos">
   <li><img src="/assets/logos/clients/compass.png" alt="Compass" width="150" height="21" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/logos/clients/sothebys.png" alt="Sotheby's International Realty" width="98" height="35" loading="lazy" decoding="async"></li>
   <li><img src="/assets/logos/clients/coldwell-banker.png" alt="Coldwell Banker" width="87" height="39" loading="lazy" decoding="async"></li>
   <li><img src="/assets/logos/clients/keller-williams.png" alt="Keller Williams" width="86" height="39" loading="lazy" decoding="async"></li>
-  <li><img src="/assets/logos/clients/berkshire-hathaway.png" alt="Berkshire Hathaway HomeServices" width="62" height="44" loading="lazy" decoding="async"></li>
-  <li><img src="/assets/logos/clients/sothebys.png" alt="Sotheby's International Realty" width="98" height="35" loading="lazy" decoding="async"></li>
   <li><img src="/assets/logos/clients/remax.png" alt="RE/MAX" width="136" height="25" loading="lazy" decoding="async"></li>
+  <li><img src="/assets/logos/clients/berkshire-hathaway.png" alt="Berkshire Hathaway HomeServices" width="62" height="44" loading="lazy" decoding="async"></li>
   <li><img src="/assets/logos/clients/century-21.png" alt="Century 21" width="150" height="18" loading="lazy" decoding="async"></li>
   <li><img src="/assets/logos/clients/hammond.png" alt="Hammond Residential Real Estate" width="121" height="28" loading="lazy" decoding="async"></li>
 </ul>
 <!-- /@clients -->
-      </div>
     </div>
   </section>
 
-  <!-- 2B Mission and vision (owner's wording, docs/copy/home-mission.md) -->
-  <section class="mission" aria-labelledby="mission-title">
-    <div class="container mission__inner">
-      <h2 class="eyebrow" id="mission-title">Mission</h2>
-      <p class="mission__statement"><span class="hang">“</span>To partner with real estate professionals to build stronger brands and grow their businesses through exceptional media and service.”</p>
-      <div class="mission__vision">
-        <h3 class="eyebrow">Vision</h3>
-        <p class="mission__vision-text"><span class="hang">“</span>To become New England’s most trusted real estate media partner.”</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- Aker preview: full-bleed photo band -->
-  <!-- @photo coastline-aerial band -->
-<div class="media band"><picture><source type="image/webp" srcset="/assets/photos/portfolio/coastline-aerial-640.webp 640w, /assets/photos/portfolio/coastline-aerial-800.webp 800w, /assets/photos/portfolio/coastline-aerial-1024.webp 1024w, /assets/photos/portfolio/coastline-aerial-1600.webp 1600w" sizes="100vw"><img src="/assets/photos/portfolio/coastline-aerial-1024.jpg" width="1024" height="767" alt="Aerial of a waterfront home on a rocky point, with a long beach curving behind it" loading="lazy" decoding="async"></picture></div>
-<!-- /@photo -->
-  <!-- 3A Featured work: mosaic, one large + two -->
-  <section class="section section--stone" aria-labelledby="work-title">
+  <!-- Stats strip -->
+  <section class="stats" aria-label="Drone Home Media in numbers">
     <div class="container">
-      <div class="section__intro">
-        <span class="eyebrow">Recent work</span>
-        <h2 id="work-title">Listings we've shot lately</h2>
-      </div>
-      <!-- @featured-work -->
-<div class="mosaic">
-        <figure class="mosaic__large">
-          <a class="mosaic__link media ratio-4x5" href="/portfolio#backyard-firepit-twilight"><picture><source type="image/webp" srcset="/assets/photos/portfolio/backyard-firepit-twilight-640.webp 640w, /assets/photos/portfolio/backyard-firepit-twilight-800.webp 800w, /assets/photos/portfolio/backyard-firepit-twilight-1024.webp 1024w, /assets/photos/portfolio/backyard-firepit-twilight-1600.webp 1600w" sizes="(min-width: 640px) 58vw, 100vw"><img src="/assets/photos/portfolio/backyard-firepit-twilight-1024.jpg" width="1024" height="684" alt="Stone fire pit and lit pool terrace behind a wooded home at twilight" loading="lazy" decoding="async"></picture></a>
-          <figcaption>Twilight · Weston, MA</figcaption>
-        </figure>
-        <figure>
-          <a class="mosaic__link media ratio-3x2" href="/portfolio#dock-aerial"><picture><source type="image/webp" srcset="/assets/photos/portfolio/dock-aerial-640.webp 640w, /assets/photos/portfolio/dock-aerial-800.webp 800w, /assets/photos/portfolio/dock-aerial-1024.webp 1024w, /assets/photos/portfolio/dock-aerial-1600.webp 1600w" sizes="(min-width: 640px) 42vw, 100vw"><img src="/assets/photos/portfolio/dock-aerial-1024.jpg" width="1024" height="767" alt="Overhead drone shot of a private dock reaching into clear green water" loading="lazy" decoding="async"></picture></a>
-          <figcaption>Drone</figcaption>
-        </figure>
-        <figure>
-          <a class="mosaic__link media ratio-3x2" href="/portfolio#wine-cellar"><picture><source type="image/webp" srcset="/assets/photos/portfolio/wine-cellar-640.webp 640w, /assets/photos/portfolio/wine-cellar-800.webp 800w, /assets/photos/portfolio/wine-cellar-1024.webp 1024w, /assets/photos/portfolio/wine-cellar-1600.webp 1600w" sizes="(min-width: 640px) 42vw, 100vw"><img src="/assets/photos/portfolio/wine-cellar-1024.jpg" width="1024" height="684" alt="Wine room with floor-to-ceiling racks, a diamond bin wall and wooden cases" loading="lazy" decoding="async"></picture></a>
-          <figcaption>Interiors</figcaption>
-        </figure>
-      </div>
-<!-- /@featured-work -->
-      <div class="section__footer">
-        <a class="arrow-link" href="/portfolio">View the portfolio <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-      </div>
+      <ul class="stats__list">
+        <li><span class="stats__num">20,000+</span><span class="stats__label">projects completed</span></li>
+        <li><span class="stats__num">Since 2015</span><span class="stats__label">11 years in business</span></li>
+        <li><span class="stats__num">30+</span><span class="stats__label">in-house team members</span></li>
+        <li><span class="stats__num">Next day</span><span class="stats__label">photos, floor plans &amp; property site</span></li>
+      </ul>
     </div>
   </section>
 
-  <!-- 4A Packages: photo-topped cards + region toggle -->
-  <section class="section section--white" aria-labelledby="packages-title" data-packages>
-    <div class="container">
+  <!-- Recent work: interactive showcase (data/showcase.json) -->
+  <section class="section section--white" aria-labelledby="work-title">
+    <div class="container" data-reveal>
+      <div class="section__intro section__intro--row">
+        <div>
+          <span class="eyebrow">Recent work</span>
+          <h2 id="work-title">Listings we've shot lately</h2>
+        </div>
+        <a class="arrow-link" href="/portfolio">See the full portfolio <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+      </div>
+      <!-- @showcase -->
+<div class="show-tabs" aria-label="Filter recent work">
+  <div class="show-tabs__track">
+    <button class="show-tabs__btn" type="button" data-show-filter="all" aria-pressed="true">All</button>
+    <button class="show-tabs__btn" type="button" data-show-filter="twilight" aria-pressed="false">Twilight</button>
+    <button class="show-tabs__btn" type="button" data-show-filter="interiors" aria-pressed="false">Interiors</button>
+    <button class="show-tabs__btn" type="button" data-show-filter="drone" aria-pressed="false">Drone</button>
+    <button class="show-tabs__btn" type="button" data-show-filter="video" aria-pressed="false">Video</button>
+    <button class="show-tabs__btn" type="button" data-show-filter="plans" aria-pressed="false">Floor Plans</button>
+    <span class="show-tabs__ind" aria-hidden="true"></span>
+  </div>
+</div>
+<ul class="show" data-show>
+    <li class="show__item" data-tags="all twilight">
+      <a class="show__link media" href="/assets/photos/portfolio/backyard-firepit-twilight-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1069" data-caption="Weston, MA · Twilight">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/backyard-firepit-twilight-640.webp 640w, /assets/photos/portfolio/backyard-firepit-twilight-800.webp 800w, /assets/photos/portfolio/backyard-firepit-twilight-1024.webp 1024w, /assets/photos/portfolio/backyard-firepit-twilight-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/backyard-firepit-twilight-1024.jpg" width="1024" height="684" alt="Stone fire pit and lit pool terrace behind a wooded home at twilight" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Weston, MA</span> · Twilight</p>
+    </li>
+    <li class="show__item" data-tags="all video drone">
+      <a class="show__link media" href="/assets/video/showcase/estate-aerial-540.mp4" data-show-open data-kind="video" data-w="960" data-h="540" data-caption="Dover, MA · Drone video · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/video/showcase/estate-aerial-poster.webp"><img src="/assets/video/showcase/estate-aerial-poster.jpg" width="800" height="450" alt="Drone video gliding over a brick estate wrapped in hedges and lawns" loading="lazy" decoding="async"></picture>
+        <video class="show__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/video/showcase/estate-aerial-540.mp4"></video>
+        <span class="show__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <p class="show__cap"><span class="show__town">Dover, MA</span> · Drone video <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="all interiors">
+      <a class="show__link media" href="/assets/photos/portfolio/wine-cellar-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1069" data-caption="Wellesley, MA · Interiors · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/wine-cellar-640.webp 640w, /assets/photos/portfolio/wine-cellar-800.webp 800w, /assets/photos/portfolio/wine-cellar-1024.webp 1024w, /assets/photos/portfolio/wine-cellar-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/wine-cellar-1024.jpg" width="1024" height="684" alt="Wine room with floor-to-ceiling racks, a diamond bin wall and wooden cases" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Wellesley, MA</span> · Interiors <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="all drone">
+      <a class="show__link media" href="/assets/photos/portfolio/dock-aerial-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1199" data-caption="Duxbury, MA · Drone · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/dock-aerial-640.webp 640w, /assets/photos/portfolio/dock-aerial-800.webp 800w, /assets/photos/portfolio/dock-aerial-1024.webp 1024w, /assets/photos/portfolio/dock-aerial-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/dock-aerial-1024.jpg" width="1024" height="767" alt="Overhead drone shot of a private dock reaching into clear green water" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Duxbury, MA</span> · Drone <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="all plans">
+      <a class="show__link media" href="/assets/photos/mockup/floor-plan-colonial.svg" data-show-open data-kind="plan" data-w="1200" data-h="900" data-caption="Sample plan · Floor plan · Mock-up">
+        <img class="show__plan" src="/assets/photos/mockup/floor-plan-colonial.svg" width="1200" height="900" alt="Sample first-floor plan with living room, dining room, kitchen, family room and great room" loading="lazy" decoding="async">
+      </a>
+      <p class="show__cap"><span class="show__town">Sample plan</span> · Floor plan <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="all video interiors">
+      <a class="show__link media" href="/assets/video/showcase/kitchen-glide-540.mp4" data-show-open data-kind="video" data-w="960" data-h="540" data-caption="Concord, MA · Listing video · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/video/showcase/kitchen-glide-poster.webp"><img src="/assets/video/showcase/kitchen-glide-poster.jpg" width="800" height="450" alt="Video gliding through a bright white kitchen with a blue island and pendant lights" loading="lazy" decoding="async"></picture>
+        <video class="show__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/video/showcase/kitchen-glide-540.mp4"></video>
+        <span class="show__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <p class="show__cap"><span class="show__town">Concord, MA</span> · Listing video <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="twilight drone" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/estate-twilight-aerial-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="900" data-caption="Sudbury, MA · Twilight aerial · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/estate-twilight-aerial-640.webp 640w, /assets/photos/portfolio/estate-twilight-aerial-800.webp 800w, /assets/photos/portfolio/estate-twilight-aerial-1024.webp 1024w, /assets/photos/portfolio/estate-twilight-aerial-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/estate-twilight-aerial-1024.jpg" width="1024" height="576" alt="Aerial view of a hilltop estate lit up at dusk, with a pink and blue sky over wooded hills" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Sudbury, MA</span> · Twilight aerial <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="twilight" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/colonial-twilight-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1067" data-caption="Lexington, MA · Twilight · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/colonial-twilight-640.webp 640w, /assets/photos/portfolio/colonial-twilight-800.webp 800w, /assets/photos/portfolio/colonial-twilight-1024.webp 1024w, /assets/photos/portfolio/colonial-twilight-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/colonial-twilight-1024.jpg" width="1024" height="683" alt="Shingled colonial with a wraparound porch, every window lit at twilight" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Lexington, MA</span> · Twilight <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="interiors" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/home-office-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1067" data-caption="Newton, MA · Interiors · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/home-office-640.webp 640w, /assets/photos/portfolio/home-office-800.webp 800w, /assets/photos/portfolio/home-office-1024.webp 1024w, /assets/photos/portfolio/home-office-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/home-office-1024.jpg" width="1024" height="683" alt="Home office with built-in bookshelves, a writing desk and a tufted ottoman" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Newton, MA</span> · Interiors <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="interiors" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/staged-great-room-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1067" data-caption="Natick, MA · Virtual staging · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/staged-great-room-640.webp 640w, /assets/photos/portfolio/staged-great-room-800.webp 800w, /assets/photos/portfolio/staged-great-room-1024.webp 1024w, /assets/photos/portfolio/staged-great-room-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/staged-great-room-1024.jpg" width="1024" height="683" alt="Virtually staged great room with a sectional sofa, glass coffee table and rug" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Natick, MA</span> · Virtual staging <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="interiors" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/living-room-leather-sofa-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1067" data-caption="Needham, MA · Interiors · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/living-room-leather-sofa-640.webp 640w, /assets/photos/portfolio/living-room-leather-sofa-800.webp 800w, /assets/photos/portfolio/living-room-leather-sofa-1024.webp 1024w, /assets/photos/portfolio/living-room-leather-sofa-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/living-room-leather-sofa-1024.jpg" width="1024" height="683" alt="Bright living room with a cognac leather sofa, linen chairs and a round wood coffee table" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Needham, MA</span> · Interiors <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="drone" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/coastline-aerial-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1198" data-caption="Cohasset, MA · Drone · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/coastline-aerial-640.webp 640w, /assets/photos/portfolio/coastline-aerial-800.webp 800w, /assets/photos/portfolio/coastline-aerial-1024.webp 1024w, /assets/photos/portfolio/coastline-aerial-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/coastline-aerial-1024.jpg" width="1024" height="767" alt="Aerial of a waterfront home on a rocky point, with a long beach curving behind it" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Cohasset, MA</span> · Drone <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="drone" hidden>
+      <a class="show__link media" href="/assets/photos/portfolio/pool-estate-aerial-1600.webp" data-show-open data-kind="photo" data-w="1600" data-h="1066" data-caption="Westwood, MA · Drone · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/photos/portfolio/pool-estate-aerial-640.webp 640w, /assets/photos/portfolio/pool-estate-aerial-800.webp 800w, /assets/photos/portfolio/pool-estate-aerial-1024.webp 1024w, /assets/photos/portfolio/pool-estate-aerial-1600.webp 1600w" sizes="(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw"><img src="/assets/photos/portfolio/pool-estate-aerial-1024.jpg" width="1024" height="682" alt="Drone view of a white colonial with a kidney-shaped pool and patio set in lawn" loading="lazy" decoding="async"></picture>
+      </a>
+      <p class="show__cap"><span class="show__town">Westwood, MA</span> · Drone <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="video drone" hidden>
+      <a class="show__link media" href="/assets/video/showcase/coastal-aerial-540.mp4" data-show-open data-kind="video" data-w="960" data-h="540" data-caption="Marblehead, MA · Drone video · Mock-up">
+        <picture><source type="image/webp" srcset="/assets/video/showcase/coastal-aerial-poster.webp"><img src="/assets/video/showcase/coastal-aerial-poster.jpg" width="800" height="450" alt="Drone video along a coastal road lined with shingle-style homes" loading="lazy" decoding="async"></picture>
+        <video class="show__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="/assets/video/showcase/coastal-aerial-540.mp4"></video>
+        <span class="show__play" aria-hidden="true"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg></span>
+      </a>
+      <p class="show__cap"><span class="show__town">Marblehead, MA</span> · Drone video <span class="mock-badge">Mock-up</span></p>
+    </li>
+    <li class="show__item" data-tags="plans" hidden>
+      <a class="show__link media" href="/assets/photos/mockup/floor-plan-cape.svg" data-show-open data-kind="plan" data-w="1200" data-h="900" data-caption="Sample plan · Floor plan · Mock-up">
+        <img class="show__plan" src="/assets/photos/mockup/floor-plan-cape.svg" width="1200" height="900" alt="Sample main-level plan with primary suite, open kitchen, sunroom and living room" loading="lazy" decoding="async">
+      </a>
+      <p class="show__cap"><span class="show__town">Sample plan</span> · Floor plan <span class="mock-badge">Mock-up</span></p>
+    </li>
+</ul>
+<!-- /@showcase -->
+    </div>
+  </section>
+
+  <!-- Packages: Essentials preselected as Most popular -->
+  <section class="section section--stone" aria-labelledby="packages-title" data-packages>
+    <div class="container" data-reveal>
       <div class="section__intro">
         <span class="eyebrow">Packages</span>
         <h2 id="packages-title">Three packages, priced up front.</h2>
         <p>Every package includes up to 42 edited photos, up to 10 drone photos, floor plans and a property website, delivered the next business day. Choose the video that fits the listing.</p>
       </div>
+      <ul class="included" aria-label="In every package">
+        <li class="included__label">In every package</li>
+        <li>Photos</li><li>Drone</li><li>Floor plans</li><li>Property website</li>
+      </ul>
 <!-- @packages -->
 <div class="region-toggle-wrap">
 <fieldset class="region-toggle" data-region-toggle>
@@ -262,11 +325,11 @@
       <a class="button button--outline" data-book data-pkg="starter" href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Starter</a>
     </div>
   </li>
-  <li class="package" data-pkg="essentials">
-    <input class="package__select visually-hidden" type="radio" name="package-pick" id="pick-essentials" value="essentials" aria-labelledby="pkg-name-essentials">
+  <li class="package package--recommended is-selected" data-pkg="essentials">
+    <input class="package__select visually-hidden" type="radio" name="package-pick" id="pick-essentials" value="essentials" aria-labelledby="pkg-name-essentials" checked>
     <div class="media ratio-3x2 package__photo"><picture><source type="image/webp" srcset="/assets/photos/portfolio/modern-farmhouse-pool-640.webp 640w, /assets/photos/portfolio/modern-farmhouse-pool-800.webp 800w, /assets/photos/portfolio/modern-farmhouse-pool-1024.webp 1024w, /assets/photos/portfolio/modern-farmhouse-pool-1600.webp 1600w" sizes="(min-width: 1024px) 400px, 85vw"><img src="/assets/photos/portfolio/modern-farmhouse-pool-1024.jpg" width="1024" height="683" alt="Modern farmhouse with white panel siding and an infinity pool, on a sunny afternoon" loading="lazy" decoding="async"></picture></div>
     <div class="package__body">
-      <div class="package__marker"></div>
+      <div class="package__marker"><span class="eyebrow">Most popular</span></div>
       <h3 id="pkg-name-essentials">Essentials</h3>
       <p class="package__best">Everyday listings that need video</p>
       <p class="package__price" aria-live="polite"><span data-region="eastern">$799</span><span data-region="ct_western_ma" hidden><span class="todo">[TODO]</span></span></p>
@@ -275,14 +338,14 @@
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Everything in Starter, plus a 45–90 second walkthrough video</span></li>
       </ul>
       <p class="package__delivery">Photos next business day · video in 3–5 business days</p>
-      <a class="button button--outline" data-book data-pkg="essentials" href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Essentials</a>
+      <a class="button button--gold" data-book data-pkg="essentials" href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Essentials</a>
     </div>
   </li>
-  <li class="package package--recommended is-selected" data-pkg="signature">
-    <input class="package__select visually-hidden" type="radio" name="package-pick" id="pick-signature" value="signature" aria-labelledby="pkg-name-signature" checked>
+  <li class="package" data-pkg="signature">
+    <input class="package__select visually-hidden" type="radio" name="package-pick" id="pick-signature" value="signature" aria-labelledby="pkg-name-signature">
     <div class="media ratio-3x2 package__photo"><picture><source type="image/webp" srcset="/assets/photos/portfolio/estate-twilight-aerial-640.webp 640w, /assets/photos/portfolio/estate-twilight-aerial-800.webp 800w, /assets/photos/portfolio/estate-twilight-aerial-1024.webp 1024w, /assets/photos/portfolio/estate-twilight-aerial-1600.webp 1600w" sizes="(min-width: 1024px) 400px, 85vw"><img src="/assets/photos/portfolio/estate-twilight-aerial-1024.jpg" width="1024" height="576" alt="Aerial view of a hilltop estate lit up at dusk, with a pink and blue sky over wooded hills" loading="lazy" decoding="async"></picture></div>
     <div class="package__body">
-      <div class="package__marker"><span class="eyebrow">Most booked</span></div>
+      <div class="package__marker"></div>
       <h3 id="pkg-name-signature">Signature</h3>
       <p class="package__best">Statement listings and your personal brand</p>
       <p class="package__price" aria-live="polite"><span data-region="eastern">$1,149</span><span data-region="ct_western_ma" hidden>$999</span></p>
@@ -291,7 +354,7 @@
         <li><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M3 8.5l3 3 7-7"/></svg><span>Everything in Starter, plus the 1–2 minute cinematic Platinum Video and two vertical social reels</span></li>
       </ul>
       <p class="package__delivery">Photos next business day · video and reels in 3–5 business days</p>
-      <a class="button button--gold" data-book data-pkg="signature" href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Signature</a>
+      <a class="button button--outline" data-book data-pkg="signature" href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book Signature</a>
     </div>
   </li>
 </ul>
@@ -302,115 +365,92 @@
     </div>
   </section>
 
-  <!-- 5A Split: photography (photo left 7 / text right 5) -->
-  <section class="section section--stone" aria-labelledby="photo-title">
-    <div class="container split">
-      <!-- @photo colonial-twilight split__media ratio-3x2 -->
-<div class="media split__media ratio-3x2"><picture><source type="image/webp" srcset="/assets/photos/portfolio/colonial-twilight-640.webp 640w, /assets/photos/portfolio/colonial-twilight-800.webp 800w, /assets/photos/portfolio/colonial-twilight-1024.webp 1024w, /assets/photos/portfolio/colonial-twilight-1600.webp 1600w" sizes="(min-width: 1024px) 58vw, 100vw"><img src="/assets/photos/portfolio/colonial-twilight-1024.jpg" width="1024" height="683" alt="Shingled colonial with a wraparound porch, every window lit at twilight" loading="lazy" decoding="async"></picture></div>
-<!-- /@photo -->
-      <div class="split__text">
-        <span class="eyebrow">Photography</span>
-        <h2 id="photo-title">True-to-life photos, the next business day.</h2>
-        <p>Interiors, exteriors and aerials, edited for accurate color and ready for the MLS by morning. Add twilight photos for listings that shine after dark.</p>
-        <a class="arrow-link" href="/real-estate-photography">See photography <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
+  <!-- Testimonials: three slots for real agent reviews (MOCK-UP until supplied) -->
+  <section class="section section--white" aria-labelledby="voices-title">
+    <div class="container" data-reveal>
+      <div class="section__intro">
+        <span class="eyebrow">From agents</span>
+        <h2 id="voices-title">Why agents book us again.</h2>
       </div>
-    </div>
-  </section>
-
-  <!-- 5A Split flipped: video (text left 5 / photo right 7) -->
-  <section class="section section--white" aria-labelledby="video-title">
-    <div class="container">
-      <div class="split split--flip">
-        <!-- @photo brand-interview-set split__media ratio-16x9 -->
-<div class="media split__media ratio-16x9"><picture><source type="image/webp" srcset="/assets/photos/portfolio/brand-interview-set-640.webp 640w, /assets/photos/portfolio/brand-interview-set-800.webp 800w, /assets/photos/portfolio/brand-interview-set-1024.webp 1024w, /assets/photos/portfolio/brand-interview-set-1600.webp 1600w" sizes="(min-width: 1024px) 58vw, 100vw"><img src="/assets/photos/portfolio/brand-interview-set-1024.jpg" width="1024" height="683" alt="Interview set: a man in a blazer seated in a studio while a camera records" loading="lazy" decoding="async"></picture></div>
-<!-- /@photo -->
-        <div class="split__text">
-          <span class="eyebrow">Video</span>
-          <h2 id="video-title">Video that sells the listing, and the agent.</h2>
-          <p>From a 45–90 second walkthrough to the cinematic Platinum Video, with drone footage and you on camera or in voice-over. Signature adds two vertical reels for social.</p>
-          <a class="arrow-link" href="/video-production">See video production <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
-        </div>
-      </div>
-      <ul class="more-services" aria-label="More services">
-        <li><a class="arrow-link" href="/real-estate-photography#drone">Drone</a></li>
-        <li><a class="arrow-link" href="/real-estate-floor-plans">Floor plans</a></li>
-        <li><a class="arrow-link" href="/matterport">Matterport 3D tours</a></li>
-        <li><a class="arrow-link" href="/real-estate-virtual-staging">Virtual staging</a></li>
-        <li><a class="arrow-link" href="/social-media-management">Social media management</a></li>
+      <ul class="voices">
+        <li class="voice">
+          <span class="voice__topic">Seller reaction</span>
+          <blockquote><p>[PLACEHOLDER: the agent, in their own words, on how their seller reacted to the photos and video.]</p></blockquote>
+          <p class="voice__who"><span class="voice__avatar" aria-hidden="true"></span><span><strong>[PLACEHOLDER: Agent name]</strong><br>[Brokerage] · [Town], MA</span></p>
+          <span class="mock-badge">Mock-up</span>
+        </li>
+        <li class="voice">
+          <span class="voice__topic">Punctuality</span>
+          <blockquote><p>[PLACEHOLDER: the agent on the photographer arriving on time and being easy with the homeowner.]</p></blockquote>
+          <p class="voice__who"><span class="voice__avatar" aria-hidden="true"></span><span><strong>[PLACEHOLDER: Agent name]</strong><br>[Brokerage] · [Town], MA</span></p>
+          <span class="mock-badge">Mock-up</span>
+        </li>
+        <li class="voice">
+          <span class="voice__topic">Next-day delivery</span>
+          <blockquote><p>[PLACEHOLDER: the agent on getting everything the next business day and hitting the MLS date.]</p></blockquote>
+          <p class="voice__who"><span class="voice__avatar" aria-hidden="true"></span><span><strong>[PLACEHOLDER: Agent name]</strong><br>[Brokerage] · [Town], MA</span></p>
+          <span class="mock-badge">Mock-up</span>
+        </li>
       </ul>
+      <p class="voices__more"><a href="https://www.google.com/maps/search/?api=1&amp;query=Drone+Home+Media+Framingham+MA" target="_blank" rel="noopener noreferrer">Read all 30 reviews on Google</a></p>
     </div>
   </section>
 
-  <!-- 6A Reviews: one large quote -->
-  <section class="section section--stone" aria-labelledby="review-title">
-    <div class="container container--text">
-      <span class="eyebrow" id="review-title">5.0 on Google · 30 reviews</span>
-      <figure class="quote">
-        <blockquote><p><span class="todo">[TODO: one featured Google review, in the agent's words]</span></p></blockquote>
-        <figcaption><span class="todo">[TODO: agent name · brokerage]</span></figcaption>
-      </figure>
-      <p class="rating-line"><a href="https://www.google.com/maps/search/?api=1&amp;query=Drone+Home+Media+Framingham+MA" target="_blank" rel="noopener noreferrer">Read all reviews on Google</a></p>
+  <!-- One booking: before/after slider (MOCK-UP pair) + the four deliverables -->
+  <section class="section section--stone" aria-labelledby="quality-title">
+    <div class="container quality" data-reveal>
+      <div class="quality__media">
+        <div class="ba" data-ba>
+          <picture class="ba__after"><source type="image/webp" sizes="(min-width: 1024px) 680px, 100vw" srcset="/assets/photos/mockup/living-room-after-640.webp 640w, /assets/photos/mockup/living-room-after-1024.webp 1024w, /assets/photos/mockup/living-room-after-1600.webp 1600w"><img src="/assets/photos/mockup/living-room-after-1024.jpg" width="1024" height="683" alt="The edited photo: bright, warm living room with straight verticals and clear city views" loading="lazy" decoding="async"></picture>
+          <div class="ba__before" aria-hidden="true"><picture><source type="image/webp" sizes="(min-width: 1024px) 680px, 100vw" srcset="/assets/photos/mockup/living-room-before-640.webp 640w, /assets/photos/mockup/living-room-before-1024.webp 1024w, /assets/photos/mockup/living-room-before-1600.webp 1600w"><img src="/assets/photos/mockup/living-room-before-1024.jpg" width="1024" height="683" alt="" loading="lazy" decoding="async"></picture></div>
+          <span class="ba__tag ba__tag--before" aria-hidden="true">Before</span>
+          <span class="ba__tag ba__tag--after" aria-hidden="true">After</span>
+          <span class="ba__line" aria-hidden="true"><span class="ba__grip"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" aria-hidden="true"><path d="M9 7l-5 5 5 5M15 7l5 5-5 5"/></svg></span></span>
+          <input class="ba__range" type="range" min="0" max="100" value="50" step="1" aria-label="Compare the unedited frame with the DHM edit" aria-valuetext="50% edited">
+        </div>
+        <p class="quality__note small">Drag to compare. <span class="mock-badge">Mock-up</span> Simulated unedited frame until a real before/after pair is supplied.</p>
+      </div>
+      <div class="quality__text">
+        <span class="eyebrow">One booking</span>
+        <h2 id="quality-title">Everything the listing needs, from one team.</h2>
+        <ul class="deliver">
+          <li><a href="/real-estate-photography"><strong>Photography</strong><span>Bright, accurate photos, ready for the MLS by morning.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+          <li><a href="/real-estate-photography#drone"><strong>Drone</strong><span>The lot, the street and the water in one frame.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+          <li><a href="/real-estate-floor-plans"><strong>Floor plans</strong><span>The layout buyers ask about first, answered before the showing.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+          <li><a href="/video-production"><strong>Video</strong><span>From a 45–90 second walkthrough to the cinematic Platinum Video, with you on camera if you like.</span><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+        </ul>
+        <p class="deliver__also small">Also: <a href="/matterport">Matterport 3D tours</a> · <a href="/real-estate-virtual-staging">Virtual staging</a> · <a href="/social-media-management">Social media management</a></p>
+      </div>
     </div>
   </section>
 
-  <!-- Aker preview: full-bleed photo band -->
-  <!-- @photo pool-estate-aerial band -->
-<div class="media band"><picture><source type="image/webp" srcset="/assets/photos/portfolio/pool-estate-aerial-640.webp 640w, /assets/photos/portfolio/pool-estate-aerial-800.webp 800w, /assets/photos/portfolio/pool-estate-aerial-1024.webp 1024w, /assets/photos/portfolio/pool-estate-aerial-1600.webp 1600w" sizes="100vw"><img src="/assets/photos/portfolio/pool-estate-aerial-1024.jpg" width="1024" height="682" alt="Drone view of a white colonial with a kidney-shaped pool and patio set in lawn" loading="lazy" decoding="async"></picture></div>
-<!-- /@photo -->
-  <!-- How it works (3 steps) -->
+  <!-- How it works + service areas -->
   <section class="section section--white" aria-labelledby="how-title">
-    <div class="container">
+    <div class="container" data-reveal>
       <div class="section__intro">
         <span class="eyebrow">How it works</span>
         <h2 id="how-title">Booked in minutes. Delivered by morning.</h2>
       </div>
-      <ol class="steps">
+      <ol class="steps steps--row">
         <li><h3>Book online.</h3><p>Pick a package and a time in the booking portal.</p></li>
         <li><h3>We shoot.</h3><p>A DHM photographer captures the property, inside, outside and from the air.</p></li>
-        <li><h3>Download from your portal.</h3><p>Photos, floor plans and the property website arrive the next business day. Video follows in three to five.</p></li>
+        <li><h3>Download from your portal.</h3><p>Photos, floor plans and the property website arrive the next business day. Video follows in three to five.</p><a class="arrow-link" href="https://listings.dronehomemedia.com/login" target="_blank" rel="noopener noreferrer">Log in to the portal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
       </ol>
-    </div>
-  </section>
-
-  <!-- Service areas -->
-  <section class="section section--stone" aria-labelledby="areas-title">
-    <div class="container">
-      <div class="section__intro">
-        <span class="eyebrow">Service areas</span>
-        <h2 id="areas-title">Across New England.</h2>
-        <p>All of Massachusetts, Rhode Island and Connecticut, plus southern New Hampshire and Vermont.</p>
-      </div>
-      <ul class="areas">
-        <li><a href="/boston-real-estate-photography">Greater Boston <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-        <li><a href="/worcester-county-real-estate-photography">Worcester County <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-        <li><a href="/real-estate-photography-western-massachusetts">Western Massachusetts <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-        <li><a href="/cape-cod-real-estate-photography">Cape Cod and the Islands <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-        <li><a href="/rhode-island-real-estate-photography">Rhode Island <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-        <li><a href="/connecticut-real-estate-photography">Connecticut <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-      </ul>
-    </div>
-  </section>
-
-  <!-- Aker preview: paired feature cards, one solid + one photo (portal and app) -->
-  <section class="section section--white" aria-labelledby="portal-title">
-    <div class="container pair">
-      <div class="pair__card">
-        <span class="eyebrow">Client portal and app</span>
-        <h2 id="portal-title">Every listing in one place.</h2>
-        <p>Download your media, see past and upcoming shoots, and order new services from the portal or the DHM app for iPhone.</p>
-        <ul class="more-services more-services--plain">
-          <li><a class="arrow-link" href="https://listings.dronehomemedia.com/login" target="_blank" rel="noopener noreferrer">Log in to the portal <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
-          <li><a class="arrow-link" data-app href="https://apps.apple.com/us/app/drone-home-media/id6450371630" target="_blank" rel="noopener noreferrer">Get the iPhone app <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a></li>
+      <div class="areas-line">
+        <p>Serving all of Massachusetts, Rhode Island and Connecticut, plus southern New Hampshire and Vermont.</p>
+        <ul class="areas-pills" aria-label="Service areas">
+          <li><a href="/boston-real-estate-photography">Greater Boston</a></li>
+          <li><a href="/worcester-county-real-estate-photography">Worcester County</a></li>
+          <li><a href="/real-estate-photography-western-massachusetts">Western Massachusetts</a></li>
+          <li><a href="/cape-cod-real-estate-photography">Cape Cod and the Islands</a></li>
+          <li><a href="/rhode-island-real-estate-photography">Rhode Island</a></li>
+          <li><a href="/connecticut-real-estate-photography">Connecticut</a></li>
         </ul>
       </div>
-      <div class="pair__media media media--placeholder"><span class="todo">[TODO: photo]</span></div>
     </div>
   </section>
-  <!-- Aker preview: full-bleed photo band -->
-  <!-- @photo shoreline-neighborhood-aerial band -->
-<div class="media band"><picture><source type="image/webp" srcset="/assets/photos/portfolio/shoreline-neighborhood-aerial-640.webp 640w, /assets/photos/portfolio/shoreline-neighborhood-aerial-800.webp 800w, /assets/photos/portfolio/shoreline-neighborhood-aerial-1024.webp 1024w, /assets/photos/portfolio/shoreline-neighborhood-aerial-1600.webp 1600w" sizes="100vw"><img src="/assets/photos/portfolio/shoreline-neighborhood-aerial-1024.jpg" width="1024" height="682" alt="Aerial of a shoreline neighborhood running out to open ocean" loading="lazy" decoding="async"></picture></div>
-<!-- /@photo -->
-  <!-- 7A Closing CTA: light band, one gold button -->
+
+  <!-- Closing CTA -->
   <section class="closing" aria-labelledby="close-title">
     <div class="container">
       <div class="section__intro section__intro--center">
@@ -421,10 +461,21 @@
         <a class="button button--gold" data-book href="https://listings.dronehomemedia.com/order-forms/019e279e-25cb-7202-bb4a-36b85215614d" target="_blank" rel="noopener noreferrer">Book a shoot</a>
         <a class="arrow-link" data-phone href="tel:+16174106689">Call 617-410-6689 <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M2 8h12M9 3l5 5-5 5"/></svg></a>
       </div>
+      <p class="preview-note small">Concept preview. Anything marked <span class="mock-badge">Mock-up</span> is filler and will be replaced before launch.</p>
     </div>
   </section>
-
 </main>
+
+<dialog class="viewer" aria-label="Recent work viewer" data-show-dialog>
+  <figure class="viewer__figure">
+    <img class="viewer__img" alt="" hidden>
+    <video class="viewer__img viewer__video" muted loop playsinline controls hidden></video>
+    <figcaption class="viewer__caption"><span data-show-caption></span> <span class="viewer__count" data-show-count></span></figcaption>
+  </figure>
+  <button class="viewer__btn viewer__close" type="button" data-show-close aria-label="Close"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
+  <button class="viewer__btn viewer__prev" type="button" data-show-prev aria-label="Previous"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button class="viewer__btn viewer__next" type="button" data-show-next aria-label="Next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+</dialog>
 
 <!-- @partial footer -->
 <footer class="site-footer">

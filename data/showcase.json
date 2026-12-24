@@ -1,0 +1,28 @@
+{
+  "_note": "Home showcase (Aker preview). Photos reuse data/portfolio.json ids. Anything marked \"mock\": true is filler for the concept and renders with a MOCK-UP badge: invented towns, stand-in video tiles cut from the hero film, and sample floor plans. Replace with real listings before launch. \"all\": true puts a tile in the default All view (keep it to 6).",
+  "tabs": [
+    { "id": "all", "label": "All" },
+    { "id": "twilight", "label": "Twilight" },
+    { "id": "interiors", "label": "Interiors" },
+    { "id": "drone", "label": "Drone" },
+    { "id": "video", "label": "Video" },
+    { "id": "plans", "label": "Floor Plans" }
+  ],
+  "items": [
+    { "kind": "photo", "id": "backyard-firepit-twilight", "tags": ["twilight"], "label": "Twilight", "town": "Weston, MA", "all": true },
+    { "kind": "video", "id": "estate-aerial", "tags": ["video", "drone"], "label": "Drone video", "town": "Dover, MA", "mock": true, "all": true, "alt": "Drone video gliding over a brick estate wrapped in hedges and lawns" },
+    { "kind": "photo", "id": "wine-cellar", "tags": ["interiors"], "label": "Interiors", "town": "Wellesley, MA", "mock": true, "all": true },
+    { "kind": "photo", "id": "dock-aerial", "tags": ["drone"], "label": "Drone", "town": "Duxbury, MA", "mock": true, "all": true },
+    { "kind": "plan", "id": "floor-plan-colonial", "tags": ["plans"], "label": "Floor plan", "town": "Sample plan", "mock": true, "all": true, "alt": "Sample first-floor plan with living room, dining room, kitchen, family room and great room" },
+    { "kind": "video", "id": "kitchen-glide", "tags": ["video", "interiors"], "label": "Listing video", "town": "Concord, MA", "mock": true, "all": true, "alt": "Video gliding through a bright white kitchen with a blue island and pendant lights" },
+    { "kind": "photo", "id": "estate-twilight-aerial", "tags": ["twilight", "drone"], "label": "Twilight aerial", "town": "Sudbury, MA", "mock": true },
+    { "kind": "photo", "id": "colonial-twilight", "tags": ["twilight"], "label": "Twilight", "town": "Lexington, MA", "mock": true },
+    { "kind": "photo", "id": "home-office", "tags": ["interiors"], "label": "Interiors", "town": "Newton, MA", "mock": true },
+    { "kind": "photo", "id": "staged-great-room", "tags": ["interiors"], "label": "Virtual staging", "town": "Natick, MA", "mock": true },
+    { "kind": "photo", "id": "living-room-leather-sofa", "tags": ["interiors"], "label": "Interiors", "town": "Needham, MA", "mock": true },
+    { "kind": "photo", "id": "coastline-aerial", "tags": ["drone"], "label": "Drone", "town": "Cohasset, MA", "mock": true },
+    { "kind": "photo", "id": "pool-estate-aerial", "tags": ["drone"], "label": "Drone", "town": "Westwood, MA", "mock": true },
+    { "kind": "video", "id": "coastal-aerial", "tags": ["video", "drone"], "label": "Drone video", "town": "Marblehead, MA", "mock": true, "alt": "Drone video along a coastal road lined with shingle-style homes" },
+    { "kind": "plan", "id": "floor-plan-cape", "tags": ["plans"], "label": "Floor plan", "town": "Sample plan", "mock": true, "alt": "Sample main-level plan with primary suite, open kitchen, sunroom and living room" }
+  ]
+}

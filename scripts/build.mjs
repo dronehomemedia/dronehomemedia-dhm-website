@@ -22,6 +22,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const data = JSON.parse(readFileSync(join(root, "data/packages.json"), "utf8"));
 const folio = JSON.parse(readFileSync(join(root, "data/portfolio.json"), "utf8"));
 const clients = JSON.parse(readFileSync(join(root, "data/clients.json"), "utf8"));
+const showcase = JSON.parse(readFileSync(join(root, "data/showcase.json"), "utf8"));
 const photoById = Object.fromEntries(folio.items.map((p) => [p.id, p]));
 const SKIP = new Set(["node_modules", "partials", "docs", "scripts", ".git", "assets", "fonts", "css", "js", "data", ".netlify"]);
 
@@ -81,7 +82,7 @@ ${data.regions.map((r) => `    <input type="radio" name="region" id="region-${r.
     <input class="package__select visually-hidden" type="radio" name="package-pick" id="pick-${esc(p.id)}" value="${esc(p.id)}" aria-labelledby="pkg-name-${esc(p.id)}"${rec ? " checked" : ""}>
     ${p.photo ? `<div class="media ratio-3x2 package__photo">${picture(photo(p.photo), "(min-width: 1024px) 400px, 85vw")}</div>` : `<div class="media media--placeholder ratio-3x2 package__photo">${todo("photo")}</div>`}
     <div class="package__body">
-      <div class="package__marker">${rec ? '<span class="eyebrow">Most booked</span>' : ""}</div>
+      <div class="package__marker">${rec ? '<span class="eyebrow">Most popular</span>' : ""}</div>
       <h3 id="pkg-name-${esc(p.id)}">${esc(p.name)}</h3>
       <p class="package__best">${esc(p.best_for)}</p>
       <p class="package__price" aria-live="polite">${renderPrice(p)}</p>
@@ -190,14 +191,67 @@ ${tiles}
 }
 
 /* Proof strip: "Trusted by agents at" logo row. Logos are sized to equal visual area, not equal height. */
-function renderClients() {
+function renderClients(args = "") {
   const AREA = 3400, MAX_H = 44, MAX_W = 150;
-  return `<ul class="client-logos">\n` + clients.logos.map((l) => {
+  /* <!-- @clients id id ... --> picks and orders logos; no ids = all, in file order */
+  const ids = args.split(/\s+/).filter(Boolean);
+  const list = ids.length ? ids.map((id) => {
+    const l = clients.logos.find((x) => x.id === id);
+    if (!l) throw new Error(`unknown client logo "${id}"`);
+    return l;
+  }) : clients.logos;
+  return `<ul class="client-logos">\n` + list.map((l) => {
     const ratio = l.w / l.h;
     let h = Math.sqrt(AREA / ratio); h = Math.min(h, MAX_H);
     let w = h * ratio; if (w > MAX_W) { w = MAX_W; h = w / ratio; }
     return `  <li><img src="/assets/logos/clients/${l.id}.png" alt="${esc(l.name)}" width="${Math.round(w)}" height="${Math.round(h)}" loading="lazy" decoding="async"></li>`;
   }).join("\n") + `\n</ul>`;
+}
+
+/* Home showcase (Aker preview): filter pills + fixed 4:3 tiles of photos, video loops and floor plans.
+   Tiles link to the large file, so they work without JS; js/site.js adds the sliding filter
+   indicator, hover previews and the lightbox. Filler is flagged "mock" and gets a MOCK-UP badge. */
+const MOCK = '<span class="mock-badge">Mock-up</span>';
+const PLAY = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M8 5v14l11-7z"/></svg>';
+function renderShowcase() {
+  const tabs = showcase.tabs.map((t, i) =>
+    `    <button class="show-tabs__btn" type="button" data-show-filter="${t.id}" aria-pressed="${i === 0}">${esc(t.label)}</button>`).join("\n");
+  const tiles = showcase.items.map((it) => {
+    const tags = (it.all ? ["all"] : []).concat(it.tags).join(" ");
+    const caption = `${it.town} · ${it.label}${it.mock ? " · Mock-up" : ""}`;
+    let href, media, w = 1600, h = 1200;
+    if (it.kind === "photo") {
+      const p = photo(it.id);
+      w = realWidth(p, 1600); h = Math.round(w * p.h / p.w);
+      href = `${PHOTO_DIR}${p.id}-1600.webp`;
+      media = picture(p, "(min-width: 1024px) 380px, (min-width: 640px) 46vw, 80vw");
+    } else if (it.kind === "video") {
+      w = 960; h = 540;
+      href = `/assets/video/showcase/${it.id}-540.mp4`;
+      media = `<picture><source type="image/webp" srcset="/assets/video/showcase/${it.id}-poster.webp"><img src="/assets/video/showcase/${it.id}-poster.jpg" width="800" height="450" alt="${esc(it.alt)}" loading="lazy" decoding="async"></picture>
+        <video class="show__video" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1" data-src="${href}"></video>
+        <span class="show__play" aria-hidden="true">${PLAY}</span>`;
+    } else {
+      w = 1200; h = 900;
+      href = `/assets/photos/mockup/${it.id}.svg`;
+      media = `<img class="show__plan" src="${href}" width="1200" height="900" alt="${esc(it.alt)}" loading="lazy" decoding="async">`;
+    }
+    return `    <li class="show__item" data-tags="${tags}"${it.all ? "" : " hidden"}>
+      <a class="show__link media" href="${href}" data-show-open data-kind="${it.kind}" data-w="${w}" data-h="${h}" data-caption="${esc(caption)}">
+        ${media}
+      </a>
+      <p class="show__cap"><span class="show__town">${esc(it.town)}</span> · ${esc(it.label)}${it.mock ? " " + MOCK : ""}</p>
+    </li>`;
+  }).join("\n");
+  return `<div class="show-tabs" aria-label="Filter recent work">
+  <div class="show-tabs__track">
+${tabs}
+    <span class="show-tabs__ind" aria-hidden="true"></span>
+  </div>
+</div>
+<ul class="show" data-show>
+${tiles}
+</ul>`;
 }
 
 /* One photo in a fixed-ratio box: <!-- @photo id class class... [eager] --> */
@@ -214,6 +268,7 @@ const renderers = {
   "featured-work": renderFeatured,
   portfolio: renderPortfolio,
   clients: renderClients,
+  showcase: renderShowcase,
   partial: (args) => {
     if (!(args in partials)) throw new Error(`unknown partial "${args}"`);
     return partials[args];

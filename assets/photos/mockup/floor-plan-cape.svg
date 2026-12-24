@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900" font-family="Helvetica, Arial, sans-serif">
+<rect width="1200" height="900" fill="#FFFFFF"/>
+<rect x="120" y="140" width="360" height="380" fill="#F7F5F0" stroke="#151411" stroke-width="4"/>
+<text x="300.0" y="326.0" text-anchor="middle" font-size="22" font-weight="600" fill="#151411" letter-spacing="1">PRIMARY SUITE</text>
+<text x="300.0" y="354.0" text-anchor="middle" font-size="17" fill="#6B6860">16' × 17'</text>
+<rect x="480" y="140" width="200" height="180" fill="#F7F5F0" stroke="#151411" stroke-width="4"/>
+<text x="580.0" y="226.0" text-anchor="middle" font-size="22" font-weight="600" fill="#151411" letter-spacing="1">BATH</text>
+<text x="580.0" y="254.0" text-anchor="middle" font-size="17" fill="#6B6860">9' × 8'</text>
+<rect x="480" y="320" width="200" height="200" fill="#F7F5F0" stroke="#151411" stroke-width="4"/>
+<text x="580.0" y="416.0" text-anchor="middle" font-size="22" font-weight="600" fill="#151411" letter-spacing="1">CLOSET</text>
+<text x="580.0" y="444.0" text-anchor="middle" font-size="17" fill="#6B6860">9' × 9'</text>
+<rect x="680" y="140" width="400" height="380" fill="#F7F5F0" stroke="#151411" stroke-width="4"/>
+<text x="880.0" y="326.0" text-anchor="middle" font-size="22" font-weight="600" fill="#151411" letter-spacing="1">OPEN KITCHEN</text>
+<text x="880.0" y="354.0" text-anchor="middle" font-size="17" fill="#6B6860">18' × 17'</text>
+<rect x="120" y="520" width="480" height="240" fill="#F7F5F0" stroke="#151411" stroke-width="4"/>
+<text x="360.0" y="636.0" text-anchor="middle" font-size="22" font-weight="600" fill="#151411" letter-spacing="1">SUNROOM</text>
+<text x="360.0" y="664.0" text-anchor="middle" font-size="17" fill="#6B6860">21' × 10'</text>
+<rect x="600" y="520" width="480" height="240" fill="#F7F5F0" stroke="#151411" stroke-width="4"/>
+<text x="840.0" y="636.0" text-anchor="middle" font-size="22" font-weight="600" fill="#151411" letter-spacing="1">LIVING ROOM</text>
+<text x="840.0" y="664.0" text-anchor="middle" font-size="17" fill="#6B6860">21' × 10'</text>
+<rect x="120" y="140" width="960" height="620" fill="none" stroke="#151411" stroke-width="12"/>
+<rect x="472" y="200" width="16" height="60" fill="#F7F5F0"/><path d="M480 200 a60 60 0 0 0 60 60" fill="none" stroke="#6B6860" stroke-width="2"/>
+<rect x="860" y="512" width="60" height="16" fill="#F7F5F0"/><path d="M860 520 a60 60 0 0 1 60 -60" fill="none" stroke="#6B6860" stroke-width="2"/>
+<rect x="300" y="512" width="60" height="16" fill="#F7F5F0"/><path d="M300 520 a60 60 0 0 1 60 -60" fill="none" stroke="#6B6860" stroke-width="2"/>
+<rect x="672" y="380" width="16" height="60" fill="#F7F5F0"/><path d="M680 380 a60 60 0 0 0 60 60" fill="none" stroke="#6B6860" stroke-width="2"/>
+<text x="60" y="64" font-size="20" font-weight="600" fill="#151411" letter-spacing="3">MAIN LEVEL · MOCK-UP</text>
+<text x="60" y="92" font-size="16" fill="#6B6860">Sample plan for layout only. Not a real property.</text>
+<g transform="translate(600.0 480.0) rotate(-16)"><text text-anchor="middle" font-size="150" font-weight="700" fill="#151411" fill-opacity="0.07" letter-spacing="10">MOCK-UP</text></g>
+<g transform="translate(1030 52)"><rect width="120" height="34" rx="17" fill="#151411"/><text x="60" y="23" text-anchor="middle" font-size="15" font-weight="700" fill="#fff" letter-spacing="2">MOCK-UP</text></g>
+<g transform="translate(1100 820)"><path d="M0 -30 L10 0 L0 -6 L-10 0 Z" fill="#151411"/><text x="0" y="22" text-anchor="middle" font-size="16" fill="#151411">N</text></g>
+</svg>
