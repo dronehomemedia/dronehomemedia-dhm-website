@@ -147,10 +147,11 @@ export function heroMedia({ photo, video }) {
     : `<iframe src="${esc(video.src)}" title="${esc(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   return `<div class="media ratio-16x9">${inner}</div>`;
 }
-/* A row of photos (data/portfolio.json ids) to swipe, scroll or step through. "id@x% y%" fills the tall phone frame around that
-   point; without it the whole photo shows (groups). The buttons are added by js/resources.js */
-export const carousel = (label, ids) => `      <div class="carousel" data-carousel>
-        <ul class="carousel__track" tabindex="0" aria-label="${esc(label)}">${ids.map((x) => x.split("@")).map(([id, at]) => `<li${at ? ` class="is-filled" style="--at:${at}"` : ""}><!-- @photo ${id} tile -->\n<!-- /@photo --></li>`).join("\n")}</ul>
+/* A deck of photos (data/portfolio.json ids): one in front, the rest tucked behind it, going round without an end (js/resources.js).
+   "id@x% y%" is a 4:5 card filled around that point; without the point the card keeps the photo's own wide shape (groups).
+   Without JavaScript it is a plain row to scroll */
+export const deck = (label, ids) => `      <div class="deck" data-deck>
+        <ul class="deck__cards" tabindex="0" aria-label="${esc(label)}">${ids.map((x) => x.split("@")).map(([id, at]) => `<li class="deck__card${at ? "" : " deck__card--wide"}"${at ? ` style="--at:${at}"` : ""}><!-- @photo ${id} tile -->\n<!-- /@photo --></li>`).join("\n")}</ul>
       </div>`;
 /* Choices that swap what is shown below them. Without JavaScript every panel shows: [{ id, label, body }] */
 export const tabs = (label, items) => `      <div data-tabs>

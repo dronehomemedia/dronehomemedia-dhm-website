@@ -85,33 +85,118 @@
     chips.forEach(function (b) { b.addEventListener("click", function () { show(b, true); track("guide_tab", { tab: b.textContent }); }); });
   });
 
-  /* ---------- Photo carousel: native scrolling, plus buttons and a count ---------- */
-  $$("[data-carousel]").forEach(function (box) {
-    var row = $(".carousel__track", box), all = $$("li", row), nav = document.createElement("div"), at = 0;
+  /* ---------- Photo deck: one photo in front, the rest behind it, round and round ----------
+     Click a photo behind to bring it to the front, click the front one for the next, drag or swipe, or use the
+     arrows. The photo that leaves slides out over the others, then tucks in behind them, like shuffling cards. */
+  $$("[data-deck]").forEach(function (box) {
+    var row = $(".deck__cards", box), all = $$("li", row), n = all.length, at = 0, drag = null, moved = false;
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var arrow = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="' + d + '"/></svg>'; };
-    nav.className = "carousel__nav";
-    nav.innerHTML = '<button type="button" aria-label="Previous photos">' + arrow("M15 5l-7 7 7 7") + '</button><button type="button" aria-label="Next photos">' + arrow("M9 5l7 7-7 7") + '</button><span class="carousel__count"></span>';
+    var nav = document.createElement("div");
+    nav.className = "deck__nav";
+    nav.innerHTML = '<button type="button" aria-label="Previous photo">' + arrow("M15 5l-7 7 7 7") + '</button><span class="deck__count" role="status"></span><button type="button" aria-label="Next photo">' + arrow("M9 5l7 7-7 7") + "</button>";
     box.appendChild(nav);
-    var b = $$("button", nav), max = function () { return row.scrollWidth - row.clientWidth; };
-    var left = function (i) { return Math.min(all[i].offsetLeft - all[0].offsetLeft, max()); };
-    var sync = function () {
-      at = 0; all.forEach(function (x, i) { if (left(i) <= row.scrollLeft + 8) at = i; });
-      b[0].disabled = row.scrollLeft < 8; b[1].disabled = row.scrollLeft > max() - 8;
-      $(".carousel__count", nav).textContent = (at + 1) + " / " + all.length;
+    box.classList.add("is-ready");
+    var place = function (i) { var p = ((i - at) % n + n) % n; return p > n / 2 ? p - n : p; };   /* 0 in front, 1 the next one, -1 the last one */
+    var spot = function (card, p, frontW, peek) {
+      var k = Math.min(Math.abs(p), 4), s = 1 - k * 0.08, w = card.offsetWidth, side = p < 0 ? -1 : 1;
+      var x = k ? side * (frontW / 2 - w * s / 2 + k * peek) : 0;
+      return "translate(-50%, 0) translate(" + x + "px, " + (row.clientHeight - 48 - card.offsetHeight) / 2 + "px) rotate(" + side * k * 1.5 + "deg) scale(" + s + ")";
     };
-    var go = function (n) {
-      /* One screen of photos at a time: the next one that is not fully in view, or as far back as still fits */
-      var i = at, w = row.clientWidth, x = function (j) { return all[j].offsetLeft - all[0].offsetLeft; };
-      if (n > 0) { while (i < all.length - 1 && (i === at || x(i) + all[i].offsetWidth <= row.scrollLeft + w + 8)) i++; }
-      else { i = Math.max(0, at - 1); while (i > 0 && x(at) - x(i - 1) <= w) i--; }
-      row.scrollTo({ left: left(i), behavior: still ? "auto" : "smooth" });
+    var draw = function (leaving, dir) {
+      var peek = parseFloat(getComputedStyle(box).getPropertyValue("--peek"));
+      var reach = window.innerWidth < 640 ? 2 : 3;
+      all.forEach(function (card, i) { card.hidden = Math.abs(place(i)) > reach + 1; });   /* far cards are not drawn, so their photos wait to load */
+      var frontW = all[at].offsetWidth;
+      peek = Math.min(peek, (box.clientWidth / 2 - frontW / 2 - 16) / reach);   /* a wide photo in front: tuck the others in, so none is cut off */
+      all.forEach(function (card, i) {
+        if (card.hidden) return;
+        var p = place(i), k = Math.abs(p), was = card.style.transform, to = spot(card, p, frontW, peek);
+        card.style.transform = to;
+        card.style.zIndex = 10 - k;
+        card.style.opacity = k > reach ? 0 : 1;
+        card.style.setProperty("--depth", k);
+        card.classList.toggle("is-front", !k);
+        card.setAttribute("aria-hidden", String(!!k));
+        if (i === leaving && !still && card.animate) {
+          var h = card.offsetHeight;
+          var out = "translate(-50%, 0) translate(" + dir * -1 * Math.min(frontW * 0.8, window.innerWidth * 0.62) + "px, " + ((row.clientHeight - 48 - h) / 2 - 12) + "px) rotate(" + dir * -7 + "deg) scale(0.98)";
+          card.animate([{ transform: was, zIndex: 20, easing: "ease-out" }, { transform: out, zIndex: 20, offset: 0.45, easing: "ease-in-out" }, { transform: out, zIndex: 10 - k, offset: 0.451, easing: "ease-in-out" }, { transform: to, zIndex: 10 - k }], { duration: 620 });
+        }
+      });
+      $(".deck__count", nav).textContent = (at + 1) + " / " + n;
     };
+    var go = function (by) {
+      if (!by) return;
+      var was = at; at = ((at + by) % n + n) % n;
+      draw(was, by > 0 ? 1 : -1);
+    };
+    var b = $$("button", nav);
     b[0].addEventListener("click", function () { go(-1); });
     b[1].addEventListener("click", function () { go(1); });
-    row.addEventListener("scroll", sync, { passive: true });
-    window.addEventListener("resize", sync);
-    sync();
+    row.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft" || e.key === "ArrowRight") { e.preventDefault(); go(e.key === "ArrowLeft" ? -1 : 1); }
+    });
+    row.addEventListener("click", function (e) {
+      var card = e.target.closest("li"); if (!card || moved) return;
+      go(place(all.indexOf(card)) || 1);
+      track("photo_deck", { photo: at + 1 });
+    });
+    row.addEventListener("dragstart", function (e) { e.preventDefault(); });
+    row.addEventListener("pointerdown", function (e) {
+      if (e.button) return;
+      moved = false; drag = { x: e.clientX, base: all[at].style.transform, card: all[at] };
+    });
+    window.addEventListener("pointermove", function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x;
+      if (!moved && Math.abs(dx) < 8) return;
+      moved = true; row.classList.add("is-dragging");
+      drag.card.style.transform = "translate(" + dx + "px, 0) rotate(" + dx / 40 + "deg) " + drag.base;
+    });
+    var drop = function (e) {
+      if (!drag) return;
+      var dx = e.clientX - drag.x, base = drag.base, card = drag.card; drag = null;
+      row.classList.remove("is-dragging");
+      if (!moved) return;
+      if (e.type === "pointerup" && Math.abs(dx) > 48) go(dx < 0 ? 1 : -1); else card.style.transform = base;
+    };
+    window.addEventListener("pointerup", drop);
+    window.addEventListener("pointercancel", drop);
+    var width = 0;
+    window.addEventListener("resize", function () { if (window.innerWidth !== width) { width = window.innerWidth; draw(); } });
+    draw();
+  });
+
+  /* ---------- Example Instagram profile: a post opens in a window ---------- */
+  $$("[data-feed]").forEach(function (box) {
+    var d = $("dialog", box), posts = $$("[data-post-view]", d), at = 0, opener;
+    var show = function (i) {
+      at = (i + posts.length) % posts.length;
+      posts.forEach(function (p, j) { p.hidden = j !== at; });
+      posts[at].scrollTop = 0;
+    };
+    $$("[data-post]", box).forEach(function (t, i) {
+      t.addEventListener("click", function () {
+        opener = t; show(i); d.showModal();
+        document.documentElement.style.overflow = "hidden";
+        track("example_post", { post: i + 1 });
+      });
+    });
+    d.addEventListener("click", function (e) {
+      var step = e.target.closest("[data-step]"), like = e.target.closest("[data-like]");
+      if (step) show(at + Number(step.getAttribute("data-step")));
+      else if (like) like.setAttribute("aria-pressed", String(like.getAttribute("aria-pressed") !== "true"));
+      else if (e.target === d || e.target.closest("[data-close]")) d.close();
+    });
+    d.addEventListener("keydown", function (e) {
+      if (e.key === "ArrowLeft") show(at - 1);
+      if (e.key === "ArrowRight") show(at + 1);
+    });
+    d.addEventListener("close", function () {
+      document.documentElement.style.overflow = "";
+      if (opener) opener.focus({ preventScroll: true });
+    });
   });
 
   /* ---------- Video styles: filter by goal ---------- */

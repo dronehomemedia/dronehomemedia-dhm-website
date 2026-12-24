@@ -1,7 +1,7 @@
 /* Winter offers: lifestyle photography and social series promotion. Words, prices, end date: content.json.
    When the offers end: set "hidden": true (with a "key") in content.json, or remove it from guides/hub/content.json */
 import { mockups } from "./mockups.mjs";
-import { esc, money, closing, callBtn, guidePage, pickCard, inclusions, facts, heroMedia, videoBeside, heroCta, carousel, tabs, steps } from "../../design/components.mjs";
+import { esc, money, closing, callBtn, guidePage, pickCard, inclusions, facts, heroMedia, videoBeside, heroCta, deck, tabs, steps } from "../../design/components.mjs";
 
 const EMAIL = "dronehomemedia@gmail.com";
 const mail = (offer) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Winter offer: ${offer}`)}&amp;body=${encodeURIComponent("Name:\r\nBrokerage:\r\nPhone:\r\nDates that work:\r\nLocation or series ideas:\r\n")}`;
@@ -17,8 +17,9 @@ ${W.packages.map((p) => pickCard(p, "offer-pick", `            <p class="package
       </ul>
 ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</strong> ${esc(W.after)}</p>` : '      <p><span class="todo">[TODO: date the offers end]</span></p>'}
 `;
-  const uses = tabs("Where to use your photos and videos", W.uses.map((u) => ({ id: u.id, label: u.label, body: `<div class="use">${mockups[u.id]}
-          <div><h3>${esc(u.title)}</h3>${inclusions(u.tips)}</div></div>` })));
+  const mocks = mockups(W);
+  const uses = tabs("Where to use your photos and videos", W.uses.map((u) => ({ id: u.id, label: u.label, body: `<div class="use">${mocks[u.id]}
+          <div><h3>${esc(u.title)}</h3>${u.hint ? `<p>${esc(u.hint)}</p>` : ""}${inclusions(u.tips)}</div></div>` })));
   return guidePage("winter-offers", {
     bar: "offer-bar",
     lead: esc(W.lead),
@@ -26,7 +27,7 @@ ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</stro
     media: heroMedia(W.hero),
     list: [
       { id: "packages", title: "Packages", intro: "Photos, video, or both.", body: cards },
-      { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: carousel("Lifestyle photo examples", W.photos) },
+      { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: deck("Lifestyle photo examples", W.photos) },
       { id: "uses", title: "Put them to work", menu: false, intro: "One session gives you content for everywhere clients see you.", body: uses },
       { id: "series", title: "Video series", menu: "Video", intro: esc(W.series_intro), body: videoBeside(W.video, facts(seriesFacts(W), 2)) },
       { id: "how", title: "How it works", body: steps(W.steps) },

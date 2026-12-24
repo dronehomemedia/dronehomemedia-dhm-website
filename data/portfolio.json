@@ -508,6 +508,94 @@
       ],
       "caption": "Brand",
       "folio": false
+    },
+    {
+      "id": "session-kitchen",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a green blazer standing at a marble kitchen counter",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-dining",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a green blazer leaning on a counter beside a sunny dining table",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-stairs",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a blazer leaning on a stair rail against a brick wall",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-hardhat",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a hard hat with arms crossed inside a building under renovation",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-plans",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a hard hat leaning over building plans",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-fireplace",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a hard hat beside an old brick fireplace",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-car",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Agent in sunglasses leaning on a green classic car, arms crossed",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "session-bench",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent sitting on a stone bench in a park",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
     }
   ]
 }
