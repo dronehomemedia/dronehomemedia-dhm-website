@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.29 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.30 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -323,7 +323,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - The team photo, quotes and the edit-request line show a `[TODO]` in the project until they are supplied, and are left out of the published copy.
 - **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y", and the end date) · Lifestyle photos (deck) · Put them to work (tabs with mockups) · Video series · How it works · Close. Booking is by email, with one gold "Email us to book" button in the hero. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
 - **Photo deck (v1.29, replaces the carousel):** `deck` in `design/components.mjs`. One photo in front, the others peek out from behind it on both sides, slightly smaller and darker. It goes round without an end. Click a photo to bring it forward, swipe, or use the outline arrows; the photo that leaves slides over and tucks in behind. It never moves by itself. Only for sample photos; information never hides in a deck.
-- **Tabs and mockups (v1.26):** `tabs` uses the pill chips to swap one panel. Mockups are drawn in HTML with DHM's own photos and "Your name" text: no real names, no platform logos, no photos taken by others. The example Instagram profile is clickable: a post opens in a white window with a sample caption and comment, marked "Example post".
+- **Tabs and mockups (v1.26):** `tabs` uses the pill chips to swap one panel. Mockups are drawn in HTML with DHM's own photos and "Your name" text: no real names, no platform logos, no photos taken by others. The example Instagram profile is clickable: a post opens in a white window with a sample caption and comment, marked "Example post". A row of round faces above the tabs picks the example agent, and every mockup changes with it (v1.30). Never show a photo with a real name, phone number or brokerage logo in it.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
@@ -605,7 +605,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.29 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.30 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -650,6 +650,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.30** (2026-12-24): Six example agents to pick from in "Put them to work" (owner request, section 8b).
 - **v1.29** (2026-12-24): The photo carousel becomes a looping deck of cards; the example Instagram profile opens its posts (owner request, section 8b).
 - **v1.28** (2026-12-24): Lifestyle portraits added to the Winter offers carousel and mockups; carousel frame is 4:5 on phones, and the arrows move a screen of photos at a time (owner request).
 - **v1.27** (2026-12-24): No side scrolling on phones, on any page: package cards stack, chips wrap, comparison tables fit the screen, section menus show every label, the carousel shows one photo at a time (owner request).
@@ -696,4 +697,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.29 — Strict + Living Document. Use with every AI session.*
+*Version 1.30 — Strict + Living Document. Use with every AI session.*

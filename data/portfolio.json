@@ -596,6 +596,61 @@
       ],
       "caption": "Brand",
       "folio": false
+    },
+    {
+      "id": "lifestyle-living-room-retriever",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in an armchair by a window with a golden retriever at their feet",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-stoop-pumpkins",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a burgundy dress on stone steps with a dog and pumpkins",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-staging-pillows",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent arranging pillows on a sofa in a sunny living room",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-garden-bench",
+      "w": 1600,
+      "h": 1027,
+      "alt": "Agent in a navy suit sitting on a park bench",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-corner-lamppost",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent standing by a lamppost on a brick street corner",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
     }
   ]
 }

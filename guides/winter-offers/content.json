@@ -97,23 +97,28 @@
     "lifestyle-porch-dog@50% 60%",
     "lifestyle-loft-shirt@50% 30%",
     "brand-agent-with-dog@54% 50%",
+    "lifestyle-living-room-retriever@50% 55%",
     "session-stairs@50% 25%",
     "lifestyle-city-walk@50% 40%",
     "lifestyle-living-room@60% 60%",
     "lifestyle-classic-car@50% 60%",
+    "lifestyle-corner-lamppost@40% 65%",
     "brand-agent-rooftop@72% 50%",
     "lifestyle-flower-wall@50% 40%",
     "lifestyle-brownstone@50% 75%",
     "session-hardhat@50% 45%",
+    "lifestyle-staging-pillows@50% 40%",
     "brand-agent-desk-dog@66% 50%",
     "lifestyle-garden-portrait@50% 30%",
     "lifestyle-park-denim@50% 30%",
     "lifestyle-studio-duo",
+    "lifestyle-stoop-pumpkins@50% 50%",
     "session-fireplace@40% 50%",
     "lifestyle-autumn-path@50% 60%",
     "lifestyle-studio-suit@50% 20%",
     "brand-headshot@50% 30%",
     "brand-interview-brick@68% 50%",
+    "lifestyle-garden-bench",
     "lifestyle-studio-blazer@50% 30%",
     "brand-team-portrait",
     "lifestyle-autumn-park@50% 80%",
@@ -188,121 +193,5 @@
       "You get a set of edited photos for your website, social media and print, and a series of four videos to share over time."
     ]
   ],
-  "feed": [
-    {
-      "photo": "session-kitchen",
-      "at": "50% 20%",
-      "cover": "Hi, I’m [your name]",
-      "place": "Your town",
-      "caption": "New here? I’m [your name], and I help people buy and sell homes in [your town]. Coffee first, then open houses. Say hello in the comments and tell me your favorite street in town.",
-      "tags": "#yourtown #realestateagent",
-      "comment": [
-        "your_neighbor",
-        "Welcome to the neighborhood!"
-      ],
-      "ago": "Pinned"
-    },
-    {
-      "photo": "colonial-twilight",
-      "at": "50% 50%",
-      "place": "Your town",
-      "caption": "Just listed. Warm lights, a deep front porch and a backyard made for long evenings. Open house this weekend. Message me for the details.",
-      "tags": "#justlisted #openhouse",
-      "comment": [
-        "your_past_client",
-        "That porch!"
-      ],
-      "ago": "2 days ago"
-    },
-    {
-      "photo": "session-hardhat",
-      "at": "50% 45%",
-      "reel": true,
-      "cover": "Good Bones, episode 1",
-      "place": "On site",
-      "caption": "Good Bones, episode 1: what I look for when I walk through a renovation. Floors, windows and the one thing most buyers miss. Episode 2 is next week.",
-      "tags": "#goodbones #homerenovation",
-      "comment": [
-        "your_follower",
-        "Waiting for episode 2!"
-      ],
-      "ago": "4 days ago"
-    },
-    {
-      "photo": "session-dining",
-      "at": "50% 25%",
-      "cover": "3 things to do before you list",
-      "place": "Your town",
-      "caption": "Thinking about selling this spring? Start here: 1. Clear the counters. 2. Swap every bulb for the same warm white. 3. Call me before you renovate anything. Save this post for later.",
-      "tags": "#sellertips #homeprep",
-      "comment": [
-        "your_past_client",
-        "Number 3 saved us weeks."
-      ],
-      "ago": "1 week ago"
-    },
-    {
-      "photo": "living-room-leather-sofa",
-      "at": "50% 50%",
-      "place": "Your town",
-      "caption": "The kind of living room that makes you cancel your plans. Which seat are you taking?",
-      "tags": "#livingroominspo #yourtown",
-      "comment": [
-        "your_neighbor",
-        "The leather one, no contest."
-      ],
-      "ago": "1 week ago"
-    },
-    {
-      "photo": "session-car",
-      "at": "58% 50%",
-      "cover": "Local Love",
-      "place": "Your favorite local spot",
-      "caption": "Local Love: Sunday drives through [your town]. Best route, best coffee stop and the view at the end. Where should I go next?",
-      "tags": "#locallove #yourtown",
-      "comment": [
-        "your_local_cafe",
-        "See you Sunday!"
-      ],
-      "ago": "2 weeks ago"
-    },
-    {
-      "photo": "session-plans",
-      "at": "50% 40%",
-      "reel": true,
-      "cover": "Good Bones, episode 2",
-      "place": "On site",
-      "caption": "Good Bones, episode 2: reading the plans. How to tell if a wall can come down before you fall in love with an open kitchen.",
-      "tags": "#goodbones #firsttimebuyer",
-      "comment": [
-        "your_follower",
-        "I needed this one."
-      ],
-      "ago": "2 weeks ago"
-    },
-    {
-      "photo": "modern-farmhouse-pool",
-      "at": "50% 50%",
-      "place": "Your town",
-      "caption": "Under agreement. Congratulations to two very happy sellers. Thinking about your own next move? Let’s talk.",
-      "tags": "#underagreement #yourtown",
-      "comment": [
-        "your_past_client",
-        "Congratulations!"
-      ],
-      "ago": "3 weeks ago"
-    },
-    {
-      "photo": "session-bench",
-      "at": "55% 50%",
-      "place": "The park",
-      "caption": "Off the clock. Five minutes on this bench before the next showing. What’s your favorite quiet spot in town?",
-      "tags": "#yourtown #dayinthelife",
-      "comment": [
-        "your_neighbor",
-        "This exact bench."
-      ],
-      "ago": "3 weeks ago"
-    }
-  ]
+  "examples_label": "Pick an agent"
 }

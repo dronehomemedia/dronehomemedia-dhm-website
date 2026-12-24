@@ -168,6 +168,22 @@
     draw();
   });
 
+  /* ---------- Pick an example agent: all the mockups change together ---------- */
+  $$("[data-who]").forEach(function (box) {
+    var faces = $$("[data-pick]", box), cards = $$("[data-example]");
+    var pick = function (b, moved) {
+      faces.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
+      cards.forEach(function (c) {
+        c.hidden = c.getAttribute("data-example") !== b.getAttribute("data-pick");
+        c.classList.toggle("is-entering", !c.hidden && moved);
+      });
+      $(".who__name", box).textContent = b.getAttribute("data-name");
+    };
+    box.hidden = false;
+    pick(faces[0], false);
+    faces.forEach(function (b) { b.addEventListener("click", function () { pick(b, true); track("example_agent", { agent: b.getAttribute("data-pick") }); }); });
+  });
+
   /* ---------- Example Instagram profile: a post opens in a window ---------- */
   $$("[data-feed]").forEach(function (box) {
     var d = $("dialog", box), posts = $$("[data-post-view]", d), at = 0, opener;

@@ -1,6 +1,6 @@
 /* Winter offers: lifestyle photography and social series promotion. Words, prices, end date: content.json.
    When the offers end: set "hidden": true (with a "key") in content.json, or remove it from guides/hub/content.json */
-import { mockups } from "./mockups.mjs";
+import { mockups, picker } from "./mockups.mjs";
 import { esc, money, closing, callBtn, guidePage, pickCard, inclusions, facts, heroMedia, videoBeside, heroCta, deck, tabs, steps } from "../../design/components.mjs";
 
 const EMAIL = "dronehomemedia@gmail.com";
@@ -17,8 +17,7 @@ ${W.packages.map((p) => pickCard(p, "offer-pick", `            <p class="package
       </ul>
 ${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</strong> ${esc(W.after)}</p>` : '      <p><span class="todo">[TODO: date the offers end]</span></p>'}
 `;
-  const mocks = mockups(W);
-  const uses = tabs("Where to use your photos and videos", W.uses.map((u) => ({ id: u.id, label: u.label, body: `<div class="use">${mocks[u.id]}
+  const uses = picker(W.examples_label) + tabs("Where to use your photos and videos", W.uses.map((u) => ({ id: u.id, label: u.label, body: `<div class="use"><div>${mockups[u.id]}</div>
           <div><h3>${esc(u.title)}</h3>${u.hint ? `<p>${esc(u.hint)}</p>` : ""}${inclusions(u.tips)}</div></div>` })));
   return guidePage("winter-offers", {
     bar: "offer-bar",

@@ -303,7 +303,20 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .mock strong { display: block; font-weight: 600; }
 .mock p { margin: 0 0 var(--s-12); }
 .mock__face { flex: none; width: 64px; height: 64px; border-radius: var(--r-control); overflow: hidden; }
-.mock__face img { transform: scale(1.8); transform-origin: 49% 44%; }
+/* Pick an example: a row of faces above the mockups */
+.who { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-12) var(--s-16); margin-bottom: var(--s-24); }
+.who[hidden] { display: none; }
+.who p { margin: 0; font-size: var(--fs-ui); font-weight: 600; color: var(--ink); }
+.who .who__name { font-weight: 400; color: var(--muted); }
+.who ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-8); }
+.who button { display: block; padding: 2px; border: 2px solid transparent; border-radius: var(--r-control); background: none; cursor: pointer; transition: border-color var(--dur) var(--ease); }
+.who .mock__face { display: block; width: var(--tap); height: var(--tap); }
+.who .mock__face img { width: 100%; height: 100%; object-fit: cover; display: block; opacity: 0.7; transition: opacity var(--dur) var(--ease); }
+.who button:hover img, .who button[aria-pressed="true"] img { opacity: 1; }
+.who button[aria-pressed="true"] { border-color: var(--ink); }
+@media (max-width: 639px) { .who p { flex-basis: 100%; } .who ul { gap: 0; justify-content: space-between; width: 100%; } }
+@media (min-width: 640px) { .who .mock__face { width: 56px; height: 56px; } }
+[data-example].is-entering { animation: folio-in 450ms var(--ease) both; }
 .mock-ig { max-width: 480px; }
 .mock-ig__head span:not(.mock__face) { display: block; }
 .mock-ig__grid { list-style: none; margin: 0; padding: 0; }
@@ -373,4 +386,4 @@ button.mock-ig__tile { display: block; width: 100%; padding: 0; border: 0; backg
 .mock-mail__sign .mock__face { width: 80px; height: 80px; }
 .mock-mail__sign span, .mock-mail__sign u { display: block; }
 @media (min-width: 640px) { .mock-web__page { grid-template-columns: 1fr 1fr; } .mock-web__page > span { aspect-ratio: 1; order: 0; } .mock-web__page > div { padding: var(--s-32); } .mock-web__page strong { font-size: var(--fs-h3); } }
-@media (prefers-reduced-motion: reduce) { .tab.is-entering { animation: none; } }
+@media (prefers-reduced-motion: reduce) { .tab.is-entering, [data-example].is-entering { animation: none; } }

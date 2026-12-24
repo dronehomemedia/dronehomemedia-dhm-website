@@ -1,0 +1,957 @@
+{
+  "_note": "The example agents in 'Put them to work'. Made-up accounts: real photos by DHM, placeholder names, sample captions and comments. Photos: a data/portfolio.json id, or examples/<name> in assets/photos/examples/ (640 and 1024 webp). Faces: assets/photos/examples/<id>-face.webp.",
+  "examples": [
+    {
+      "id": "bones",
+      "label": "The renovation agent",
+      "series": "Good Bones",
+      "name": "Your name",
+      "handle": "yourname.realestate",
+      "bio": "Buying, selling and Good Bones in [your town]",
+      "feed": [
+        {
+          "photo": "session-kitchen",
+          "at": "50% 20%",
+          "cover": "Hi, I’m [your name]",
+          "place": "Your town",
+          "caption": "New here? I’m [your name], and I help people buy and sell homes in [your town]. Coffee first, then open houses. Say hello in the comments and tell me your favorite street in town.",
+          "tags": "#yourtown #realestateagent",
+          "comment": [
+            "your_neighbor",
+            "Welcome to the neighborhood!"
+          ],
+          "ago": "Pinned"
+        },
+        {
+          "photo": "colonial-twilight",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Just listed. Warm lights, a deep front porch and a backyard made for long evenings. Open house this weekend. Message me for the details.",
+          "tags": "#justlisted #openhouse",
+          "comment": [
+            "your_past_client",
+            "That porch!"
+          ],
+          "ago": "2 days ago"
+        },
+        {
+          "photo": "session-hardhat",
+          "at": "50% 45%",
+          "reel": true,
+          "cover": "Good Bones, episode 1",
+          "place": "On site",
+          "caption": "Good Bones, episode 1: what I look for when I walk through a renovation. Floors, windows and the one thing most buyers miss. Episode 2 is next week.",
+          "tags": "#goodbones #homerenovation",
+          "comment": [
+            "your_follower",
+            "Waiting for episode 2!"
+          ],
+          "ago": "4 days ago"
+        },
+        {
+          "photo": "session-dining",
+          "at": "50% 25%",
+          "cover": "3 things to do before you list",
+          "place": "Your town",
+          "caption": "Thinking about selling this spring? Start here: 1. Clear the counters. 2. Swap every bulb for the same warm white. 3. Call me before you renovate anything. Save this post for later.",
+          "tags": "#sellertips #homeprep",
+          "comment": [
+            "your_past_client",
+            "Number 3 saved us weeks."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "living-room-leather-sofa",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "The kind of living room that makes you cancel your plans. Which seat are you taking?",
+          "tags": "#livingroominspo #yourtown",
+          "comment": [
+            "your_neighbor",
+            "The leather one, no contest."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "session-car",
+          "at": "58% 50%",
+          "cover": "Local Love",
+          "place": "Your favorite local spot",
+          "caption": "Local Love: Sunday drives through [your town]. Best route, best coffee stop and the view at the end. Where should I go next?",
+          "tags": "#locallove #yourtown",
+          "comment": [
+            "your_local_cafe",
+            "See you Sunday!"
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "session-plans",
+          "at": "50% 40%",
+          "reel": true,
+          "cover": "Good Bones, episode 2",
+          "place": "On site",
+          "caption": "Good Bones, episode 2: reading the plans. How to tell if a wall can come down before you fall in love with an open kitchen.",
+          "tags": "#goodbones #firsttimebuyer",
+          "comment": [
+            "your_follower",
+            "I needed this one."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "modern-farmhouse-pool",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Under agreement. Congratulations to two very happy sellers. Thinking about your own next move? Let’s talk.",
+          "tags": "#underagreement #yourtown",
+          "comment": [
+            "your_past_client",
+            "Congratulations!"
+          ],
+          "ago": "3 weeks ago"
+        },
+        {
+          "photo": "session-bench",
+          "at": "55% 50%",
+          "place": "The park",
+          "caption": "Off the clock. Five minutes on this bench before the next showing. What’s your favorite quiet spot in town?",
+          "tags": "#yourtown #dayinthelife",
+          "comment": [
+            "your_neighbor",
+            "This exact bench."
+          ],
+          "ago": "3 weeks ago"
+        }
+      ],
+      "site": {
+        "headline": "Your local guide to buying and selling in [your town]",
+        "hero": [
+          "session-dining",
+          "50% 25%"
+        ],
+        "row": [
+          [
+            "session-stairs",
+            "50% 18%",
+            "Meet [your name]"
+          ],
+          [
+            "session-hardhat",
+            "50% 38%",
+            "Good Bones, the series"
+          ],
+          [
+            "session-car",
+            "58% 40%",
+            "Living in [your town]"
+          ]
+        ]
+      },
+      "print": {
+        "photo": "session-kitchen",
+        "at": "50% 24%",
+        "headline": "Thinking about selling this spring?",
+        "line": "Let’s talk about what your home is worth."
+      },
+      "email": [
+        "Hi Sam,",
+        "It was great to meet you at the open house. Here are the two homes we talked about."
+      ]
+    },
+    {
+      "id": "city",
+      "label": "The city agent",
+      "series": "Five Blocks",
+      "name": "Your name",
+      "handle": "yourname.incity",
+      "bio": "Condos, brownstones and Five Blocks, my city series",
+      "feed": [
+        {
+          "photo": "examples/city-garden",
+          "at": "50% 30%",
+          "cover": "Hi, I’m [your name]",
+          "place": "Your town",
+          "caption": "New here? I’m [your name]. I help people buy and sell in the city, from first condos to full brownstones. Tell me which neighborhood you love and why.",
+          "tags": "#citylife #realestateagent",
+          "comment": [
+            "your_neighbor",
+            "Mine is the one with the best bakery."
+          ],
+          "ago": "Pinned"
+        },
+        {
+          "photo": "living-room-city-view",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Just listed. Corner unit, big windows and the skyline for company. Showings start this weekend.",
+          "tags": "#justlisted #cityliving",
+          "comment": [
+            "your_past_client",
+            "That view!"
+          ],
+          "ago": "1 day ago"
+        },
+        {
+          "photo": "examples/city-sidewalk",
+          "at": "55% 30%",
+          "cover": "Five Blocks, episode 1",
+          "reel": true,
+          "place": "On the block",
+          "caption": "Five Blocks, episode 1: one walk, five blocks, everything you would have within reach if you lived here. Next stop is up to you.",
+          "tags": "#fiveblocks #cityliving",
+          "comment": [
+            "your_follower",
+            "Do my street next!"
+          ],
+          "ago": "3 days ago"
+        },
+        {
+          "photo": "examples/city-steps",
+          "at": "55% 40%",
+          "cover": "Condo checklist",
+          "place": "Your town",
+          "caption": "Buying your first condo? Read these three things before you make an offer: the budget, the rules and the last year of meeting notes. I’ll walk you through each one.",
+          "tags": "#firsttimebuyer #condotips",
+          "comment": [
+            "your_follower",
+            "Saving this."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "home-office",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "A quiet place to work, one door from the living room. This is the kind of detail buyers ask me about every week.",
+          "tags": "#homeoffice #cityliving",
+          "comment": [
+            "your_neighbor",
+            "I need that desk."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "examples/city-bench",
+          "at": "80% 50%",
+          "cover": "Five Blocks, episode 2",
+          "reel": true,
+          "place": "The park",
+          "caption": "Five Blocks, episode 2: the green spaces. Where to read, where to run and where to sit with a coffee and do nothing.",
+          "tags": "#fiveblocks #parks",
+          "comment": [
+            "your_local_cafe",
+            "We’ll bring the coffee."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "examples/city-skyline",
+          "at": "24% 50%",
+          "cover": "Market update",
+          "place": "Your town",
+          "caption": "Fall market update from the garden: what is selling, what is sitting and what I would do if I were buying today. Message me for the full version.",
+          "tags": "#marketupdate #cityliving",
+          "comment": [
+            "your_past_client",
+            "Clear and useful, as always."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "wine-cellar",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Found behind a very ordinary basement door. What would you use this room for?",
+          "tags": "#hiddengem #homedetails",
+          "comment": [
+            "your_neighbor",
+            "I think we both know."
+          ],
+          "ago": "3 weeks ago"
+        },
+        {
+          "photo": "lifestyle-glasses-portrait",
+          "at": "50% 25%",
+          "place": "Your town",
+          "caption": "The best part of this job is handing over the keys. Thank you for trusting me with that moment.",
+          "tags": "#newkeys #realestateagent",
+          "comment": [
+            "your_past_client",
+            "Thank you for everything!"
+          ],
+          "ago": "3 weeks ago"
+        }
+      ],
+      "site": {
+        "headline": "Find your five blocks in the city",
+        "hero": [
+          "examples/city-steps",
+          "60% 40%"
+        ],
+        "row": [
+          [
+            "examples/city-garden",
+            "50% 30%",
+            "Meet [your name]"
+          ],
+          [
+            "examples/city-sidewalk",
+            "60% 30%",
+            "Five Blocks, the series"
+          ],
+          [
+            "examples/city-bench",
+            "82% 50%",
+            "Life in the city"
+          ]
+        ]
+      },
+      "print": {
+        "photo": "examples/city-skyline",
+        "at": "50% 35%",
+        "headline": "Your neighbors are asking about the market.",
+        "line": "Here is what I’m telling them."
+      },
+      "email": [
+        "Hi Jordan,",
+        "Thanks for walking the neighborhood with me. Here are the two condos I think you should see again."
+      ]
+    },
+    {
+      "id": "prep",
+      "label": "The home prep agent",
+      "series": "Room Ready",
+      "name": "Your name",
+      "handle": "yourname.homes",
+      "bio": "Selling homes, one ready room at a time",
+      "feed": [
+        {
+          "photo": "examples/prep-portrait",
+          "at": "70% 30%",
+          "cover": "Hi, I’m [your name]",
+          "place": "Your town",
+          "caption": "Hello! I’m [your name]. I help sellers get their home ready, room by room, without spending on things buyers never notice.",
+          "tags": "#sellertips #realestateagent",
+          "comment": [
+            "your_neighbor",
+            "So happy you’re here!"
+          ],
+          "ago": "Pinned"
+        },
+        {
+          "photo": "examples/prep-pillows",
+          "at": "50% 40%",
+          "cover": "Room Ready, episode 1",
+          "reel": true,
+          "place": "On set",
+          "caption": "Room Ready, episode 1: the living room. Two pillows fewer, one lamp more and open the shades. That is the whole trick.",
+          "tags": "#roomready #homestaging",
+          "comment": [
+            "your_follower",
+            "Two fewer? I have nine."
+          ],
+          "ago": "2 days ago"
+        },
+        {
+          "photo": "living-room-leather-sofa",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Just listed. We styled this room in one morning with what the sellers already owned.",
+          "tags": "#justlisted #homestaging",
+          "comment": [
+            "your_past_client",
+            "It looks like a magazine."
+          ],
+          "ago": "4 days ago"
+        },
+        {
+          "photo": "examples/prep-plant",
+          "at": "50% 40%",
+          "cover": "Photo day checklist",
+          "place": "Your town",
+          "caption": "What to put away before photo day: magnets, cords, pet beds and the paper towels. What to leave out: one plant. Always one plant.",
+          "tags": "#photoday #homeprep",
+          "comment": [
+            "your_follower",
+            "Hiding the cords now."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "examples/prep-laptop",
+          "at": "60% 45%",
+          "place": "Your town",
+          "caption": "Sunday planning. Three listings to get ready, one very large coffee. Ask me your home prep questions and I’ll answer them this week.",
+          "tags": "#askanagent #homeprep",
+          "comment": [
+            "your_neighbor",
+            "Paint or no paint?"
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "modern-farmhouse-pool",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Under agreement. The sellers did every item on the list, and it showed.",
+          "tags": "#underagreement #homeprep",
+          "comment": [
+            "your_past_client",
+            "Congratulations!"
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "examples/prep-sofa",
+          "at": "50% 50%",
+          "cover": "Room Ready, episode 2",
+          "reel": true,
+          "place": "On set",
+          "caption": "Room Ready, episode 2: the den nobody uses. How to give an awkward room a clear purpose before the first showing.",
+          "tags": "#roomready #homestaging",
+          "comment": [
+            "your_follower",
+            "This is my den exactly."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "backyard-firepit-twilight",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Do not forget outside. Four chairs and a fire pit say more than any description can.",
+          "tags": "#backyardgoals #sellertips",
+          "comment": [
+            "your_neighbor",
+            "Weekend project found."
+          ],
+          "ago": "3 weeks ago"
+        },
+        {
+          "photo": "examples/prep-phone",
+          "at": "55% 45%",
+          "place": "Your town",
+          "caption": "The call I love making: “They said yes.”",
+          "tags": "#offeraccepted #realestateagent",
+          "comment": [
+            "your_past_client",
+            "I remember that call!"
+          ],
+          "ago": "3 weeks ago"
+        }
+      ],
+      "site": {
+        "headline": "Get your home ready to sell, room by room",
+        "hero": [
+          "examples/prep-laptop",
+          "60% 45%"
+        ],
+        "row": [
+          [
+            "examples/prep-portrait",
+            "70% 25%",
+            "Meet [your name]"
+          ],
+          [
+            "examples/prep-pillows",
+            "50% 40%",
+            "Room Ready, the series"
+          ],
+          [
+            "examples/prep-sofa",
+            "50% 45%",
+            "Ask a prep question"
+          ]
+        ]
+      },
+      "print": {
+        "photo": "examples/prep-pillows",
+        "at": "50% 38%",
+        "headline": "Is your home photo ready?",
+        "line": "Ask me for my room by room checklist."
+      },
+      "email": [
+        "Hi Alex,",
+        "Thank you for showing me the house. Here is your prep list, starting with the living room."
+      ]
+    },
+    {
+      "id": "team",
+      "label": "The team",
+      "series": "The Kitchen Table",
+      "name": "Your team",
+      "handle": "yourteam.homes",
+      "bio": "Three agents, one kitchen table",
+      "feed": [
+        {
+          "photo": "brand-team-portrait",
+          "at": "50% 50%",
+          "cover": "Meet [your team]",
+          "place": "Your town",
+          "caption": "Meet the team. Three agents, three phones and one shared calendar, so someone always picks up. Which of us have you met?",
+          "tags": "#meettheteam #realestateteam",
+          "comment": [
+            "your_past_client",
+            "All three. Lucky me."
+          ],
+          "ago": "Pinned"
+        },
+        {
+          "photo": "examples/team-laughing",
+          "at": "26% 50%",
+          "cover": "The Kitchen Table, episode 1",
+          "reel": true,
+          "place": "Our office",
+          "caption": "The Kitchen Table, episode 1: three agents, one question. This week: what do buyers regret most? We did not agree.",
+          "tags": "#thekitchentable #realestateteam",
+          "comment": [
+            "your_follower",
+            "More of this, please."
+          ],
+          "ago": "2 days ago"
+        },
+        {
+          "photo": "estate-twilight-aerial",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Just listed. Come for the sunset, stay for the kitchen. Open house on Sunday, and all three of us will be there.",
+          "tags": "#justlisted #openhouse",
+          "comment": [
+            "your_neighbor",
+            "See you Sunday!"
+          ],
+          "ago": "5 days ago"
+        },
+        {
+          "photo": "examples/team-coffee",
+          "at": "95% 40%",
+          "cover": "Coffee with an agent",
+          "place": "Your town",
+          "caption": "Coffee with an agent, part 1. Ask our newest question catcher anything about buying your first home.",
+          "tags": "#askanagent #firsttimebuyer",
+          "comment": [
+            "your_follower",
+            "How early should I start?"
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "modern-farmhouse-pool",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Under agreement. A great home, a patient family and a team that loves a good spreadsheet.",
+          "tags": "#underagreement #teamwork",
+          "comment": [
+            "your_past_client",
+            "Go team!"
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "examples/team-laptop",
+          "at": "78% 45%",
+          "cover": "The Kitchen Table, episode 2",
+          "reel": true,
+          "place": "Our office",
+          "caption": "The Kitchen Table, episode 2: how we price a home. What we look at first, and the number we ignore.",
+          "tags": "#thekitchentable #sellertips",
+          "comment": [
+            "your_follower",
+            "Which number?!"
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "examples/team-mug",
+          "at": "12% 50%",
+          "place": "Your town",
+          "caption": "Monday meeting. The blue mug is spoken for.",
+          "tags": "#behindthescenes #realestateteam",
+          "comment": [
+            "your_local_cafe",
+            "We respect the mug."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "examples/team-kitchen",
+          "at": "62% 45%",
+          "cover": "3 questions to ask us",
+          "place": "Your town",
+          "caption": "Three questions to ask before you hire any agent, including us: Who answers the phone? Who comes to the showings? What happens after we sign?",
+          "tags": "#sellertips #realestateteam",
+          "comment": [
+            "your_neighbor",
+            "Great questions."
+          ],
+          "ago": "3 weeks ago"
+        },
+        {
+          "photo": "dock-aerial",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Listing appointment with a boat parking spot. Some Tuesdays are better than others.",
+          "tags": "#waterfront #officeview",
+          "comment": [
+            "your_past_client",
+            "Hiring?"
+          ],
+          "ago": "3 weeks ago"
+        }
+      ],
+      "site": {
+        "headline": "Three agents. One team. Your next move.",
+        "hero": [
+          "brand-team-kitchen",
+          "50% 50%"
+        ],
+        "row": [
+          [
+            "examples/team-one",
+            "50% 25%",
+            "[Name one]"
+          ],
+          [
+            "brand-headshot",
+            "50% 25%",
+            "[Name two]"
+          ],
+          [
+            "examples/team-two",
+            "50% 20%",
+            "[Name three]"
+          ]
+        ]
+      },
+      "print": {
+        "photo": "brand-team-portrait",
+        "at": "50% 25%",
+        "headline": "One call, three agents.",
+        "line": "Meet the team that sells homes on your street."
+      },
+      "email": [
+        "Hi Taylor,",
+        "It was lovely having you at the table today. Here is everything the three of us promised to send."
+      ]
+    },
+    {
+      "id": "home",
+      "label": "The family home agent",
+      "series": "By the Fire",
+      "name": "Your name",
+      "handle": "yourname.athome",
+      "bio": "Family homes, straight answers and one very good dog",
+      "feed": [
+        {
+          "photo": "examples/home-dog",
+          "at": "50% 55%",
+          "cover": "Meet the office manager",
+          "place": "Your town",
+          "caption": "Meet the office manager. I handle the contracts, the dog handles the greetings. Together we help families find the right home in [your town].",
+          "tags": "#meettheteam #dogsofrealestate",
+          "comment": [
+            "your_neighbor",
+            "I’m here for the dog."
+          ],
+          "ago": "Pinned"
+        },
+        {
+          "photo": "colonial-twilight",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Just listed. The porch light is on. Come see it this weekend.",
+          "tags": "#justlisted #openhouse",
+          "comment": [
+            "your_past_client",
+            "So welcoming."
+          ],
+          "ago": "1 day ago"
+        },
+        {
+          "photo": "examples/home-fire",
+          "at": "75% 40%",
+          "cover": "By the Fire, episode 1",
+          "reel": true,
+          "place": "At home",
+          "caption": "By the Fire, episode 1: should you buy first or sell first? Two minutes, one fireplace and an honest answer.",
+          "tags": "#bythefire #sellertips",
+          "comment": [
+            "your_follower",
+            "I needed this today."
+          ],
+          "ago": "4 days ago"
+        },
+        {
+          "photo": "examples/home-kitchen",
+          "at": "50% 40%",
+          "cover": "Before you redo the kitchen",
+          "place": "Your town",
+          "caption": "Kitchens sell homes, but you may not need a new one. Start with hardware, lighting and a clear counter. Then call me.",
+          "tags": "#kitchentips #sellertips",
+          "comment": [
+            "your_follower",
+            "Counter is cleared!"
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "backyard-firepit-twilight",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "A yard with room for everybody. Even the ones with four legs.",
+          "tags": "#backyardgoals #familyhome",
+          "comment": [
+            "your_neighbor",
+            "Yes please."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "examples/home-laptop",
+          "at": "55% 40%",
+          "place": "Your town",
+          "caption": "Reading season. I go through every page of the disclosures so you know what you are buying. Yes, every page.",
+          "tags": "#buyertips #realestateagent",
+          "comment": [
+            "your_past_client",
+            "Can confirm. Every page."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "examples/home-hearth-dog",
+          "at": "55% 45%",
+          "cover": "By the Fire, episode 2",
+          "reel": true,
+          "place": "At home",
+          "caption": "By the Fire, episode 2: moving with pets. How to keep them calm on showing days, demonstrated by an expert.",
+          "tags": "#bythefire #movingwithpets",
+          "comment": [
+            "your_follower",
+            "What a professional."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "living-room-leather-sofa",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Which seat is yours? There is only one right answer, and the dog already took it.",
+          "tags": "#livingroominspo #dogsofrealestate",
+          "comment": [
+            "your_neighbor",
+            "Fair enough."
+          ],
+          "ago": "3 weeks ago"
+        },
+        {
+          "photo": "examples/home-phone",
+          "at": "60% 40%",
+          "place": "Your town",
+          "caption": "When your first home becomes too small, I hope I’m the first person you call. Again.",
+          "tags": "#movingup #realestateagent",
+          "comment": [
+            "your_past_client",
+            "You will be!"
+          ],
+          "ago": "3 weeks ago"
+        }
+      ],
+      "site": {
+        "headline": "Room for everyone, in the town you love",
+        "hero": [
+          "examples/home-dog",
+          "50% 45%"
+        ],
+        "row": [
+          [
+            "examples/home-kitchen",
+            "50% 35%",
+            "Meet [your name]"
+          ],
+          [
+            "examples/home-fire",
+            "80% 35%",
+            "By the Fire, the series"
+          ],
+          [
+            "examples/home-range",
+            "50% 20%",
+            "Tips for sellers"
+          ]
+        ]
+      },
+      "print": {
+        "photo": "examples/home-hearth-dog",
+        "at": "55% 32%",
+        "headline": "Outgrowing your home?",
+        "line": "Let’s find room for everyone, dog included."
+      },
+      "email": [
+        "Hi Casey,",
+        "It was a pleasure meeting you and the kids. Here are the three homes with the big backyards."
+      ]
+    },
+    {
+      "id": "block",
+      "label": "The local agent",
+      "series": "Around the Block",
+      "name": "Your name",
+      "handle": "yourname.local",
+      "bio": "I live here, work here and walk the dog here",
+      "feed": [
+        {
+          "photo": "examples/block-portrait",
+          "at": "50% 45%",
+          "cover": "Hi, I’m [your name]",
+          "place": "Your town",
+          "caption": "Hi, I’m [your name]. I live here, I work here and I walk the dog here. If it’s happening in [your neighborhood], I probably know about it.",
+          "tags": "#shoplocal #realestateagent",
+          "comment": [
+            "your_neighbor",
+            "Can confirm."
+          ],
+          "ago": "Pinned"
+        },
+        {
+          "photo": "examples/block-pumpkins",
+          "at": "50% 50%",
+          "cover": "Best front steps",
+          "place": "Your neighborhood",
+          "caption": "The best front steps in the neighborhood, judged by a very serious panel of two. Where should we look next?",
+          "tags": "#frontsteps #yourneighborhood",
+          "comment": [
+            "your_neighbor",
+            "Come see ours!"
+          ],
+          "ago": "2 days ago"
+        },
+        {
+          "photo": "colonial-twilight",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Just listed. Two blocks from the park and one from good coffee. I have tested both walks.",
+          "tags": "#justlisted #yourneighborhood",
+          "comment": [
+            "your_local_cafe",
+            "See you both soon."
+          ],
+          "ago": "4 days ago"
+        },
+        {
+          "photo": "examples/block-corner",
+          "at": "40% 65%",
+          "cover": "Around the Block, episode 1",
+          "reel": true,
+          "place": "Your neighborhood",
+          "caption": "Around the Block, episode 1: this corner. A short history, the best doors and the shop you have walked past a hundred times.",
+          "tags": "#aroundtheblock #localhistory",
+          "comment": [
+            "your_follower",
+            "I never knew that!"
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "coastline-aerial",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Ten minutes away and it still feels like a day trip. Saving this one for the summer.",
+          "tags": "#weekendplans #yourtown",
+          "comment": [
+            "your_neighbor",
+            "Take me back."
+          ],
+          "ago": "1 week ago"
+        },
+        {
+          "photo": "examples/block-square",
+          "at": "65% 75%",
+          "cover": "Around the Block, episode 2",
+          "reel": true,
+          "place": "Your neighborhood",
+          "caption": "Around the Block, episode 2: the morning loop. Our favorite route, the good trees and everyone who says hello.",
+          "tags": "#aroundtheblock #dogwalk",
+          "comment": [
+            "your_follower",
+            "The dog is the star."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "home-office",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Found one with a proper home office and a short walk to the train. Message me before it’s gone.",
+          "tags": "#comingsoon #yourneighborhood",
+          "comment": [
+            "your_past_client",
+            "Sending you a message."
+          ],
+          "ago": "2 weeks ago"
+        },
+        {
+          "photo": "examples/block-garden",
+          "at": "50% 45%",
+          "cover": "What sells on your street",
+          "place": "Your town",
+          "caption": "Selling this season? Ask me what the last few homes on your street had in common. The answer may surprise you.",
+          "tags": "#sellertips #yourneighborhood",
+          "comment": [
+            "your_neighbor",
+            "Now I’m curious."
+          ],
+          "ago": "3 weeks ago"
+        },
+        {
+          "photo": "pool-estate-aerial",
+          "at": "50% 50%",
+          "place": "Your town",
+          "caption": "Not every home here has a pool. This one does.",
+          "tags": "#poolseason #justlisted",
+          "comment": [
+            "your_past_client",
+            "Pool party?"
+          ],
+          "ago": "3 weeks ago"
+        }
+      ],
+      "site": {
+        "headline": "Your neighbor in [your neighborhood] real estate",
+        "hero": [
+          "examples/block-garden",
+          "50% 50%"
+        ],
+        "row": [
+          [
+            "examples/block-portrait",
+            "50% 45%",
+            "Meet [your name]"
+          ],
+          [
+            "examples/block-corner",
+            "38% 65%",
+            "Around the Block"
+          ],
+          [
+            "examples/block-pumpkins",
+            "50% 50%",
+            "Local favorites"
+          ]
+        ]
+      },
+      "print": {
+        "photo": "examples/block-pumpkins",
+        "at": "50% 48%",
+        "headline": "Hello from around the block.",
+        "line": "Curious what homes on your street are selling for?"
+      },
+      "email": [
+        "Hi Morgan,",
+        "So nice to run into you on the corner. Here is the listing I mentioned, two doors from the park."
+      ]
+    }
+  ]
+}
