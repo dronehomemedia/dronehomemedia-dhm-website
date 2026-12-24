@@ -1635,7 +1635,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .reel-stage__nav button { flex: none; display: flex; align-items: center; justify-content: center; width: 48px; height: 48px; padding: 0; border: 1px solid var(--silver); border-radius: var(--r-control); background: var(--white); color: var(--ink); cursor: pointer; box-shadow: var(--shadow-button); }
 .reel-stage__nav button:hover { border-color: var(--ink); }
 .reel-stage__nav svg { width: 24px; height: 24px; }
-@media (min-width: 640px) { .reel-stage { --card: 320px; --shift: 72%; } .reel-stage__cards { margin: 0; } .reel-card__pick i { display: block; } }
+@media (min-width: 640px) { .reel-stage { --card: 300px; --shift: 62%; } .reel-stage__cards { margin: 0; } .reel-card__pick i { display: block; } }
 @media (min-width: 1024px) { .reel-stage { --card: 360px; --shift: 96%; } }
 .series__uses { list-style: none; margin: var(--s-48) 0 0; padding: 0; display: grid; gap: var(--s-24); }
 .series__uses li { padding-top: var(--s-16); border-top: 1px solid var(--ink); }
