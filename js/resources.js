@@ -168,41 +168,24 @@
     draw();
   });
 
-  /* ---------- Pick an example agent: all the mockups change together ---------- */
-  $$("[data-who]").forEach(function (box) {
-    var faces = $$("[data-pick]", box), cards = $$("[data-example]");
-    var pick = function (b, moved) {
-      faces.forEach(function (x) { x.setAttribute("aria-pressed", String(x === b)); });
-      cards.forEach(function (c) {
-        c.hidden = c.getAttribute("data-example") !== b.getAttribute("data-pick");
-        c.classList.toggle("is-entering", !c.hidden && moved);
-      });
-      $(".who__name", box).textContent = b.getAttribute("data-name");
-    };
-    box.hidden = false;
-    pick(faces[0], false);
-    faces.forEach(function (b) { b.addEventListener("click", function () { pick(b, true); track("example_agent", { agent: b.getAttribute("data-pick") }); }); });
-  });
-
-  /* ---------- Example Instagram profile: a post opens in a window ---------- */
-  $$("[data-feed]").forEach(function (box) {
-    var d = $("dialog", box), posts = $$("[data-post-view]", d), at = 0, opener;
+  /* ---------- Ways to use a photo: each photo opens an explanation ---------- */
+  $$("[data-spots]").forEach(function (box) {
+    var d = $("dialog", box), posts = $$("[data-spot-view]", d), at = 0, opener;
     var show = function (i) {
       at = (i + posts.length) % posts.length;
       posts.forEach(function (p, j) { p.hidden = j !== at; });
       posts[at].scrollTop = 0;
     };
-    $$("[data-post]", box).forEach(function (t, i) {
+    $$("[data-spot]", box).forEach(function (t, i) {
       t.addEventListener("click", function () {
         opener = t; show(i); d.showModal();
         document.documentElement.style.overflow = "hidden";
-        track("example_post", { post: i + 1 });
+        track("photo_use", { use: t.textContent.trim() });
       });
     });
     d.addEventListener("click", function (e) {
-      var step = e.target.closest("[data-step]"), like = e.target.closest("[data-like]");
+      var step = e.target.closest("[data-step]");
       if (step) show(at + Number(step.getAttribute("data-step")));
-      else if (like) like.setAttribute("aria-pressed", String(like.getAttribute("aria-pressed") !== "true"));
       else if (e.target === d || e.target.closest("[data-close]")) d.close();
     });
     d.addEventListener("keydown", function (e) {
