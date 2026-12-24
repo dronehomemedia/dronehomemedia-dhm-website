@@ -761,22 +761,14 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 .region-toggle input:focus-visible + label { outline: 2px solid var(--ink); outline-offset: 3px; }
 
 .packages {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: 85%;           /* next card edge stays visible on mobile */
+  display: grid;                    /* stacked under 1024px, so no card is ever off screen (v1.27) */
   gap: var(--gap);
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  padding-top: var(--s-32);         /* room for the selected card's lift and focus ring */
-  padding-bottom: var(--s-64);      /* room for its glow inside the scroll box */
-  margin: 0 calc(-1 * var(--s-24));
-  padding-left: var(--s-24);
-  padding-right: var(--s-24);
+  max-width: 560px;
+  margin: 0 auto; padding: 0;
   list-style: none;
 }
 .package {
   position: relative;
-  scroll-snap-align: start;
   display: flex; flex-direction: column;
   background: var(--white);
   border: 1px solid var(--silver);
@@ -844,11 +836,13 @@ input:focus-visible, select:focus-visible, textarea:focus-visible {
 
 @media (min-width: 1024px) {
   .packages {
-    grid-auto-flow: row;
     grid-template-columns: repeat(3, 1fr);
-    overflow: visible;
-    margin: 0; padding: 0;
+    max-width: none;
   }
+}
+/* Stacked cards stay in line: the selected one keeps its keyline, bar and glow */
+@media (max-width: 1023px) {
+  .package.is-selected, .packages:has(.is-selected) .package:not(.is-selected) { transform: none; }
 }
 
 .addons {
@@ -983,13 +977,12 @@ blockquote { hanging-punctuation: first last; }
 
 /* ---------- 4B Comparison table ---------- */
 .compare {
-  position: relative; /* keeps visually-hidden labels inside the scroll box */
-  overflow-x: auto;
+  position: relative;
   border: 1px solid var(--silver);
   border-radius: var(--r-card);
   background: var(--white);
 }
-.compare table { width: 100%; min-width: 640px; border-collapse: collapse; font-size: var(--fs-ui); line-height: 1.4; }
+.compare table { width: 100%; border-collapse: collapse; font-size: var(--fs-ui); line-height: 1.4; }
 .compare th, .compare td { padding: var(--s-16); text-align: left; vertical-align: top; border-bottom: 1px solid var(--silver); }
 .compare tbody tr:last-child th, .compare tbody tr:last-child td { border-bottom: 0; }
 .compare thead th { background: var(--mist); color: var(--ink); font-weight: 600; }
@@ -1077,12 +1070,26 @@ blockquote { hanging-punctuation: first last; }
   .steps li { border-top: 0; }
 }
 
-/* Recognition over recall: the row label stays in view while the comparison table scrolls */
-.compare tbody th { position: sticky; left: 0; z-index: 1; background: var(--white); }
-.compare thead th:first-child { position: sticky; left: 0; z-index: 2; }
-@media (max-width: 639px) {
-  .compare tbody th, .compare thead th:first-child { width: 128px; min-width: 128px; padding-right: var(--s-8); box-shadow: 1px 0 0 var(--silver); }
+/* Under 1024px every column fits the screen (v1.27): the feature name sits on its own line above its values.
+   Recognition over recall: the plan names stay in view under the header while the table scrolls down */
+.compare__short { display: none; }
+@media (max-width: 1023px) {
+  .compare table, .compare tbody { display: block; font-size: var(--fs-small); }
+  .compare thead { display: block; position: sticky; top: var(--header-h); z-index: 2; background: var(--mist); border-bottom: 1px solid var(--silver); }
+  .guide-section .compare thead { top: calc(var(--header-h) + 48px); }
+  .compare tr { display: flex; flex-wrap: wrap; }
+  .compare thead th, .compare td { flex: 1 1 0; min-width: 0; }
+  .compare tbody tr { border-bottom: 1px solid var(--silver); }
+  .compare tbody tr:last-child { border-bottom: 0; }
+  .compare thead th:first-child { display: none; }
+  .compare th, .compare td, .compare tbody th { width: auto; border: 0; padding: var(--s-12) var(--s-8); }
+  .compare tbody th { flex: 0 0 100%; padding-bottom: 0; font-weight: 600; color: var(--ink); }
+  .compare__check { flex-wrap: wrap; gap: var(--s-4) var(--s-8); }
+  .compare--wide .compare__short { display: inline; }
+  .compare--wide .compare__long { display: none; }
 }
+@media (min-width: 640px) and (max-width: 1023px) { .guide-section .compare thead { top: calc(var(--header-h) + 56px); } }
+@media (max-width: 639px) { .compare--wide thead, .compare--wide td { font-size: var(--fs-eyebrow); } .compare--wide thead th, .compare--wide td { padding-left: var(--s-4); padding-right: 0; } .compare--wide tbody th { padding-left: var(--s-4); } }
 
 /* Rule 7: codes and IDs (requires a font with the zero feature; Poppins subset has none, so this is a no-op until one does) */
 .code, code, kbd { font-variant-numeric: slashed-zero; }
@@ -1133,23 +1140,16 @@ blockquote { hanging-punctuation: first last; }
 
 /* ---------- Portfolio (v1.12): filter chips, masonry grid, full-screen viewer ---------- */
 .folio-section .section__intro { margin-bottom: var(--s-32); }
-/* One row that never changes height (no reflow when the font loads):
-   swipes sideways under 1024px, centered on one line above it. */
+/* Wraps onto more lines on small screens, so every choice is visible (v1.27) */
 .chips {
   list-style: none;
-  margin: 0 calc(-1 * var(--s-24)) var(--s-8); padding: var(--s-4) var(--s-24) var(--s-16);
-  display: flex; flex-wrap: nowrap; justify-content: flex-start; gap: var(--s-8);
-  overflow-x: auto; scrollbar-width: none;
+  margin: 0 0 var(--s-8); padding: var(--s-4) 0 var(--s-16);
+  display: flex; flex-wrap: wrap; justify-content: center; gap: var(--s-8);
 }
-.chips::-webkit-scrollbar { display: none; }
 .chips li { flex: none; }
-@media (min-width: 1024px) {
-  .chips { margin: 0 0 var(--s-8); padding: var(--s-4) 0 var(--s-16); justify-content: center; overflow: visible; }
-  .chip { padding: 0 var(--s-16); }
-}
 .chip {
   display: inline-flex; align-items: center;
-  min-height: var(--tap); padding: 0 var(--s-24);
+  min-height: var(--tap); padding: 0 var(--s-16);
   border: 1px solid var(--ink); border-radius: var(--r-control);
   background-color: var(--white); color: var(--ink);
   font: 600 var(--fs-ui)/1 var(--font-sans); white-space: nowrap; cursor: pointer;
@@ -1245,16 +1245,15 @@ blockquote { hanging-punctuation: first last; }
 
 /* Section menu: plain text headings, not buttons. Stays under the header; the section on screen has a gold underline */
 .guide-nav { position: sticky; top: var(--header-h); z-index: 30; background: var(--white); border-bottom: 1px solid var(--silver); }
-.guide-nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-24); overflow-x: auto; scrollbar-width: none; }
-.guide-nav__list:has(li:nth-child(4)) { justify-content: space-between; gap: var(--s-12); }   /* four labels share a phone's width */
-@media (max-width: 639px) { .guide-nav__list:has(li:nth-child(5)) { justify-content: flex-start; margin-right: calc(-1 * var(--s-24)); padding-right: var(--s-24); } }   /* five labels run to the screen edge, so the last one shows there is more */
-.guide-nav__list::-webkit-scrollbar { display: none; }
+.guide-nav__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-24); }   /* on a very small phone the labels wrap */
+.guide-nav__list:has(li:nth-child(4)) { justify-content: space-between; gap: 0 var(--s-12); }   /* four labels share a phone's width */
+@media (max-width: 639px) { .guide-nav__list:has(li:nth-child(5)) { gap: 0 var(--s-8); } .guide-nav__list:has(li:nth-child(5)) a { font-size: var(--fs-eyebrow); } }   /* five labels fit in smaller type */
 .guide-nav__list li { flex: none; }
 .guide-nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 2px solid transparent; font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .guide-nav a:hover { color: var(--ink); }
 .guide-nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--gold); }
 .guide-nav a:focus-visible { outline-offset: -2px; }
-@media (min-width: 640px) { .guide-nav__list, .guide-nav__list:has(li:nth-child(4)) { justify-content: flex-start; gap: var(--s-32); } .guide-nav a { font-size: var(--fs-ui); min-height: 56px; } }
+@media (min-width: 640px) { .guide-nav__list, .guide-nav__list:has(li:nth-child(4)) { justify-content: flex-start; gap: 0 var(--s-32); } .guide-nav a { font-size: var(--fs-ui); min-height: 56px; } }
 .guide-section { scroll-margin-top: 48px; }   /* the jump-link bar; the header is already in scroll-padding */
 .guide-section { padding: var(--section-pad) 0; }
 /* The section header: heading, optional line, then the same gap everywhere. Don't override it per page */
@@ -1262,8 +1261,8 @@ blockquote { hanging-punctuation: first last; }
 .section-head h2 { margin: 0; }
 .section-head p { margin: var(--s-12) 0 0; }
 .guide-note { margin: var(--s-24) 0 0; }
-.guide-section .packages { margin-bottom: 0; scroll-padding-left: var(--s-24); }
-@media (min-width: 1024px) { .guide-section .packages { padding-top: var(--s-16); }   /* room for the lifted card */ .packages--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .guide-section .packages { padding-top: var(--s-16); }   /* room for the lifted card */ .packages.packages--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .packages--4 { grid-template-columns: 1fr 1fr; max-width: none; } }
 .plain-list { list-style: none; padding: 0; margin: 0; }
 
 /* Finder */
@@ -1309,8 +1308,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 /* Prices */
 .guide-price { font-size: var(--fs-price); font-weight: 600; line-height: 1.15; color: var(--ink); }
 .guide-price span { font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
-.compare--wide table { min-width: 960px; }
-@media (min-width: 640px) { .compare--wide tbody th { width: 26%; } }
+@media (min-width: 1024px) { .compare--wide tbody th { width: 26%; } }
 .package .package__cta { margin-top: auto; }
 .price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--silver); }
 .price-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); padding: var(--s-16) 0; border-bottom: 1px solid var(--silver); }
@@ -1325,7 +1323,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 @media (min-width: 1024px) { .steps--4 { grid-template-columns: repeat(4, 1fr); } }
 
 /* Video styles: a gallery by goal; each tile opens a sheet with the video, price and details */
-@media (min-width: 1024px) { .chips.goals { justify-content: flex-start; } }
+.chips.goals { justify-content: flex-start; }
 .reels { list-style: none; margin: var(--s-16) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-32) var(--s-16); }
 .reel { min-width: 0; }
 .reel.is-entering { animation: folio-in 450ms var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
@@ -1493,18 +1491,25 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .video-beside__video { aspect-ratio: 9 / 16; width: 100%; max-width: 320px; margin: 0 auto; }
 @media (min-width: 1024px) { .video-beside { grid-template-columns: 320px 1fr; gap: var(--s-64); } }
 
-/* Photo carousel: every photo keeps its own shape at one height */
-.carousel__track { list-style: none; margin: 0 calc(-1 * var(--s-24)); padding: 0 var(--s-24); display: flex; gap: var(--s-12); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--s-24); scrollbar-width: none; position: relative; }
+/* Photo carousel. Under 1024px: one whole photo at a time. Above: a row of photos at one height, each in its own shape */
+.carousel__track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-12); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
 .carousel__track::-webkit-scrollbar { display: none; }
-.carousel__track li { flex: none; scroll-snap-align: start; }
-.carousel__track .media, .carousel__track picture { height: 220px; width: auto; }
-.carousel__track img { height: 100%; width: auto; max-width: none; display: block; }
-.carousel__nav { display: flex; gap: var(--s-12); margin-top: var(--s-24); }
+.carousel__track li { flex: none; width: 100%; scroll-snap-align: start; }
+.carousel__track .media { aspect-ratio: 3 / 2; background: var(--mist); }
+.carousel__track picture { display: block; width: 100%; height: 100%; }
+.carousel__track .media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.carousel__nav { display: flex; align-items: center; gap: var(--s-12); margin-top: var(--s-24); }
 .carousel__nav button { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--ink); border-radius: var(--r-control); background: var(--white); color: var(--ink); box-shadow: var(--shadow-button); cursor: pointer; }
 .carousel__nav button:disabled { border-color: var(--silver); color: var(--silver); box-shadow: none; cursor: default; }
 .carousel__nav svg { width: 24px; height: 24px; }
-@media (min-width: 640px) { .carousel__track .media, .carousel__track picture { height: 400px; } .carousel__track { gap: var(--gap); } }
-@media (min-width: 1024px) { .carousel__track { margin: 0; padding: 0; scroll-padding-left: 0; } }
+.carousel__count { font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .carousel__track { gap: var(--gap); scroll-snap-type: x proximity; }
+  .carousel__track li { width: auto; }
+  .carousel__track .media, .carousel__track picture { height: 400px; width: auto; aspect-ratio: auto; }
+  .carousel__track .media img { width: auto; max-width: none; }
+  .carousel__count { display: none; }
+}
 
 /* Tabs and the mockups inside them (Winter offers) */
 .tab + .tab { margin-top: var(--s-48); }

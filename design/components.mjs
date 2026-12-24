@@ -184,16 +184,18 @@ ${close(guideLinks(g))}
 
 export const cell = (v, attrs = "") => v === null ? `<td${attrs}><span aria-hidden="true">—</span><span class="visually-hidden">Not included</span></td>`
   : v === true ? `<td${attrs}><span class="compare__check">${CHECK}<span class="visually-hidden">Included</span></span></td>` : `<td${attrs}>${esc(v)}</td>`;
+/* Table roles, because the phone layout uses CSS flex and some screen readers then lose the table */
+export const tableRoles = (html) => html.replace("<table>", '<table role="table">').replace(/<(thead|tbody)>/g, '<$1 role="rowgroup">').replace(/<tr>/g, '<tr role="row">').replace(/<th scope="col"/g, '<th role="columnheader" scope="col"').replace(/<th scope="row"/g, '<th role="rowheader" scope="row"').replace(/<td/g, '<td role="cell"');
 export function compare(id, cols, rows, selected, first = "What you get") {
   const a = (i) => ` data-pkg="${cols[i].id}"${cols[i].id === selected ? ' class="is-selected"' : ""}`;
-  return `      <div class="compare${cols.length > 3 ? " compare--wide" : ""}" tabindex="0" role="region" aria-labelledby="${id}-title">
+  return tableRoles(`      <div class="compare${cols.length > 3 ? " compare--wide" : ""}" role="region" aria-labelledby="${id}-title">
         <table>
-          <thead><tr><th scope="col">${first}</th>${cols.map((c, i) => `<th scope="col"${a(i)}>${esc(c.name)}</th>`).join("")}</tr></thead>
+          <thead><tr><th scope="col">${first}</th>${cols.map((c, i) => `<th scope="col"${a(i)}>${c.short && cols.length > 3 ? `<span class="compare__long">${esc(c.name)}</span><span class="compare__short">${esc(c.short)}</span>` : esc(c.name)}</th>`).join("")}</tr></thead>
           <tbody>
 ${rows.map(([h, ...v]) => `            <tr><th scope="row">${esc(h)}</th>${v.map((x, i) => cell(x, a(i))).join("")}</tr>`).join("\n")}
           </tbody>
         </table>
-      </div>`;
+      </div>`);
 }
 /* DHM's number inside a sentence becomes a link that calls */
 const withPhone = (t) => esc(t).replace("617-410-6689", '<a data-phone href="tel:+16174106689"><strong>617-410-6689</strong></a>');

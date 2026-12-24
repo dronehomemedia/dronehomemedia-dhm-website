@@ -14,6 +14,7 @@
  * Copy inside the rendered blocks follows docs/copy/home-and-packages.md.
  * Run: node scripts/build.mjs   (safe to run repeatedly)
  */
+import { tableRoles } from "../design/components.mjs";
 import { readFileSync, writeFileSync, readdirSync, statSync } from "node:fs";
 import { join, dirname, relative } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -111,7 +112,7 @@ function renderCompare() {
   const rows = data.comparison.map((r) =>
     `      <tr><th scope="row">${esc(r.feature)}</th>${r.values.map(cell).join("")}</tr>`
   ).join("\n");
-  return `<div class="compare" tabindex="0" role="region" aria-labelledby="compare-title">
+  return tableRoles(`<div class="compare" role="region" aria-labelledby="compare-title">
   <table>
     <thead><tr><th scope="col">Feature</th>${head}</tr></thead>
     <tbody>
@@ -121,7 +122,7 @@ ${rows}
 </div>
 <div class="button-row compare__buttons">
   ${data.packages.map((p) => bookButton(p)).join("\n  ")}
-</div>`;
+</div>`);
 }
 
 function renderAddons() {

@@ -20,16 +20,15 @@
 
 /* Section menu: plain text headings, not buttons. Stays under the header; the section on screen has a gold underline */
 .guide-nav { position: sticky; top: var(--header-h); z-index: 30; background: var(--white); border-bottom: 1px solid var(--silver); }
-.guide-nav__list { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-24); overflow-x: auto; scrollbar-width: none; }
-.guide-nav__list:has(li:nth-child(4)) { justify-content: space-between; gap: var(--s-12); }   /* four labels share a phone's width */
-@media (max-width: 639px) { .guide-nav__list:has(li:nth-child(5)) { justify-content: flex-start; margin-right: calc(-1 * var(--s-24)); padding-right: var(--s-24); } }   /* five labels run to the screen edge, so the last one shows there is more */
-.guide-nav__list::-webkit-scrollbar { display: none; }
+.guide-nav__list { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0 var(--s-24); }   /* on a very small phone the labels wrap */
+.guide-nav__list:has(li:nth-child(4)) { justify-content: space-between; gap: 0 var(--s-12); }   /* four labels share a phone's width */
+@media (max-width: 639px) { .guide-nav__list:has(li:nth-child(5)) { gap: 0 var(--s-8); } .guide-nav__list:has(li:nth-child(5)) a { font-size: var(--fs-eyebrow); } }   /* five labels fit in smaller type */
 .guide-nav__list li { flex: none; }
 .guide-nav a { display: flex; align-items: center; min-height: 48px; border-bottom: 2px solid transparent; font-size: var(--fs-small); font-weight: 600; line-height: 1.4; color: var(--muted); text-decoration: none; white-space: nowrap; transition: color var(--dur) var(--ease), border-color var(--dur) var(--ease); }
 .guide-nav a:hover { color: var(--ink); }
 .guide-nav a[aria-current="true"] { color: var(--ink); border-bottom-color: var(--gold); }
 .guide-nav a:focus-visible { outline-offset: -2px; }
-@media (min-width: 640px) { .guide-nav__list, .guide-nav__list:has(li:nth-child(4)) { justify-content: flex-start; gap: var(--s-32); } .guide-nav a { font-size: var(--fs-ui); min-height: 56px; } }
+@media (min-width: 640px) { .guide-nav__list, .guide-nav__list:has(li:nth-child(4)) { justify-content: flex-start; gap: 0 var(--s-32); } .guide-nav a { font-size: var(--fs-ui); min-height: 56px; } }
 .guide-section { scroll-margin-top: 48px; }   /* the jump-link bar; the header is already in scroll-padding */
 .guide-section { padding: var(--section-pad) 0; }
 /* The section header: heading, optional line, then the same gap everywhere. Don't override it per page */
@@ -37,8 +36,8 @@
 .section-head h2 { margin: 0; }
 .section-head p { margin: var(--s-12) 0 0; }
 .guide-note { margin: var(--s-24) 0 0; }
-.guide-section .packages { margin-bottom: 0; scroll-padding-left: var(--s-24); }
-@media (min-width: 1024px) { .guide-section .packages { padding-top: var(--s-16); }   /* room for the lifted card */ .packages--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 1024px) { .guide-section .packages { padding-top: var(--s-16); }   /* room for the lifted card */ .packages.packages--4 { grid-template-columns: repeat(4, 1fr); } }
+@media (min-width: 640px) { .packages--4 { grid-template-columns: 1fr 1fr; max-width: none; } }
 .plain-list { list-style: none; padding: 0; margin: 0; }
 
 /* Finder */
@@ -84,8 +83,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 /* Prices */
 .guide-price { font-size: var(--fs-price); font-weight: 600; line-height: 1.15; color: var(--ink); }
 .guide-price span { font-size: var(--fs-small); font-weight: 400; color: var(--muted); }
-.compare--wide table { min-width: 960px; }
-@media (min-width: 640px) { .compare--wide tbody th { width: 26%; } }
+@media (min-width: 1024px) { .compare--wide tbody th { width: 26%; } }
 .package .package__cta { margin-top: auto; }
 .price-list { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--silver); }
 .price-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--s-16); padding: var(--s-16) 0; border-bottom: 1px solid var(--silver); }
@@ -100,7 +98,7 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 @media (min-width: 1024px) { .steps--4 { grid-template-columns: repeat(4, 1fr); } }
 
 /* Video styles: a gallery by goal; each tile opens a sheet with the video, price and details */
-@media (min-width: 1024px) { .chips.goals { justify-content: flex-start; } }
+.chips.goals { justify-content: flex-start; }
 .reels { list-style: none; margin: var(--s-16) 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: var(--s-32) var(--s-16); }
 .reel { min-width: 0; }
 .reel.is-entering { animation: folio-in 450ms var(--ease) both; animation-delay: calc(var(--i, 0) * 40ms); }
@@ -268,18 +266,25 @@ input[type="search"]::placeholder { color: var(--muted); opacity: 1; }
 .video-beside__video { aspect-ratio: 9 / 16; width: 100%; max-width: 320px; margin: 0 auto; }
 @media (min-width: 1024px) { .video-beside { grid-template-columns: 320px 1fr; gap: var(--s-64); } }
 
-/* Photo carousel: every photo keeps its own shape at one height */
-.carousel__track { list-style: none; margin: 0 calc(-1 * var(--s-24)); padding: 0 var(--s-24); display: flex; gap: var(--s-12); overflow-x: auto; scroll-snap-type: x proximity; scroll-padding-left: var(--s-24); scrollbar-width: none; position: relative; }
+/* Photo carousel. Under 1024px: one whole photo at a time. Above: a row of photos at one height, each in its own shape */
+.carousel__track { list-style: none; margin: 0; padding: 0; display: flex; gap: var(--s-12); overflow-x: auto; overscroll-behavior-x: contain; scroll-snap-type: x mandatory; scrollbar-width: none; position: relative; }
 .carousel__track::-webkit-scrollbar { display: none; }
-.carousel__track li { flex: none; scroll-snap-align: start; }
-.carousel__track .media, .carousel__track picture { height: 220px; width: auto; }
-.carousel__track img { height: 100%; width: auto; max-width: none; display: block; }
-.carousel__nav { display: flex; gap: var(--s-12); margin-top: var(--s-24); }
+.carousel__track li { flex: none; width: 100%; scroll-snap-align: start; }
+.carousel__track .media { aspect-ratio: 3 / 2; background: var(--mist); }
+.carousel__track picture { display: block; width: 100%; height: 100%; }
+.carousel__track .media img { width: 100%; height: 100%; object-fit: contain; display: block; }
+.carousel__nav { display: flex; align-items: center; gap: var(--s-12); margin-top: var(--s-24); }
 .carousel__nav button { width: 48px; height: 48px; display: flex; align-items: center; justify-content: center; padding: 0; border: 1px solid var(--ink); border-radius: var(--r-control); background: var(--white); color: var(--ink); box-shadow: var(--shadow-button); cursor: pointer; }
 .carousel__nav button:disabled { border-color: var(--silver); color: var(--silver); box-shadow: none; cursor: default; }
 .carousel__nav svg { width: 24px; height: 24px; }
-@media (min-width: 640px) { .carousel__track .media, .carousel__track picture { height: 400px; } .carousel__track { gap: var(--gap); } }
-@media (min-width: 1024px) { .carousel__track { margin: 0; padding: 0; scroll-padding-left: 0; } }
+.carousel__count { font-size: var(--fs-small); color: var(--muted); font-variant-numeric: tabular-nums; }
+@media (min-width: 1024px) {
+  .carousel__track { gap: var(--gap); scroll-snap-type: x proximity; }
+  .carousel__track li { width: auto; }
+  .carousel__track .media, .carousel__track picture { height: 400px; width: auto; aspect-ratio: auto; }
+  .carousel__track .media img { width: auto; max-width: none; }
+  .carousel__count { display: none; }
+}
 
 /* Tabs and the mockups inside them (Winter offers) */
 .tab + .tab { margin-top: var(--s-48); }

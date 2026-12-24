@@ -110,10 +110,6 @@
   var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   document.querySelectorAll("[data-package-picker]").forEach(function (list) {
     var scope = list.closest("main") || document;
-    function cardLeft(card) {
-      return list.scrollLeft + card.getBoundingClientRect().left - list.getBoundingClientRect().left
-        - parseFloat(getComputedStyle(list).paddingLeft);
-    }
     function select(id, fromUser) {
       list.querySelectorAll(".package").forEach(function (card) {
         card.classList.toggle("is-selected", card.getAttribute("data-pkg") === id);
@@ -135,11 +131,6 @@
         picked.addEventListener("animationend", function () { picked.classList.remove("is-picked"); }, { once: true });
       }
       if (fromUser && typeof window.gtag === "function") window.gtag("event", "package_select", { package: id });
-      var card = list.querySelector('.package[data-pkg="' + id + '"]');
-      if (fromUser && card && list.scrollWidth > list.clientWidth) {
-        /* swipe-card layout: bring the picked card fully into view */
-        list.scrollTo({ left: cardLeft(card), behavior: reduceMotion ? "auto" : "smooth" });
-      }
     }
     list.addEventListener("change", function (e) {
       if (e.target.classList.contains("package__select")) select(e.target.value, true);
@@ -152,11 +143,6 @@
       radio.checked = true;
       radio.dispatchEvent(new Event("change", { bubbles: true }));
     });
-    /* On phones, start the swipe cards on the pre-selected package */
-    var start = list.querySelector(".package.is-selected");
-    if (start && list.scrollWidth > list.clientWidth) {
-      list.scrollLeft = cardLeft(start);
-    }
   });
 
   /* ---------- Portfolio (v1.12) ----------

@@ -57,7 +57,7 @@
   /* ---------- Section menu: mark the section on screen ---------- */
   var nav = $("[data-guide-nav]");
   if (nav && "IntersectionObserver" in window) {
-    var links = $$('a[href^="#"]', nav), list = $(".guide-nav__list", nav), active = -1;
+    var links = $$('a[href^="#"]', nav), active = -1;
     var parts = links.map(function (a) { return $(a.getAttribute("href")); });
     var mark = function () {
       var i = -1;
@@ -65,7 +65,6 @@
       if (i === active) return;
       active = i;
       links.forEach(function (a, j) { if (j === i) a.setAttribute("aria-current", "true"); else a.removeAttribute("aria-current"); });
-      if (list.scrollWidth > list.clientWidth) list.scrollTo({ left: i > 0 ? links[i].offsetLeft - 24 : 0 });
     };
     var obs = new IntersectionObserver(mark, { rootMargin: "0px 0px -60% 0px" });
     $$(".guide-section").forEach(function (p) { obs.observe(p); });
@@ -92,13 +91,14 @@
     var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     var arrow = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="' + d + '"/></svg>'; };
     nav.className = "carousel__nav";
-    nav.innerHTML = '<button type="button" aria-label="Previous photos">' + arrow("M15 5l-7 7 7 7") + '</button><button type="button" aria-label="Next photos">' + arrow("M9 5l7 7-7 7") + "</button>";
+    nav.innerHTML = '<button type="button" aria-label="Previous photos">' + arrow("M15 5l-7 7 7 7") + '</button><button type="button" aria-label="Next photos">' + arrow("M9 5l7 7-7 7") + '</button><span class="carousel__count"></span>';
     box.appendChild(nav);
     var b = $$("button", nav), max = function () { return row.scrollWidth - row.clientWidth; };
     var left = function (i) { return Math.min(all[i].offsetLeft - all[0].offsetLeft, max()); };
     var sync = function () {
       at = 0; all.forEach(function (x, i) { if (left(i) <= row.scrollLeft + 8) at = i; });
       b[0].disabled = row.scrollLeft < 8; b[1].disabled = row.scrollLeft > max() - 8;
+      $(".carousel__count", nav).textContent = (at + 1) + " / " + all.length;
     };
     var go = function (n) {
       var i = Math.max(0, Math.min(all.length - 1, at + n));

@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.26 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.27 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -294,7 +294,7 @@ Every page is built only from these patterns. Variety comes from choosing betwee
 - **Service pages**: Hero A · Proof A · Split A (what's included) · Work B · Split C (where it applies) · Packages A · FAQ · Close A · Footer
 - **Portfolio** (`/portfolio`, v1.12): centered H1 on White · filter chips · masonry grid · full-screen viewer · Close A · Footer.
   - **Data:** everything is rendered by the build from `data/portfolio.json`: photos, alt text, tags, captions and order. Home's Recent work uses the items marked `featured` 1–3, with 1 as the large image. Package card photos (`photo` in `packages.json`) and one-off page photos (`<!-- @photo id classes -->`) come from the same file. Adding a photo is a data edit plus four image files (see `assets/photos/README.md`).
-  - **Filter chips:** All, Interiors, Exteriors, Drone, Twilight, Waterfront, Virtual staging, Brand. A chip only appears once a photo has that tag. Chips are pill toggles with `aria-pressed`; the active chip is filled Ink with the top light. They sit in one row that never wraps: it swipes sideways under 1024px and is centered above.
+  - **Filter chips:** All, Interiors, Exteriors, Drone, Twilight, Waterfront, Virtual staging, Brand. A chip only appears once a photo has that tag. Chips are pill toggles with `aria-pressed`; the active chip is filled Ink with the top light. They wrap onto more lines on small screens, so every choice is visible (v1.27).
   - **Filtering:** the grid updates in place. The matching photos fade up 16px with a 40ms stagger, and the count updates ("[n] photos", announced politely). Each filter use sends the GA4 event `portfolio_filter`.
   - **Grid:** a CSS-columns masonry with 1, 2 or 3 columns, so photos keep their natural aspect ratio. The caption sits below each photo in small Muted text ("Category · Town"). On hover the image zooms to 103% inside its 4px-radius frame.
   - **Viewer:** a native `<dialog>` on White with the photo framed by `--shadow-card-lift`, the caption and "n / total" below, round 48px White buttons (close, previous, next), arrow keys, swipe, and Escape. It only steps through the currently filtered photos. The URL becomes `/portfolio#id`, so any photo can be linked; Home's Recent work tiles link this way. Focus returns to the tile on close. Without JS, tiles are plain links to the large image.
@@ -318,11 +318,11 @@ Reference pages for agents. They inform first and sell second, so the answer com
 - **Working with DHM (v1.23):** a welcome letter for first-time clients, sent the day after their booking is confirmed. Never write as if they are still waiting for confirmation. Order: hero · welcome letter with team photo, four stats, client logos, press and quotes · next steps · shoot day · delivery · why DHM · promise and fees · Other guides · Close. It differs from the other guides on this page only (owner request):
   - No link back to Resources. The hero has one gold button, "Open the home prep guide". The gold button is the exception to "always the booking action": this client has just booked.
   - The phone bar is "Open prep guide" (gold) and "Call" (`partials/prep-bar.html`), under the usual one-gold-button rule.
-  - Five section menu labels, in the owner's words, so they need not match the headings. On small phones the row swipes and runs to the screen edge, so the last label shows there is more.
+  - Five section menu labels, in the owner's words, so they need not match the headings. On phones they use the 12px size so all five fit.
   - The hero picture is a 16:9 box that takes a video without moving anything: set `hero.video` in `guides/working-with-dhm/content.json`.
   - The team photo, quotes and the edit-request line show a `[TODO]` in the project until they are supplied, and are left out of the published copy.
 - **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y", and the end date) · Lifestyle photos (carousel) · Put them to work (tabs with mockups) · Video series · How it works · Close. Booking is by email, with one gold "Email us to book" button in the hero. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
-- **Photo carousel (v1.26):** `carousel` in `design/components.mjs`. Native scrolling with outline previous and next buttons, photos at one height in their own shape. Never moves by itself. Only for sample photos; information never hides in a carousel.
+- **Photo carousel (v1.26):** `carousel` in `design/components.mjs`. Outline previous and next buttons. Under 1024px it shows one whole photo at a time with a count; above, a row of photos at one height. Never moves by itself. Only for sample photos; information never hides in a carousel.
 - **Tabs and mockups (v1.26):** `tabs` uses the pill chips to swap one panel. Mockups are drawn in HTML with DHM's own photos and "Your name" text: no real names, no platform logos, no photos taken by others.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
@@ -376,7 +376,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
 10. Closing CTA on a dark section.
 
 **10a. Packages component (replaces the current section)**:
-- Three columns on desktop, horizontal swipe cards with visible next-card edge on mobile. Order: Starter, Essentials, Signature.
+- Three columns on desktop, stacked under 1024px (v1.27). Order: Starter, Essentials, Signature.
 - Each card: package name (H3), one-sentence "best for" line, price, savings as a small line under the price ("Save $151 vs. booking separately"), key inclusions list, delivery time, and a button labeled "Book [Package]".
 - **Prices (from Aryeo, "All Other Companies" rate — the public default)**:
 
@@ -394,7 +394,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - **Selected card (v1.11, stronger):** White, 1px Ink keyline, 4px Gold top bar, raised 16px and scaled to 102%, price at 106%. Its shadow is `--shadow-card-lift`: `0 2px 4px rgba(21,20,17,0.06), 0 16px 32px -12px rgba(21,20,17,0.20), 0 40px 80px -24px rgba(138,106,31,0.38)`, a warm lift plus a Deep Gold glow. Its "Book [Package]" button is the section's only gold button.
   - **Other cards:** White, Silver border, flat, outline buttons, and stepped back to 97% so the selected card stands forward. On hover they come up to 98.5%, the border turns Ink and the cursor is a pointer.
   - **Animation:** on select, the gold bar draws in from the left (450ms ease-out). The card lifts on `--ease-spring` (`cubic-bezier(0.34,1.4,0.64,1)`, 450ms), a small overshoot that settles. The button colors cross-fade, and the card left behind settles back. On a visitor's pick (not on page load), a gold ring pulses once outward from the card, 16px over 800ms. With reduced motion there is no lift or scale; the keyline, bar, shadow and gold button still change, and there is no ring pulse.
-  - **Follow-on effects:** on `/packages`, the comparison table highlights the same column (Stone cells, 2px gold underline on the header), and the book buttons under the table move their gold to match. On phones, the swipe cards open on the selected card, and picking another card scrolls it into view.
+  - **Follow-on effects:** on `/packages`, the comparison table highlights the same column (Stone cells, 2px gold underline on the header), and the book buttons under the table move their gold to match. Under 1024px the cards are stacked and the selected one is marked by its keyline, gold bar and glow, without the lift.
   - **Tracking:** each user selection sends the GA4 event `package_select` with the package id.
   - No Ink-filled cards.
 - The full comparison table is always visible on `/packages` (section id `compare`); the Home packages section links to it with "Compare every feature" (`/packages#compare`). The table (rows: photos, drone photos, floor plans, walkthrough video, cinematic video, agent on camera, vertical reels, property website, delivery time). Checkmarks in Success green with text labels for screen readers.
@@ -426,7 +426,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 | 9 | Law of common region | Items inside a shared boundary or background read as a group. | Package cards, add-on cards and the request form each have their own White card with a Silver border; sections alternate White and Stone so each band reads as one unit. |
 | 10 | Goal-gradient effect | Effort rises as the goal nears; visible progress speeds completion. | The request form asks for four required fields only, marked up front, with the send button right after. Any future multi-step flow shows progress ("Step 2 of 3"). |
 | 11 | Law of similarity | Things that look alike are expected to work alike. | One style per role: every primary action is the same gold pill, every secondary an outline pill, every text link underlined Ink. Nothing that isn't a button looks like one. |
-| 12 | Recognition over recall | Seeing options beats remembering them. | Prices for the selected region are always shown, not described. The comparison table's row labels stay in view while it scrolls sideways on phones. The service field is a list, not free text. |
+| 12 | Recognition over recall | Seeing options beats remembering them. | Prices for the selected region are always shown, not described. The comparison table's plan names stay in view while it scrolls down on phones. The service field is a list, not free text. |
 | 13 | Pareto principle | About 80% of value comes from 20% of features. | The booking action, packages and proof get the most space on every page. Secondary services sit in one compact row. |
 | 14 | Occam's razor | Choose the simplest solution that works; remove what doesn't help. | No auto-playing sliders, popups or chat widgets. No progress bar on a one-step form. Plain HTML/CSS/JS. |
 | 15 | Parkinson's law | Tasks expand to fill the time allowed. Make steps faster than expected. | Short forms with `autocomplete` on every contact field, smart defaults (service, region), no account needed to request a quote, booking in one click from any screen. |
@@ -451,7 +451,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 | 9 | Highlights stick out | Active and selected states grow outward (outline, shadow, offset) instead of adding padding that moves content. | Focus rings sit outside (`outline-offset`). Field borders change color, not width. Hover lift uses `transform`, so nothing reflows. The selected region pill changes fill only. |
 | 10 | Use the design system | Semantic colors map to design-system tokens. | Components use only CSS custom properties from `:root` (`--ink`, `--gold`, `--shadow-button`...). Raw hex values appear only in the token block. |
 | 11 | Keep the focus ring | Never remove focus outlines. Style them with `:focus-visible` (WCAG 2.4.7). | 2px Ink ring on every interactive element, form fields included; White on dark. |
-| 12 | Nothing scrolls sideways | Use `overflow-wrap: anywhere` and `min-width: 0` on flex and grid children. Don't just hide overflow on body. | No `overflow-x: hidden` on body or html. Text elements use `overflow-wrap: anywhere`; wide content (comparison table, swipe cards) scrolls inside its own box. Checked from 320px up. |
+| 12 | Nothing scrolls sideways | Use `overflow-wrap: anywhere` and `min-width: 0` on flex and grid children. Don't just hide overflow on body. | No `overflow-x: hidden` on body or html. Text elements use `overflow-wrap: anywhere`; no section needs a sideways swipe either (v1.27): cards stack, chips wrap and comparison tables fit every column. The photo carousel is the one exception and shows one whole photo at a time. Checked from 320px up. |
 | 13 | No thin small text | No thin or extra-light weights on small text. | Only Poppins 400 and 600 and Libre Baskerville 400 are loaded. Text under 16px is never lighter than 400. |
 | 14 | Urgency in words | Never rely on color alone; add words or icons (WCAG 1.4.1). | Errors are red and say what to fix in words ("Enter your email so we can reply."). Success adds a check icon and a sentence. Comparison checks carry "Included" text. Gold is never the only signal of the recommended package: it also says "Most booked". |
 | 15 | Full screens in svh | Use `100svh`, not `100vh` or `100dvh`. | The hero video caps at `calc(100svh - header)`, so the mobile address bar never hides the bottom. |
@@ -605,7 +605,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.26 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.27 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -650,6 +650,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.27** (2026-12-24): No side scrolling on phones, on any page: package cards stack, chips wrap, comparison tables fit the screen, section menus show every label, the carousel shows one photo at a time (owner request).
 - **v1.26** (2026-12-24): Winter offers gains a photo carousel, tabs with mockups, the process and an end date (owner request, section 8b).
 - **v1.25** (2026-12-24): "Download PDF" and "Share link" moved from the hero to the closing section on every guide (owner request, section 8b).
 - **v1.24** (2026-12-24): Winter offers guide, and a vertical video block for guides (owner request, section 8b).
@@ -693,4 +694,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.26 — Strict + Living Document. Use with every AI session.*
+*Version 1.27 — Strict + Living Document. Use with every AI session.*
