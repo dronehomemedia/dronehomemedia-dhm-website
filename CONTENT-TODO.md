@@ -31,7 +31,7 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [x] Mission and vision statements (owner, `docs/copy/home-mission.md`)
 - [x] Remove "Listings, elevated." from the Home hero (owner)
 
-## Aker preview (/preview/aker/) — mock-ups to replace before it goes live
+## Home (v1.14) — mock-ups to replace before launch
 - [ ] Real before/after pair for the slider (empty + staged room, unedited + edited frame, or day + twilight from one angle). Now a simulated pair marked MOCK-UP.
 - [ ] Three real agent testimonials (name, brokerage, town, permission): seller reaction, punctuality, next-day delivery.
 - [ ] Real listing video clips for the Video tab (now cut from the hero film, marked MOCK-UP).

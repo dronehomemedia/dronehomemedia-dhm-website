@@ -160,15 +160,6 @@ for (const f of readdirSync(join(root, "partials"))) {
   partials[f.replace(/\.html$/, "")] = readFileSync(join(root, "partials", f), "utf8").trim();
 }
 
-/* Home: Featured work mosaic, from the items marked "featured" (1 = large) */
-function renderFeatured() {
-  const f = folio.items.filter((p) => p.featured).sort((a, b) => a.featured - b.featured).slice(0, 3);
-  return `<div class="mosaic">\n` + f.map((p, i) => `        <figure${i === 0 ? ' class="mosaic__large"' : ""}>
-          <a class="mosaic__link media ${i === 0 ? "ratio-4x5" : "ratio-3x2"}" href="/portfolio#${p.id}">${picture(p, i === 0 ? "(min-width: 640px) 58vw, 100vw" : "(min-width: 640px) 42vw, 100vw")}</a>
-          <figcaption>${esc(p.caption)}</figcaption>
-        </figure>`).join("\n") + `\n      </div>`;
-}
-
 /* Portfolio: filter chips + grid. Each tile links to the large file, so it works without JS;
    js/site.js turns the links into a full-screen viewer and the chips into live filters. */
 function renderPortfolio() {
@@ -208,7 +199,7 @@ function renderClients(args = "") {
   }).join("\n") + `\n</ul>`;
 }
 
-/* Home showcase (Aker preview): filter pills + fixed 4:3 tiles of photos, video loops and floor plans.
+/* Home showcase (v1.14): filter pills + fixed 4:3 tiles of photos, video loops and floor plans.
    Tiles link to the large file, so they work without JS; js/site.js adds the sliding filter
    indicator, hover previews and the lightbox. Filler is flagged "mock" and gets a MOCK-UP badge. */
 const MOCK = '<span class="mock-badge">Mock-up</span>';
@@ -259,13 +250,11 @@ function renderPhoto(args) {
   const [id, ...rest] = args.split(/\s+/);
   const eager = rest.includes("eager");
   const cls = rest.filter((c) => c !== "eager").join(" ");
-  const sizes = cls.split(" ").includes("band") ? "100vw" : "(min-width: 1024px) 58vw, 100vw";  // full-bleed band (Aker preview)
-  return `<div class="media ${cls}">${picture(photo(id), sizes, { eager })}</div>`;
+  return `<div class="media ${cls}">${picture(photo(id), "(min-width: 1024px) 58vw, 100vw", { eager })}</div>`;
 }
 
 const renderers = {
   photo: renderPhoto,
-  "featured-work": renderFeatured,
   portfolio: renderPortfolio,
   clients: renderClients,
   showcase: renderShowcase,

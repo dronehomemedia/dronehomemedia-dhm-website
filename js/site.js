@@ -347,9 +347,9 @@
   });
 
   /* =====================================================================
-     Aker preview v2 (/preview/aker/): showcase, before/after slider,
-     sliding region pill with rolling prices, scroll reveals, header hairline.
-     Every block checks for its own markup, so other pages are untouched.
+     v1.14 editorial system: showcase, before/after slider, sliding region
+     pill with rolling prices, scroll reveals, header hairline.
+     Every block checks for its own markup.
      ===================================================================== */
   var hoverable = window.matchMedia("(hover: hover)").matches;
   /* Layout reads (indicator and pill positions) wait for an idle moment so they stay off the startup path;
@@ -365,13 +365,13 @@
 
   /* Header hairline once the page scrolls */
   var header = document.querySelector(".site-header");
-  if (header && document.body.classList.contains("v-aker")) {
+  if (header) {
     var setScrolled = function () { header.classList.toggle("is-scrolled", window.scrollY > 8); };
     window.addEventListener("scroll", setScrolled, { passive: true }); setScrolled();
   }
 
   /* Scroll reveal: fade and rise once (transform/opacity only) */
-  var reveals = document.querySelectorAll(".v-aker [data-reveal]");
+  var reveals = document.querySelectorAll("[data-reveal]");
   if (reveals.length && "IntersectionObserver" in window && !reduceMotion) {
     document.body.classList.add("reveal-on");
     var revealObs = new IntersectionObserver(function (entries) {
@@ -588,8 +588,8 @@
     }
   });
 
-  /* ---------- Region toggle: sliding pill + rolling price (preview only) ---------- */
-  if (document.body.classList.contains("v-aker")) {
+  /* ---------- Region toggle: sliding pill + rolling price ---------- */
+  {
     document.querySelectorAll("[data-region-toggle]").forEach(function (fs) {
       var opts = fs.querySelector(".region-toggle__options");
       var thumb = document.createElement("span");

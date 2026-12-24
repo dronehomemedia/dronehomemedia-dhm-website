@@ -1,5 +1,5 @@
 {
-  "_note": "Home showcase (Aker preview). Photos reuse data/portfolio.json ids. Anything marked \"mock\": true is filler for the concept and renders with a MOCK-UP badge: invented towns, stand-in video tiles cut from the hero film, and sample floor plans. Replace with real listings before launch. \"all\": true puts a tile in the default All view (keep it to 6).",
+  "_note": "Home showcase (Work C, guidelines v1.14). Photos reuse data/portfolio.json ids. Anything marked \"mock\": true is filler for the concept and renders with a MOCK-UP badge: invented towns, stand-in video tiles cut from the hero film, and sample floor plans. Replace with real listings before launch. \"all\": true puts a tile in the default All view (keep it to 6).",
   "tabs": [
     { "id": "all", "label": "All" },
     { "id": "twilight", "label": "Twilight" },

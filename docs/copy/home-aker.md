@@ -1,4 +1,4 @@
-# Home (Aker preview) — copy
+# Home — copy (v1.14, Aker direction; live at /)
 
 Status: **APPROVED by the owner (2026-12-24).** Use word for word. Lines marked OWNER are the owner's wording, EXISTING reuse approved Home copy, and DRAFT marks lines written for the preview that the owner has now approved. Testimonial quotes, names, brokerages and towns are still placeholders until real reviews are supplied.
 
