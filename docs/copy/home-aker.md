@@ -1,6 +1,6 @@
 # Home (Aker preview) — copy
 
-Status: **DRAFT — not approved.** Lines marked OWNER are the owner's wording. Lines marked EXISTING reuse approved Home copy. Lines marked DRAFT were written for the preview and need the owner's OK before launch.
+Status: **APPROVED by the owner (2026-12-24).** Use word for word. Lines marked OWNER are the owner's wording, EXISTING reuse approved Home copy, and DRAFT marks lines written for the preview that the owner has now approved. Testimonial quotes, names, brokerages and towns are still placeholders until real reviews are supplied.
 
 ## Hero
 - H1 (OWNER): Listing media that wins your next seller. Ready next business day.

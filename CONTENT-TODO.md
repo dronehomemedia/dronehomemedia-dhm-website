@@ -37,5 +37,5 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [ ] Real listing video clips for the Video tab (now cut from the hero film, marked MOCK-UP).
 - [ ] Real floor plan images for the Floor Plans tab (now two sample plans marked MOCK-UP).
 - [ ] Real towns for showcase captions (only Weston, MA is real; the rest are marked MOCK-UP).
-- [ ] Approve or edit the DRAFT copy in docs/copy/home-aker.md.
+- [x] DRAFT copy in docs/copy/home-aker.md approved by the owner (2026-12-24).
 
