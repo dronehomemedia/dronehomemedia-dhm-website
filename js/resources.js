@@ -180,13 +180,17 @@
       t.addEventListener("click", function () {
         opener = t; show(i); d.showModal();
         document.documentElement.style.overflow = "hidden";
-        track("photo_use", { use: t.textContent.trim() });
+        track("photo_use", { use: t.getAttribute("aria-label") || t.textContent.trim() });
       });
     });
     d.addEventListener("click", function (e) {
-      var step = e.target.closest("[data-step]");
+      var step = e.target.closest("[data-step]"), like = e.target.closest("[data-like]");
       if (step) show(at + Number(step.getAttribute("data-step")));
-      else if (e.target === d || e.target.closest("[data-close]")) d.close();
+      else if (like) {
+        var on = like.getAttribute("aria-pressed") !== "true", n = $("[data-likes]", posts[at]);
+        like.setAttribute("aria-pressed", String(on));
+        n.textContent = Number(n.textContent) + (on ? 1 : -1);
+      } else if (e.target === d || e.target.closest("[data-close]")) d.close();
     });
     d.addEventListener("keydown", function (e) {
       if (e.key === "ArrowLeft") show(at - 1);

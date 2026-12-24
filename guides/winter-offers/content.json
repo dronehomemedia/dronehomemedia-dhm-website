@@ -139,10 +139,10 @@
       "tips": [
         "Pin a post that introduces you, with your portrait on it",
         "Share your four reels as a series, one episode at a time",
-        "Use natural shots behind tips, quotes and market updates",
+        "Put natural shots behind tips, quotes and market updates",
         "Mix them in between your listings to keep your feed personal"
       ],
-      "hint": "Tap a photo to see how to use it.",
+      "hint": "Tap a post to open it.",
       "spots": [
         {
           "photo": "session-dining",
@@ -151,7 +151,12 @@
           "text": "Use these as the leading photos on your page. Buyers want to know who you are, not just what you have listed. Give them a glimpse into your lifestyle by sharing your favorite coffee shops, gyms, and restaurants.",
           "ideas": [
             "Pin your best portrait to the top of your page",
-            "Use a close-up from the same session as your profile photo"
+            "Choose a close-up from the same session for your profile photo"
+          ],
+          "likes": 212,
+          "comment": [
+            "future_buyer",
+            "It’s nice to see who I’d be working with."
           ]
         },
         {
@@ -162,6 +167,11 @@
           "ideas": [
             "One photo of you for every two listings is a good start",
             "Follow a new listing with a photo of you and what you love about the home"
+          ],
+          "likes": 148,
+          "comment": [
+            "open_house_guest",
+            "Is this one still available?"
           ]
         },
         {
@@ -174,7 +184,12 @@
             "Share a home prep tip in every episode",
             "Post an episode a week and you have a month of videos"
           ],
-          "reel": true
+          "reel": true,
+          "likes": 326,
+          "comment": [
+            "first_time_seller",
+            "When is the next episode?"
+          ]
         },
         {
           "photo": "examples/city-sidewalk",
@@ -184,6 +199,11 @@
           "ideas": [
             "Share your favorite walk, park or corner",
             "Tag the local businesses you mention"
+          ],
+          "likes": 187,
+          "comment": [
+            "new_neighbor",
+            "Adding that corner to my weekend walk."
           ]
         },
         {
@@ -194,6 +214,11 @@
           "ideas": [
             "Three things to do before you list",
             "What to put away before photo day"
+          ],
+          "likes": 164,
+          "comment": [
+            "future_seller",
+            "Saving this for photo day."
           ]
         },
         {
@@ -204,6 +229,11 @@
           "ideas": [
             "Introduce your dog",
             "Show what a normal Saturday looks like"
+          ],
+          "likes": 403,
+          "comment": [
+            "dog_park_friend",
+            "More dog photos, please."
           ]
         },
         {
@@ -214,6 +244,11 @@
           "ideas": [
             "What each person does",
             "One question, answered by everybody"
+          ],
+          "likes": 231,
+          "comment": [
+            "past_client",
+            "Great to see the whole team!"
           ]
         },
         {
@@ -224,19 +259,34 @@
           "ideas": [
             "Holiday greetings",
             "A spring market update"
+          ],
+          "likes": 276,
+          "comment": [
+            "new_neighbor",
+            "Now I want pumpkins on my steps too."
           ]
         },
         {
           "photo": "examples/city-bench",
           "at": "80% 50%",
           "title": "Say something helpful",
-          "text": "Use a relaxed photo when you have more to say. It gives a market update or a long caption a friendly face.",
+          "text": "A relaxed photo suits a longer message. It gives a market update or a long caption a friendly face.",
           "ideas": [
             "A short market update",
             "An answer to a question clients ask you often"
+          ],
+          "likes": 139,
+          "comment": [
+            "future_buyer",
+            "This answered my question."
           ]
         }
-      ]
+      ],
+      "profile": {
+        "handle": "your.account",
+        "name": "Your name · Real estate",
+        "bio": "A mix of you, your listings and your town"
+      }
     },
     {
       "id": "website",
@@ -244,7 +294,7 @@
       "title": "One look, everywhere clients find you",
       "tips": [
         "Lead your home or about page with a lifestyle photo",
-        "Use the same portrait on your brokerage and agent profiles",
+        "Keep the same portrait on your brokerage and agent profiles",
         "Add a reel to your about page so visitors can meet you first"
       ],
       "spots": [
@@ -262,21 +312,23 @@
           "photo": "examples/home-kitchen",
           "at": "50% 35%",
           "title": "About page",
-          "text": "Use a relaxed photo next to your story. A real setting says more than a plain background.",
+          "text": "Place a relaxed photo next to your story. A real setting says more than a plain background.",
           "ideas": [
             "Add one of your reels, so visitors can hear you too",
-            "Use two or three photos from different settings"
-          ]
+            "Mix two or three photos from different settings"
+          ],
+          "short": "Your story, with a face beside it"
         },
         {
           "photo": "session-kitchen",
           "at": "50% 20%",
           "title": "Agent profiles",
-          "text": "Use the same portrait on your brokerage page and on every site where your profile appears, so people recognize you.",
+          "text": "Keep the same portrait on your brokerage page and every site where your profile appears, so people recognize you.",
           "ideas": [
             "Update them all on the same day",
             "Keep one close-up for small profile photos"
-          ]
+          ],
+          "short": "One portrait on every site"
         },
         {
           "photo": "brand-team-portrait",
@@ -286,11 +338,15 @@
           "ideas": [
             "A group photo at the top",
             "A portrait of each person below"
-          ]
+          ],
+          "short": "Everyone in the same style"
         }
       ],
-      "hint": "Tap a photo to see how to use it.",
-      "headline": "Use them on your website"
+      "hint": "Tap a photo for ideas.",
+      "page": {
+        "headline": "Let visitors meet you first",
+        "button": "Work with me"
+      }
     },
     {
       "id": "print",
@@ -298,7 +354,7 @@
       "title": "Put a face to your name in the neighborhood",
       "tips": [
         "Postcards, flyers and magazine ads",
-        "Listing presentations and open house handouts",
+        "Brochures, listing packets and open house handouts",
         "Business cards"
       ],
       "spots": [
@@ -308,7 +364,7 @@
           "title": "Postcards",
           "text": "A photo of you in the neighborhood feels more personal than a logo. Neighbors start to recognize you.",
           "ideas": [
-            "Use a photo taken near the homes you are mailing",
+            "Choose a photo taken near the homes you are mailing",
             "Keep the message to one short line"
           ],
           "wide_at": "50% 45%"
@@ -319,19 +375,19 @@
           "title": "Business cards",
           "text": "Pick a clear portrait with a simple background. It stays easy to read at a small size.",
           "ideas": [
-            "Use the same portrait as your online profiles"
+            "Match it to the portrait on your online profiles"
           ]
         },
         {
           "photo": "examples/prep-laptop",
           "at": "60% 45%",
-          "title": "Listing presentations",
+          "title": "Brochures and listing packets",
           "text": "Open with a photo of you at work. It sets the tone before you talk about price.",
           "ideas": [
-            "Use one on the cover and one beside your story",
+            "Put one on the cover and one beside your story",
             "Leave a printed copy with the sellers"
           ],
-          "label": "Listing packets"
+          "label": "Brochures"
         },
         {
           "photo": "lifestyle-city-walk",
@@ -343,8 +399,10 @@
           ]
         }
       ],
-      "hint": "Tap a photo to see how to use it.",
-      "headline": "Use them on brochures, business cards, etc."
+      "hint": "Tap a photo for ideas.",
+      "page": {
+        "headline": "Say hello to the neighborhood"
+      }
     },
     {
       "id": "email",
@@ -362,7 +420,7 @@
           "title": "Newsletters",
           "text": "Start with a photo of you instead of a banner. It feels like a note from a person.",
           "ideas": [
-            "Use a new photo from the session each month",
+            "Send a new photo from the session each month",
             "Link the photo to your latest reel"
           ],
           "wide_at": "50% 3%"
@@ -375,7 +433,8 @@
           "ideas": [
             "Crop it close, so your face is easy to see",
             "Link to your newest video under your name"
-          ]
+          ],
+          "short": "A small portrait beside your name, every time you write"
         },
         {
           "photo": "examples/home-phone",
@@ -384,11 +443,15 @@
           "text": "After an open house, send a short note with your photo, so people remember who they met.",
           "ideas": [
             "Add a reel that answers a common question"
-          ]
+          ],
+          "short": "Remind open house guests who they met"
         }
       ],
-      "hint": "Tap a photo to see how to use it.",
-      "headline": "Use them in your emails"
+      "hint": "Tap a photo for ideas.",
+      "page": {
+        "subject": "A note from someone you know",
+        "headline": "Open with a friendly face"
+      }
     }
   ],
   "steps": [
