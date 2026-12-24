@@ -61,38 +61,6 @@
       ]
     }
   ],
-  "series": [
-    [
-      "Local expertise",
-      "Downtown with Dan",
-      "Highlight your favorite local restaurants, shops, parks, attractions and hidden gems. Each episode features a different spot, with your personal recommendation or insight."
-    ],
-    [
-      "Home prep and real estate tips",
-      "On the Market with Mark",
-      "Film inside a listing and share advice on buying or selling a home. Each episode can focus on a different room, feature or preparation tip."
-    ],
-    [
-      "Settling into a new home",
-      "Making a House a Home with Harriet",
-      "Share homeownership tips, decorating ideas and neighborhood recommendations. A great way to stay connected with clients beyond the transaction."
-    ],
-    [
-      "Testimonials and relationships",
-      null,
-      "Feature past clients, team members or trusted local service providers, and highlight the relationships that make your business unique."
-    ],
-    [
-      "Your own idea",
-      null,
-      "Have another concept? We'll work with you to develop a series that fits your personality, niche and business."
-    ]
-  ],
-  "video": {
-    "src": "/assets/resources/video/lifestyle-series-promo.mp4",
-    "poster": "/assets/resources/video/lifestyle-series-promo.webp",
-    "title": "Clips from real agent video series, with voice"
-  },
   "photos": [
     "lifestyle-porch-dog@50% 60%",
     "lifestyle-loft-shirt@50% 30%",
@@ -471,5 +439,416 @@
       "Use it all year",
       "You get a set of edited photos for your website, social media and print, and a series of four videos to share over time."
     ]
+  ],
+  "player": {
+    "title": "How to Move Without Lifting a Finger",
+    "intro": "One client, one topic, told in parts. Press play and watch them in order.",
+    "parts": [
+      {
+        "src": "/assets/resources/video/series-move-1.mp4",
+        "label": "Part 1",
+        "title": "What you can hand off",
+        "time": "0:26"
+      },
+      {
+        "src": "/assets/resources/video/series-move-2.mp4",
+        "label": "Part 2",
+        "title": "Why it costs what it does",
+        "time": "0:33",
+        "note": "Strong language"
+      },
+      {
+        "src": "/assets/resources/video/series-move-3.mp4",
+        "label": "Part 3",
+        "title": "Who it’s for",
+        "time": "0:23"
+      }
+    ],
+    "more": [
+      {
+        "src": "/assets/resources/video/series-local-love.mp4",
+        "label": "Local Love",
+        "title": "A longer episode about a local shop",
+        "time": "3:01"
+      },
+      {
+        "src": "/assets/resources/video/lifestyle-series-promo.mp4",
+        "label": "Eight series",
+        "title": "Short clips from real client series",
+        "time": "0:26"
+      }
+    ],
+    "beats": [
+      [
+        0,
+        "0:00",
+        "The hook",
+        "One line that makes people stop."
+      ],
+      [
+        4.8,
+        "0:05",
+        "The title",
+        "The same title in every part."
+      ],
+      [
+        7.4,
+        "0:07",
+        "The story",
+        "One idea, told simply."
+      ],
+      [
+        22.6,
+        "0:23",
+        "The next part",
+        "A reason to follow."
+      ]
+    ]
+  },
+  "month": {
+    "intro": "Post one episode a week, then give each one a second job.",
+    "weeks": [
+      [
+        "Post episode 1",
+        "Pin it to the top of your page",
+        "Add it to your email signature"
+      ],
+      [
+        "Post episode 2",
+        "Share it to your story with a question",
+        "Send it to a client who asked about it"
+      ],
+      [
+        "Post episode 3",
+        "Reply to comments with a short video",
+        "Open your newsletter with it"
+      ],
+      [
+        "Post episode 4",
+        "Ask what the next series should be",
+        "Put all four on your website"
+      ]
+    ]
+  },
+  "scripts_intro": "Every series starts with a script. Add your name and town, then pick one to read. We’ll help you make it yours before the shoot.",
+  "scripts": [
+    {
+      "topic": "Local expertise",
+      "name": "Dan",
+      "title": "Downtown with {name}",
+      "about": "Highlight your favorite local restaurants, shops, parks, attractions and hidden gems. Each episode features a different spot, with your personal recommendation or insight.",
+      "episode": "The morning spot",
+      "hook": [
+        [
+          "action",
+          "You walk toward the camera with the coffee shop behind you."
+        ],
+        [
+          "you",
+          "If you only have one morning in {town}, spend it here."
+        ]
+      ],
+      "setting": "Ext. Main Street, morning",
+      "title_shot": "The title appears over the street",
+      "story": [
+        [
+          "action",
+          "Inside. The owner hands you your usual."
+        ],
+        [
+          "you",
+          "This is [coffee shop]. Order the [your favorite], take the window seat, and watch the whole neighborhood come through."
+        ]
+      ],
+      "next": [
+        [
+          "action",
+          "Back outside, cup in hand."
+        ],
+        [
+          "you",
+          "Next time, the park only locals know about. Follow so you don’t miss it."
+        ]
+      ],
+      "more": [
+        [
+          "The hidden park",
+          "You could drive past this every day and never see it."
+        ],
+        [
+          "The shop with a story",
+          "I asked the owner how this place got started."
+        ],
+        [
+          "Friday night",
+          "It’s Friday, it’s six o’clock, and this is where I’d go."
+        ]
+      ]
+    },
+    {
+      "topic": "Home prep and real estate tips",
+      "name": "Mark",
+      "title": "On the Market with {name}",
+      "about": "Film inside a listing and share advice on buying or selling a home. Each episode can focus on a different room, feature or preparation tip.",
+      "episode": "The front door",
+      "hook": [
+        [
+          "action",
+          "You stand on the front steps, hand on the door."
+        ],
+        [
+          "you",
+          "Buyers start deciding right here, before the door even opens."
+        ]
+      ],
+      "setting": "Ext. your listing, front steps",
+      "title_shot": "The title appears over the front door",
+      "story": [
+        [
+          "action",
+          "Close-ups: the doormat, the light, the house numbers."
+        ],
+        [
+          "you",
+          "Three quick fixes. Sweep the steps. Change the old bulb. Give the door a fresh coat of paint."
+        ]
+      ],
+      "next": [
+        [
+          "action",
+          "You open the door and step inside."
+        ],
+        [
+          "you",
+          "That’s one afternoon of work. Next time, the kitchen. Follow for part two."
+        ]
+      ],
+      "more": [
+        [
+          "The kitchen",
+          "You may not need a new kitchen. You may just need clear counters."
+        ],
+        [
+          "The living room",
+          "This room has one job: help people picture their life in it."
+        ],
+        [
+          "Photo day",
+          "The photographer comes tomorrow. Here is what I’d put away tonight."
+        ]
+      ]
+    },
+    {
+      "topic": "Settling into a new home",
+      "name": "Harriet",
+      "title": "Making a House a Home with {name}",
+      "about": "Share homeownership tips, decorating ideas and neighborhood recommendations. A great way to stay connected with clients beyond the transaction.",
+      "episode": "The first night",
+      "hook": [
+        [
+          "action",
+          "Boxes everywhere. You sit on one of them with takeout."
+        ],
+        [
+          "you",
+          "You got the keys today. This is the one box to open first."
+        ]
+      ],
+      "setting": "Int. living room, evening",
+      "title_shot": "The title appears over the boxes",
+      "story": [
+        [
+          "action",
+          "You open a box marked FIRST NIGHT. Close-ups of what’s inside."
+        ],
+        [
+          "you",
+          "Sheets, towels, chargers, coffee. Pack it last, open it first, and leave the rest for tomorrow."
+        ]
+      ],
+      "next": [
+        [
+          "action",
+          "The next morning. You raise a mug to the camera."
+        ],
+        [
+          "you",
+          "Next time, the room I’d paint first. Follow along."
+        ]
+      ],
+      "more": [
+        [
+          "Paint first",
+          "Paint before the furniture arrives. You’ll thank me later."
+        ],
+        [
+          "Meet the block",
+          "Here’s an easy way to meet your new neighbors."
+        ],
+        [
+          "The first year",
+          "Four small jobs, one for each season."
+        ]
+      ]
+    },
+    {
+      "topic": "Testimonials and relationships",
+      "name": null,
+      "title": "The People Behind the Move",
+      "about": "Feature past clients, team members or trusted local service providers, and highlight the relationships that make your business unique.",
+      "episode": "The first-time buyers",
+      "hook": [
+        [
+          "action",
+          "You stand outside your clients’ new front door."
+        ],
+        [
+          "you",
+          "These two just bought their first home. I asked them what it was really like."
+        ]
+      ],
+      "setting": "Ext. your clients’ new home, day",
+      "title_shot": "The title appears as the door opens",
+      "story": [
+        [
+          "action",
+          "Everyone at the kitchen table."
+        ],
+        [
+          "you",
+          "What surprised you the most?"
+        ],
+        [
+          "clients",
+          "[Their own words. Never script this part.]"
+        ]
+      ],
+      "next": [
+        [
+          "action",
+          "You wave goodbye from the steps."
+        ],
+        [
+          "you",
+          "Next time, meet the inspector I call first. Follow for part two."
+        ]
+      ],
+      "more": [
+        [
+          "The inspector",
+          "This is who I want in the basement before you sign anything."
+        ],
+        [
+          "The team",
+          "You’ve met me. Now meet the person who answers the phone."
+        ],
+        [
+          "One year later",
+          "A year ago, I handed them these keys."
+        ]
+      ]
+    },
+    {
+      "topic": "Your clients’ questions",
+      "name": "Alex",
+      "title": "Ask {name}",
+      "about": "Answer the questions you hear every week. Each episode takes one question and gives one clear answer.",
+      "episode": "Buy first or sell first?",
+      "hook": [
+        [
+          "action",
+          "Your phone buzzes. Close-up of a question on the screen."
+        ],
+        [
+          "you",
+          "I get this question every week. Do we sell first, or buy first?"
+        ]
+      ],
+      "setting": "Int. your office, day",
+      "title_shot": "The title appears over your desk",
+      "story": [
+        [
+          "action",
+          "You put the phone down and look at the camera."
+        ],
+        [
+          "you",
+          "It comes down to two things: what your lender says, and how much overlap you can live with. Start with the lender. Then we plan the dates together."
+        ]
+      ],
+      "next": [
+        [
+          "action",
+          "You hold the phone up to the camera."
+        ],
+        [
+          "you",
+          "Send me your question. It could be the next episode."
+        ]
+      ],
+      "more": [
+        [
+          "The other costs",
+          "The price isn’t the only number. Here are the others."
+        ],
+        [
+          "The inspection",
+          "The inspector will find something. That’s normal."
+        ],
+        [
+          "When to list",
+          "Everyone says spring. Let’s talk about that."
+        ]
+      ]
+    },
+    {
+      "topic": "Your own idea",
+      "name": null,
+      "title": "[Your series title]",
+      "about": "Have another concept? We'll work with you to develop a series that fits your personality, niche and business.",
+      "episode": "[Your first topic]",
+      "hook": [
+        [
+          "action",
+          "[Where are you, and what are you doing?]"
+        ],
+        [
+          "you",
+          "[Open with a question or a surprise. One sentence.]"
+        ]
+      ],
+      "setting": "[Your favorite setting]",
+      "title_shot": "Your title appears on screen",
+      "story": [
+        [
+          "action",
+          "[What do we see while you talk?]"
+        ],
+        [
+          "you",
+          "[Explain one idea in two or three sentences.]"
+        ]
+      ],
+      "next": [
+        [
+          "you",
+          "[Say what’s coming next, and ask people to follow.]"
+        ]
+      ],
+      "more": [
+        [
+          "[Second topic]",
+          "[Your opening line]"
+        ],
+        [
+          "[Third topic]",
+          "[Your opening line]"
+        ],
+        [
+          "[Fourth topic]",
+          "[Your opening line]"
+        ]
+      ]
+    }
   ]
 }

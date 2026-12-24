@@ -71,6 +71,7 @@
   /* Type families (section 4) */
   --font-serif: "Libre Baskerville", Georgia, serif;
   --font-sans: "Poppins", system-ui, sans-serif;
+  --font-script: "Courier Prime", "Courier New", Courier, monospace;  /* video scripts only (v1.33) */
 
   /* Type sizes — mobile (<640px) */
   --fs-h1: 34px;

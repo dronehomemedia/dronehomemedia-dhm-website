@@ -202,6 +202,64 @@
     });
   });
 
+  /* ---------- Video series: pick a part, the next one follows, and jump to a moment ---------- */
+  $$("[data-series]").forEach(function (box) {
+    var v = $("video", box), picks = $$("[data-src]", box), parts = $$(".episodes--parts [data-src]", box), beats = $$("[data-seek]", box), now = 0;
+    var load = function (i, then) {
+      now = i;
+      picks.forEach(function (b, j) { b.setAttribute("aria-pressed", String(j === i)); });
+      v.poster = picks[i].getAttribute("data-poster");
+      v.src = picks[i].getAttribute("data-src");
+      v.setAttribute("aria-label", $("strong", picks[i]).textContent);
+      if (then) v.addEventListener("loadedmetadata", then, { once: true });
+      var p = v.play(); if (p) p.catch(function () {});
+    };
+    var show = function () {
+      var r = v.getBoundingClientRect();
+      if (r.top < 0 || r.top > window.innerHeight / 2) v.scrollIntoView({ block: "center", behavior: "smooth" });
+    };
+    picks.forEach(function (b, i) { b.addEventListener("click", function () { load(i); show(); track("series_video", { video: $("strong", b).textContent }); }); });
+    v.addEventListener("ended", function () { if (now + 1 < parts.length) load(now + 1); });
+    beats.forEach(function (b) {
+      b.addEventListener("click", function () {
+        var t = Number(b.getAttribute("data-seek"));
+        if (now !== 0 || !v.readyState) load(0, function () { v.currentTime = t; });
+        else { v.currentTime = t; var p = v.play(); if (p) p.catch(function () {}); }
+        show();
+      });
+    });
+    v.addEventListener("timeupdate", function () {
+      var on = -1;
+      if (now === 0) beats.forEach(function (b, i) { if (v.currentTime >= Number(b.getAttribute("data-seek"))) on = i; });
+      beats.forEach(function (b, i) { b.classList.toggle("is-now", i === on && v.currentTime > 0); });
+    });
+  });
+
+  /* ---------- Scripts: a name and a town fill in every script; copy it or send it to us ---------- */
+  $$("[data-scripts]").forEach(function (box) {
+    var val = function (k) { return $('[data-fills="' + k + '"]', box).value.trim(); };
+    $$("[data-fills]", box).forEach(function (input) {
+      input.addEventListener("input", function () {
+        var k = input.getAttribute("data-fills");
+        $$('[data-fill="' + k + '"]', box).forEach(function (s) { s.textContent = val(k) || s.getAttribute("data-default"); });
+      });
+    });
+    box.addEventListener("click", function (e) {
+      var copy = e.target.closest("[data-script-copy]"), mail = e.target.closest("[data-script-mail]");
+      if (!copy && !mail) return;
+      var sheet = $("[data-script]", (copy || mail).closest(".script")), title = $("h3", sheet).textContent;
+      if (mail) {
+        mail.href = mail.href.split("?")[0] + "?subject=" + encodeURIComponent("Video series idea: " + title) + "&body=" + encodeURIComponent("Hi DHM,\r\n\r\nI'd like to make this series: " + title + "\r\n\r\nName: " + val("name") + "\r\nTown: " + val("town") + "\r\nBrokerage:\r\nPhone:\r\nDates that work:\r\n");
+        track("script_email", { script: sheet.getAttribute("data-script") });
+        return;
+      }
+      var say = function (t) { copy.textContent = t; setTimeout(function () { copy.textContent = "Copy script"; }, 2000); };
+      if (navigator.clipboard) navigator.clipboard.writeText(sheet.innerText).then(function () { say("Copied"); }, function () { say("Couldn’t copy"); });
+      else say("Couldn’t copy");
+      track("script_copy", { script: sheet.getAttribute("data-script") });
+    });
+  });
+
   /* ---------- Video styles: filter by goal ---------- */
   var reels = $("[data-reels]");
   if (reels) {
