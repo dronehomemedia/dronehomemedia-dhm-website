@@ -147,6 +147,15 @@ export function heroMedia({ photo, video }) {
     : `<iframe src="${esc(video.src)}" title="${esc(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   return `<div class="media ratio-16x9">${inner}</div>`;
 }
+/* A row of photos (data/portfolio.json ids) to swipe, scroll or step through. The buttons are added by js/resources.js */
+export const carousel = (label, ids) => `      <div class="carousel" data-carousel>
+        <ul class="carousel__track" tabindex="0" aria-label="${esc(label)}">${ids.map((id) => `<li><!-- @photo ${id} -->\n<!-- /@photo --></li>`).join("\n")}</ul>
+      </div>`;
+/* Choices that swap what is shown below them. Without JavaScript every panel shows: [{ id, label, body }] */
+export const tabs = (label, items) => `      <div data-tabs>
+        <ul class="chips goals" aria-label="${esc(label)}" hidden>${items.map((t, i) => `<li><button class="chip" type="button" data-tab="use-${t.id}" aria-pressed="${!i}">${esc(t.label)}</button></li>`).join("")}</ul>
+${items.map((t) => `        <div class="tab" id="use-${t.id}">${t.body}</div>`).join("\n")}
+      </div>`;
 /* A vertical (9:16) video with the content it illustrates beside it. Nothing loads until it is played */
 export const videoBeside = (v, body) => `      <div class="video-beside">
         <div class="media video-beside__video"><video controls playsinline preload="none" poster="${esc(v.poster)}" src="${esc(v.src)}" aria-label="${esc(v.title)}"></video></div>

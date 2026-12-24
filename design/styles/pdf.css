@@ -87,3 +87,5 @@ figcaption{font-size:8pt;color:var(--muted);text-align:center;margin-top:4pt}
 .g3{display:grid;grid-template-columns:repeat(3,1fr);gap:18pt}
 .g3 h3{margin-bottom:6pt}
 .prep-interior{break-before:page}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:12pt;margin:8pt 0 14pt}
+.strip img{width:100%;height:110pt;object-fit:cover;border-radius:var(--r-card)}

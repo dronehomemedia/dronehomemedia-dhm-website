@@ -72,6 +72,46 @@
     window.addEventListener("scrollend", mark);   /* a jump can skip past sections */
   }
 
+  /* ---------- Tabs: chips that swap the panel below ---------- */
+  $$("[data-tabs]").forEach(function (box) {
+    var chips = $$("[data-tab]", box), show = function (b, moved) {
+      chips.forEach(function (x) {
+        var on = x === b, panel = document.getElementById(x.getAttribute("data-tab"));
+        x.setAttribute("aria-pressed", String(on)); panel.hidden = !on;
+        panel.classList.toggle("is-entering", on && moved);
+      });
+    };
+    $(".chips", box).hidden = false;
+    show(chips[0], false);
+    chips.forEach(function (b) { b.addEventListener("click", function () { show(b, true); track("guide_tab", { tab: b.textContent }); }); });
+  });
+
+  /* ---------- Photo carousel: native scrolling, plus buttons and a count ---------- */
+  $$("[data-carousel]").forEach(function (box) {
+    var row = $(".carousel__track", box), all = $$("li", row), nav = document.createElement("div"), at = 0;
+    var still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    var arrow = function (d) { return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><path d="' + d + '"/></svg>'; };
+    nav.className = "carousel__nav";
+    nav.innerHTML = '<button type="button" aria-label="Previous photos">' + arrow("M15 5l-7 7 7 7") + '</button><button type="button" aria-label="Next photos">' + arrow("M9 5l7 7-7 7") + "</button>";
+    box.appendChild(nav);
+    var b = $$("button", nav), max = function () { return row.scrollWidth - row.clientWidth; };
+    var left = function (i) { return Math.min(all[i].offsetLeft - all[0].offsetLeft, max()); };
+    var sync = function () {
+      at = 0; all.forEach(function (x, i) { if (left(i) <= row.scrollLeft + 8) at = i; });
+      b[0].disabled = row.scrollLeft < 8; b[1].disabled = row.scrollLeft > max() - 8;
+    };
+    var go = function (n) {
+      var i = Math.max(0, Math.min(all.length - 1, at + n));
+      while (n < 0 && i > 0 && left(i) >= row.scrollLeft - 8) i--;   /* at the end, several photos share the last stop */
+      row.scrollTo({ left: left(i), behavior: still ? "auto" : "smooth" });
+    };
+    b[0].addEventListener("click", function () { go(-1); });
+    b[1].addEventListener("click", function () { go(1); });
+    row.addEventListener("scroll", sync, { passive: true });
+    window.addEventListener("resize", sync);
+    sync();
+  });
+
   /* ---------- Video styles: filter by goal ---------- */
   var reels = $("[data-reels]");
   if (reels) {

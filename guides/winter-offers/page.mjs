@@ -1,9 +1,10 @@
 /* Winter offers: lifestyle photography and social series promotion. Words, prices, end date: content.json.
    When the offers end: set "hidden": true (with a "key") in content.json, or remove it from guides/hub/content.json */
-import { esc, money, closing, callBtn, guidePage, pickCard, inclusions, facts, heroMedia, videoBeside } from "../../design/components.mjs";
+import { mockups } from "./mockups.mjs";
+import { esc, money, closing, callBtn, guidePage, pickCard, inclusions, facts, heroMedia, videoBeside, heroCta, carousel, tabs, steps } from "../../design/components.mjs";
 
 const EMAIL = "dronehomemedia@gmail.com";
-const mail = (offer) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Winter offer: ${offer}`)}`;
+const mail = (offer) => `mailto:${EMAIL}?subject=${encodeURIComponent(`Winter offer: ${offer}`)}&amp;body=${encodeURIComponent("Name:\r\nBrokerage:\r\nPhone:\r\nDates that work:\r\nLocation or series ideas:\r\n")}`;
 export const seriesFacts = (W) => W.series.map(([t, name, d]) => [t, name ? `Like “${name}.” ${d}` : d]);
 
 export default function (W) {
@@ -14,17 +15,21 @@ ${W.packages.map((p) => pickCard(p, "offer-pick", `            <p class="package
             ${inclusions(p.inclusions)}
             <a class="button ${p.popular ? "button--gold" : "button--outline"} package__cta" data-pkg="${p.id}" href="${mail(p.short)}" aria-label="Email us to book ${esc(p.short)}">Email us to book</a>`)).join("\n")}
       </ul>
-${W.ends ? `      <p class="guide-note">Book by ${esc(W.ends)}.</p>` : '      <p><span class="todo">[TODO: date the offers end]</span></p>'}
+${W.ends ? `      <p class="guide-note"><strong>Offers end ${esc(W.ends)}.</strong> ${esc(W.after)}</p>` : '      <p><span class="todo">[TODO: date the offers end]</span></p>'}
 `;
-  const photos = `      <div class="grid grid--3">${W.photos.map((id) => `<!-- @photo ${id} ratio-3x2 -->\n<!-- /@photo -->`).join("\n")}</div>`;
+  const uses = tabs("Where to use your photos and videos", W.uses.map((u) => ({ id: u.id, label: u.label, body: `<div class="use">${mockups[u.id]}
+          <div><h3>${esc(u.title)}</h3>${inclusions(u.tips)}</div></div>` })));
   return guidePage("winter-offers", {
     bar: "offer-bar",
     lead: esc(W.lead),
+    actions: heroCta("Email us to book", mail("booking")),
     media: heroMedia(W.hero),
     list: [
       { id: "packages", title: "Packages", intro: "Photos, video, or both.", body: cards },
-      { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: photos },
-      { id: "series", title: "Video series", intro: esc(W.series_intro), body: videoBeside(W.video, facts(seriesFacts(W), 2)) },
+      { id: "photos", title: "Lifestyle photos", menu: "Photos", intro: esc(W.photos_intro), body: carousel("Lifestyle photo examples", W.photos) },
+      { id: "uses", title: "Put them to work", menu: false, intro: "One session gives you content for everywhere clients see you.", body: uses },
+      { id: "series", title: "Video series", menu: "Video", intro: esc(W.series_intro), body: videoBeside(W.video, facts(seriesFacts(W), 2)) },
+      { id: "how", title: "How it works", body: steps(W.steps) },
     ],
     close: closing("Ready to refresh your brand this winter?", "Book your session.", `<a class="button button--gold" href="${mail("booking")}">Email us to book</a>`, callBtn),
   });
@@ -33,5 +38,6 @@ ${W.ends ? `      <p class="guide-note">Book by ${esc(W.ends)}.</p>` : '      <p
 /* What the search on the resources page finds in this guide */
 export function search(W, add) {
   W.packages.forEach((p) => add(p.short, `${money(p.price)}, normally ${money(p.was)}. ${p.best_for}`, "#packages", `winter offer promotion sale price cost headshot portrait personal brand ${p.inclusions.join(" ")}`));
+  W.uses.forEach((u) => add(`Lifestyle photos on ${u.label.toLowerCase()}`, u.title, "#uses", u.tips.join(" ")));
   W.series.forEach(([t, name, d]) => add(`Video series: ${t}`, d, "#series", `reels social ${name || ""}`));
 }

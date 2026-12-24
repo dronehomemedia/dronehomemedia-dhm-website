@@ -6,15 +6,15 @@
     "page_title": "Winter Offers: Lifestyle Photos and Video",
     "photo": "brand-agent-with-dog",
     "pdf": "/assets/resources/pdf/dhm-winter-offers.pdf",
-    "summary": "Lifestyle photos and a video series, at winter prices.",
-    "meta": "Winter offers for real estate agents: lifestyle photography for $399, a four-reel social video series for $599, or both for $949."
+    "summary": "Lifestyle photos and a video series, at winter prices until February 28.",
+    "meta": "Winter offers for real estate agents: lifestyle photography for $399, a four-reel social series for $599, or both for $949. Ends February 28, 2027."
   },
-  "lead": "Refresh your professional image, show up more on social media, and build a library of photos and video to use all year.",
+  "lead": "Refresh your professional image, show up more on social media, and build a library of photos and video to use all year. Offers end February 28.",
   "hero": {
     "photo": "brand-agent-with-dog",
     "video": null
   },
-  "ends": null,
+  "ends": "February 28, 2027",
   "packages": [
     {
       "id": "photo",
@@ -94,10 +94,78 @@
     "title": "Clips from real agent video series, with voice"
   },
   "photos": [
+    "brand-agent-with-dog",
     "brand-agent-rooftop",
+    "brand-headshot",
     "brand-agent-desk-dog",
-    "brand-team-portrait"
+    "brand-team-portrait",
+    "brand-studio-portrait",
+    "brand-team-meeting",
+    "brand-interview-brick",
+    "brand-team-kitchen"
   ],
-  "photos_intro": "Use them on social media, websites, agent profiles, business cards, email signatures, newsletters and more.",
-  "series_intro": "Four 30-second reels around one topic that shows your expertise, personality and local knowledge. Each has the same title, opening and style, so your audience knows what to look for."
+  "photos_intro": "Portraits, natural shots and team photos from our brand sessions.",
+  "series_intro": "Four 30-second reels around one topic that shows your expertise, personality and local knowledge. Each has the same title, opening and style, so your audience knows what to look for.",
+  "after": "Both services are still available after that, at the regular price.",
+  "uses": [
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "title": "Show up as a person, not only a listing feed",
+      "tips": [
+        "Pin a post that introduces you, with your portrait on it",
+        "Share your four reels as a series, one episode at a time",
+        "Use natural shots behind tips, quotes and market updates",
+        "Mix them in between your listings to keep your feed personal"
+      ]
+    },
+    {
+      "id": "website",
+      "label": "Website",
+      "title": "One look, everywhere clients find you",
+      "tips": [
+        "Lead your home or about page with a lifestyle photo",
+        "Use the same portrait on your brokerage and agent profiles",
+        "Add a reel to your about page so visitors can meet you first"
+      ]
+    },
+    {
+      "id": "print",
+      "label": "Print",
+      "title": "Put a face to your name in the neighborhood",
+      "tips": [
+        "Postcards, flyers and magazine ads",
+        "Listing presentations and open house handouts",
+        "Business cards"
+      ]
+    },
+    {
+      "id": "email",
+      "label": "Email",
+      "title": "Stay familiar in every inbox",
+      "tips": [
+        "Add your portrait to your email signature",
+        "Open your newsletter with a natural shot",
+        "Link to your latest episode under your name"
+      ]
+    }
+  ],
+  "steps": [
+    [
+      "Email us",
+      "Tell us which package you want, a few dates that work, and any ideas you have."
+    ],
+    [
+      "Plan it together",
+      "We help you settle on the outfits, the settings and, for video, the topic and title of your series."
+    ],
+    [
+      "We shoot on location",
+      "We come to you: your town, your office, a listing or a favorite local spot. The video shoot takes 2 hours."
+    ],
+    [
+      "Use it all year",
+      "You get a set of edited photos for your website, social media and print, and a series of four videos to share over time."
+    ]
+  ]
 }

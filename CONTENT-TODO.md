@@ -56,8 +56,9 @@ The site shows a visible `[TODO]` wherever one of these is missing. Tick each it
 - [x] Publish both guides link-only, with the repository still public (owner)
 
 ## Winter offers (2026-12-24) → `guides/winter-offers/content.json`
-- [ ] Date the offers end → `ends`
-- [ ] How agents book them: email or call for now; an order form link if they are set up in Aryeo
+- [x] Offers end February 28, 2027; the services continue at the regular price (owner, 2026-12-24)
+- [ ] On March 1, 2027: take the page down, or change it to the regular prices
+- [x] Agents book by email (owner, 2026-12-24)
 - [ ] Photos from the Dropbox folders "Portrait Examples" and "Team Photo Examples" (portfolio photos used until then) → `photos`
 
 ## Working with DHM welcome page (2026-12-23) → `guides/working-with-dhm/content.json`

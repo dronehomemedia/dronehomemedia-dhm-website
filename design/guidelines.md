@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.25 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.26 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -321,7 +321,9 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - Five section menu labels, in the owner's words, so they need not match the headings. On small phones the row swipes and runs to the screen edge, so the last label shows there is more.
   - The hero picture is a 16:9 box that takes a video without moving anything: set `hero.video` in `guides/working-with-dhm/content.json`.
   - The team photo, quotes and the edit-request line show a `[TODO]` in the project until they are supplied, and are left out of the published copy.
-- **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y"), Lifestyle photos, Video series, Close. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
+- **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y", and the end date) · Lifestyle photos (carousel) · Put them to work (tabs with mockups) · Video series · How it works · Close. Booking is by email, with one gold "Email us to book" button in the hero. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
+- **Photo carousel (v1.26):** `carousel` in `design/components.mjs`. Native scrolling with outline previous and next buttons, photos at one height in their own shape. Never moves by itself. Only for sample photos; information never hides in a carousel.
+- **Tabs and mockups (v1.26):** `tabs` uses the pill chips to swap one panel. Mockups are drawn in HTML with DHM's own photos and "Your name" text: no real names, no platform logos, no photos taken by others.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
 - **Plans and packages** use the selectable package cards from 10a, without photos.
@@ -426,7 +428,7 @@ Every page and component is checked against these twenty laws. "On the site" say
 | 11 | Law of similarity | Things that look alike are expected to work alike. | One style per role: every primary action is the same gold pill, every secondary an outline pill, every text link underlined Ink. Nothing that isn't a button looks like one. |
 | 12 | Recognition over recall | Seeing options beats remembering them. | Prices for the selected region are always shown, not described. The comparison table's row labels stay in view while it scrolls sideways on phones. The service field is a list, not free text. |
 | 13 | Pareto principle | About 80% of value comes from 20% of features. | The booking action, packages and proof get the most space on every page. Secondary services sit in one compact row. |
-| 14 | Occam's razor | Choose the simplest solution that works; remove what doesn't help. | No sliders, popups or chat widgets. No progress bar on a one-step form. Plain HTML/CSS/JS. |
+| 14 | Occam's razor | Choose the simplest solution that works; remove what doesn't help. | No auto-playing sliders, popups or chat widgets. No progress bar on a one-step form. Plain HTML/CSS/JS. |
 | 15 | Parkinson's law | Tasks expand to fill the time allowed. Make steps faster than expected. | Short forms with `autocomplete` on every contact field, smart defaults (service, region), no account needed to request a quote, booking in one click from any screen. |
 | 16 | Uniform connectedness | Visually connected items (lines, frames, shared backgrounds) read as more related than items that are only close. | The three "How it works" steps sit on one continuous Ink line. The proof stats share one hairline row. |
 | 17 | Paradox of the active user | People skip manuals and start using right away. | Guidance sits where it is needed: the note under the region toggle, error messages under each field, labels that say what happens ("Send my request"). No tours or intro overlays. |
@@ -603,7 +605,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.25 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.26 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -648,6 +650,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.26** (2026-12-24): Winter offers gains a photo carousel, tabs with mockups, the process and an end date (owner request, section 8b).
 - **v1.25** (2026-12-24): "Download PDF" and "Share link" moved from the hero to the closing section on every guide (owner request, section 8b).
 - **v1.24** (2026-12-24): Winter offers guide, and a vertical video block for guides (owner request, section 8b).
 - **v1.23** (2026-12-23): Working with DHM is now a first-time client welcome letter, with its own hero button, phone bar and five-label menu, social proof near the top, and a hero box ready for a video (owner request, section 8b).
@@ -690,4 +693,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.25 — Strict + Living Document. Use with every AI session.*
+*Version 1.26 — Strict + Living Document. Use with every AI session.*
