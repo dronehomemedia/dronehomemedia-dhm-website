@@ -1,5 +1,5 @@
 {
-  "_note": "Portfolio source of truth. Add a photo: put {id}-640.webp, -800.webp, -1024.webp, -1600.webp and -1024.jpg in assets/photos/portfolio/, add an entry here, run node scripts/build.mjs. Order here = order on the page. 'featured' (1-3) = Home Featured work, 1 is the large image. Replacing a photo? Give it a new id: /assets/ files are cached for a year.",
+  "_note": "Portfolio source of truth. Add a photo: put {id}-640.webp, -800.webp, -1024.webp, -1600.webp and -1024.jpg in assets/photos/portfolio/, add an entry here, run node scripts/build.mjs. Order here = order on the page. 'featured' (1-3) = Home Featured work, 1 is the large image. Replacing a photo? Give it a new id: /assets/ files are cached for a year. \"folio\": false keeps a photo off the portfolio page (used in guides only).",
   "sizes": [
     640,
     800,
@@ -321,6 +321,193 @@
         "brand"
       ],
       "caption": "Brand"
+    },
+    {
+      "id": "lifestyle-porch-dog",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a camel coat sitting on a front porch with a curly-haired dog",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-loft-shirt",
+      "w": 1143,
+      "h": 1600,
+      "alt": "Agent in a white shirt standing in a brick loft with tall windows",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-city-walk",
+      "w": 1069,
+      "h": 1600,
+      "alt": "Agent in a burgundy outfit walking down a city sidewalk",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-living-room",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a blue dress sitting on a sofa in a bright living room",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-classic-car",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in sunglasses leaning on a green classic car",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-flower-wall",
+      "w": 1069,
+      "h": 1600,
+      "alt": "Agent in a cream dress laughing in front of a wall of flowers",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-brownstone",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a dark suit on the steps of a stone townhouse",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-garden-portrait",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Portrait of an agent in a green blazer in a garden",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-park-denim",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a denim shirt and baseball cap in a leafy park",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-autumn-path",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent in a long camel coat walking along a path in the fall",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-studio-duo",
+      "w": 1600,
+      "h": 1067,
+      "alt": "Two agents sitting back to back on a studio floor",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-studio-suit",
+      "w": 1143,
+      "h": 1600,
+      "alt": "Agent in a light suit in front of a grey studio backdrop",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-studio-blazer",
+      "w": 1143,
+      "h": 1600,
+      "alt": "Agent in a cream blazer seated in front of a grey studio backdrop",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-autumn-park",
+      "w": 1067,
+      "h": 1600,
+      "alt": "Agent standing under yellow fall leaves in a park",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-studio-team",
+      "w": 1200,
+      "h": 1600,
+      "alt": "Two agents standing side by side in a studio",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-glasses-portrait",
+      "w": 1118,
+      "h": 1600,
+      "alt": "Portrait of an agent in glasses and a dark blazer outdoors",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
+    },
+    {
+      "id": "lifestyle-studio-headshot",
+      "w": 1143,
+      "h": 1600,
+      "alt": "Close portrait of an agent in a light suit",
+      "tags": [
+        "brand"
+      ],
+      "caption": "Brand",
+      "folio": false
     }
   ]
 }

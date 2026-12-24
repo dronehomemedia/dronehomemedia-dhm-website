@@ -176,10 +176,11 @@ function renderFeatured() {
 /* Portfolio: filter chips + grid. Each tile links to the large file, so it works without JS;
    js/site.js turns the links into a full-screen viewer and the chips into live filters. */
 function renderPortfolio() {
+  const shown = folio.items.filter((p) => p.folio !== false);
   const chips = folio.categories
-    .filter((c) => c.id === "all" || folio.items.some((p) => p.tags.includes(c.id)))
+    .filter((c) => c.id === "all" || shown.some((p) => p.tags.includes(c.id)))
     .map((c) => `    <li><button class="chip" type="button" data-filter="${c.id}" aria-pressed="${c.id === "all"}">${esc(c.label)}</button></li>`).join("\n");
-  const tiles = folio.items.map((p, i) => `    <li class="folio__item" id="${p.id}" data-tags="${p.tags.join(" ")}">
+  const tiles = shown.map((p, i) => `    <li class="folio__item" id="${p.id}" data-tags="${p.tags.join(" ")}">
       <a class="folio__link" href="${PHOTO_DIR}${p.id}-1600.webp" data-viewer data-caption="${esc(p.caption)}" data-w="${realWidth(p, 1600)}" data-h="${Math.round(realWidth(p, 1600) * p.h / p.w)}">
         ${picture(p, "(min-width: 1024px) 380px, (min-width: 640px) 46vw, 100vw", { eager: i < 3, high: i === 0 })}
         <span class="folio__caption">${esc(p.caption)}</span>
@@ -188,7 +189,7 @@ function renderPortfolio() {
   return `<ul class="chips" aria-label="Filter the portfolio">
 ${chips}
 </ul>
-<p class="folio__count small" aria-live="polite"><span data-folio-count>${folio.items.length}</span> photos</p>
+<p class="folio__count small" aria-live="polite"><span data-folio-count>${shown.length}</span> photos</p>
 <ul class="folio" data-folio>
 ${tiles}
 </ul>`;
@@ -210,7 +211,7 @@ function renderPhoto(args) {
   const [id, ...rest] = args.split(/\s+/);
   const eager = rest.includes("eager");
   const cls = rest.filter((c) => c !== "eager").join(" ");
-  return `<div class="media ${cls}">${picture(photo(id), "(min-width: 1024px) 58vw, 100vw", { eager })}</div>`;
+  return `<div class="media ${cls}">${picture(photo(id), /\btile\b/.test(cls) ? "(min-width: 1024px) 480px, 100vw" : "(min-width: 1024px) 58vw, 100vw", { eager })}</div>`;
 }
 
 const renderers = {

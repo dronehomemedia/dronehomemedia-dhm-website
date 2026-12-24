@@ -101,8 +101,10 @@
       $(".carousel__count", nav).textContent = (at + 1) + " / " + all.length;
     };
     var go = function (n) {
-      var i = Math.max(0, Math.min(all.length - 1, at + n));
-      while (n < 0 && i > 0 && left(i) >= row.scrollLeft - 8) i--;   /* at the end, several photos share the last stop */
+      /* One screen of photos at a time: the next one that is not fully in view, or as far back as still fits */
+      var i = at, w = row.clientWidth, x = function (j) { return all[j].offsetLeft - all[0].offsetLeft; };
+      if (n > 0) { while (i < all.length - 1 && (i === at || x(i) + all[i].offsetWidth <= row.scrollLeft + w + 8)) i++; }
+      else { i = Math.max(0, at - 1); while (i > 0 && x(at) - x(i - 1) <= w) i--; }
       row.scrollTo({ left: left(i), behavior: still ? "auto" : "smooth" });
     };
     b[0].addEventListener("click", function () { go(-1); });

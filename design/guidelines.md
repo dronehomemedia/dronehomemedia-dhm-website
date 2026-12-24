@@ -1,5 +1,5 @@
 # Drone Home Media — Brand, Design & Coding Guidelines
-**Version 1.27 (draft for approval)** | Strict rules for AI-assisted design and development
+**Version 1.28 (draft for approval)** | Strict rules for AI-assisted design and development
 Use this document in every prompt. No interpretation allowed outside these rules.
 
 Items marked **[CONFIRM]** are waiting on an answer from the owner. Do not ship them as written.
@@ -322,7 +322,7 @@ Reference pages for agents. They inform first and sell second, so the answer com
   - The hero picture is a 16:9 box that takes a video without moving anything: set `hero.video` in `guides/working-with-dhm/content.json`.
   - The team photo, quotes and the edit-request line show a `[TODO]` in the project until they are supplied, and are left out of the published copy.
 - **Winter offers (v1.24):** a seasonal guide in Services: Packages (selectable cards with the offer price, then "Normally $X · Save $Y", and the end date) · Lifestyle photos (carousel) · Put them to work (tabs with mockups) · Video series · How it works · Close. Booking is by email, with one gold "Email us to book" button in the hero. A 9:16 video may sit beside the text it illustrates (`videoBeside`), with controls and a still, never autoplaying. Its phone bar is "Email us to book" and "Call" (`partials/offer-bar.html`), so nobody lands on the regular order form at the regular price. Take the guide down when the offers end.
-- **Photo carousel (v1.26):** `carousel` in `design/components.mjs`. Outline previous and next buttons. Under 1024px it shows one whole photo at a time with a count; above, a row of photos at one height. Never moves by itself. Only for sample photos; information never hides in a carousel.
+- **Photo carousel (v1.26):** `carousel` in `design/components.mjs`. Outline previous and next buttons. Under 1024px it shows one photo at a time in a 4:5 frame, with a count; above, a row of photos at one height. Never moves by itself. Only for sample photos; information never hides in a carousel.
 - **Tabs and mockups (v1.26):** `tabs` uses the pill chips to swap one panel. Mockups are drawn in HTML with DHM's own photos and "Your name" text: no real names, no platform logos, no photos taken by others.
 - **Link-only guides (v1.21):** a guide marked `"hidden": true` in its `content.json` is left out of the hub, search and other guides, is not indexed, and has a random key in its web address and PDF name. Anyone with the link can open it, so it is not for confidential information. `guides/catalog.json` lists every guide with its access, link and PDF, for staff tools such as DHM Pulse.
 - **Title position (v1.19):** the back link and H1 sit at the same height on every guide, with or without a picture beside them.
@@ -605,7 +605,7 @@ This document is a living guide.
 ## 15. Quick AI Prompt (Copy & Paste Exactly)
 
 ```
-Follow the Drone Home Media Brand, Design & Coding Guidelines v1.27 exactly. No deviations.
+Follow the Drone Home Media Brand, Design & Coding Guidelines v1.28 exactly. No deviations.
 
 Colors only: #151411 ink, #23211C charcoal, #312F2A graphite (ink hover only),
 #42403A body text, #6B6860 muted, #FFFFFF white (primary bg), #F7F5F0 stone (secondary bg),
@@ -650,6 +650,7 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ## 16. Change Log
 
+- **v1.28** (2026-12-24): Lifestyle portraits added to the Winter offers carousel and mockups; carousel frame is 4:5 on phones, and the arrows move a screen of photos at a time (owner request).
 - **v1.27** (2026-12-24): No side scrolling on phones, on any page: package cards stack, chips wrap, comparison tables fit the screen, section menus show every label, the carousel shows one photo at a time (owner request).
 - **v1.26** (2026-12-24): Winter offers gains a photo carousel, tabs with mockups, the process and an end date (owner request, section 8b).
 - **v1.25** (2026-12-24): "Download PDF" and "Share link" moved from the hero to the closing section on every guide (owner request, section 8b).
@@ -694,4 +695,4 @@ with the new rule so it applies site-wide unless I say "only this page".
 
 ---
 
-*Version 1.27 — Strict + Living Document. Use with every AI session.*
+*Version 1.28 — Strict + Living Document. Use with every AI session.*

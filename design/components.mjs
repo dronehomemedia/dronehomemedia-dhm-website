@@ -147,9 +147,10 @@ export function heroMedia({ photo, video }) {
     : `<iframe src="${esc(video.src)}" title="${esc(video.title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
   return `<div class="media ratio-16x9">${inner}</div>`;
 }
-/* A row of photos (data/portfolio.json ids) to swipe, scroll or step through. The buttons are added by js/resources.js */
+/* A row of photos (data/portfolio.json ids) to swipe, scroll or step through. "id@x% y%" fills the tall phone frame around that
+   point; without it the whole photo shows (groups). The buttons are added by js/resources.js */
 export const carousel = (label, ids) => `      <div class="carousel" data-carousel>
-        <ul class="carousel__track" tabindex="0" aria-label="${esc(label)}">${ids.map((id) => `<li><!-- @photo ${id} -->\n<!-- /@photo --></li>`).join("\n")}</ul>
+        <ul class="carousel__track" tabindex="0" aria-label="${esc(label)}">${ids.map((x) => x.split("@")).map(([id, at]) => `<li${at ? ` class="is-filled" style="--at:${at}"` : ""}><!-- @photo ${id} tile -->\n<!-- /@photo --></li>`).join("\n")}</ul>
       </div>`;
 /* Choices that swap what is shown below them. Without JavaScript every panel shows: [{ id, label, body }] */
 export const tabs = (label, items) => `      <div data-tabs>
